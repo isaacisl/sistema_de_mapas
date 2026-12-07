@@ -27,20 +27,12 @@ import pydantic
 from anthropic import beta_tool
 from anthropic.lib.tools import ToolError
 
-MODELO = "claude-opus-5-5"
-# Nomes que o usuário vê no seletor do chat → modelo real. O front manda a chave.
-# Fallback no servidor (refaz a chamada se o filtro de segurança recusar por engano)
-# só no Opus, que é onde ele já era usado.
-MODELOS = {
-    "meridiano-1": {"api": MODELO, "fallback": True},
-    "meridiano-1-agil": {"api": "claude-sonnet-5-5", "fallback": False},
-}
-MODELO_PADRAO = "meridiano-1"
+MODELO = "claude-opus-5-5"   # na tela aparece como "Meridiano 1"
 
 # Preço em US$ por milhão de tokens (entrada, saída), para o custo no log. Atualize se mudar.
 # Cache: gravar custa 1,25× a entrada; ler custa 0,1×. Se o fallback do servidor responder com
 # outro modelo, o valor real difere um pouco (é estimativa).
-PRECOS_USD = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0)}
+PRECOS_USD = {"claude-opus-5-5": (4.0, 20.0)}
 
 
 def _custo_usd(modelo_api: str, uso: dict) -> float:
@@ -380,7 +372,7 @@ def _frase_desenhando(c: dict) -> str:
 
 
 def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
-              tem_mapa: bool, pipeline: Pipeline, modelo: str = MODELO_PADRAO,
+              tem_mapa: bool, pipeline: Pipeline,
               avisar: Callable[[str], None] = lambda texto: None) -> dict:
     """Roda o agente para a última mensagem do usuário.
 
@@ -620,18 +612,15 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
         {"type": "text", "text": "[Contexto do sistema] " + _contexto_mapa(estado["config"], tem_mapa)},
     ]
 
-    escolhido = MODELOS.get(modelo) or MODELOS[MODELO_PADRAO]
-    extras = {}
-    if escolhido["fallback"]:
-        # Se o filtro de segurança recusar por engano, o servidor tenta outro modelo na mesma chamada
-        extras = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
     avisar("Entendendo o pedido…")
     runner = _cliente().beta.messages.tool_runner(
-        model=escolhido["api"],
+        model=MODELO,
         max_tokens=16000,
         max_iterations=MAX_RODADAS,
         output_config={"effort": "medium"},
-        **extras,
+        # Se o filtro de segurança recusar por engano, o servidor tenta outro modelo na mesma chamada
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
         system=[
             {"type": "text", "text": SISTEMA, "cache_control": {"type": "ephemeral"}},
             # 2º ponto de cache: o resumo da planilha (o mesmo em todas as chamadas da conversa)
@@ -657,9 +646,9 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
         if "authentication method" in str(e):
             raise IANaoConfigurada() from e
         raise
-    print(f"[agente] {modelo} | {uso['chamadas']} chamadas | entrada {uso['entrada']} | "
+    print(f"[agente] {MODELO} | {uso['chamadas']} chamadas | entrada {uso['entrada']} | "
           f"cache: gravou {uso['cache_gravou']}, leu {uso['cache_leu']} | saida {uso['saida']} tokens | "
-          f"~US$ {_custo_usd(escolhido['api'], uso):.4f}")
+          f"~US$ {_custo_usd(MODELO, uso):.4f}")
 
     if final is None:
         texto = "Não consegui responder agora. Tente de novo."

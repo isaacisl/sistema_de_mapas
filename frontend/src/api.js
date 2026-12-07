@@ -141,20 +141,14 @@ export async function enviarPlanilhaChat(arquivo) {
   return lerJson(await fetch('/chat/planilha', { method: 'POST', body: fd }));
 }
 
-// Modelos do seletor do chat. As chaves são as de agente.MODELOS (mudou um, muda o outro)
-export const MODELOS_IA = [
-  { id: 'meridiano-1', nome: 'Meridiano 1', descricao: 'O mais preciso, para mapas com muitos ajustes' },
-  { id: 'meridiano-1-agil', nome: 'Meridiano 1 Ágil', descricao: 'Responde mais rápido, para mapas simples' },
-];
-
 // O /chat responde em partes (uma linha JSON por evento): {tipo: 'progresso', texto} enquanto
 // o agente trabalha (vai para aoProgresso) e, no fim, {tipo: 'fim', ...} ou {tipo: 'erro', erro}.
 // Retorna { texto, mapa: { imagem, avisos, config } | null, aba } ou { erro }
-export async function conversar({ mensagens, planilha, config, temMapa, modelo }, aoProgresso = () => {}) {
+export async function conversar({ mensagens, planilha, config, temMapa }, aoProgresso = () => {}) {
   const r = await fetch('/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mensagens, planilha, config, tem_mapa: temMapa, modelo }),
+    body: JSON.stringify({ mensagens, planilha, config, tem_mapa: temMapa }),
   });
   if (!r.ok || !r.body) return lerJson(r);
   const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();

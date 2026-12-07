@@ -2,50 +2,11 @@
 // (agente.py, no Flask) devolve texto + mapa. O mapa vem com a mesma config do modo
 // manual, então dá para baixar PNG/SVG e abrir em "Ajustar manualmente".
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { CONFIG_INICIAL, MODELOS_IA, conversar, enviarPlanilhaChat, exportar } from '../api';
+import { CONFIG_INICIAL, conversar, enviarPlanilhaChat, exportar } from '../api';
 import { Avisos } from './AreaMapa';
 import { BotoesAvaliacao } from './Feedback';
 import TextoFormatado from './TextoFormatado';
 import { salvarMapa } from '../historico';
-
-// Escolha do modelo de IA, dentro da caixa de mensagem (abre para cima)
-function SeletorModelo({ valor, aoMudar }) {
-  const [aberto, setAberto] = useState(false);
-  const raiz = useRef(null);
-  const atual = MODELOS_IA.find(m => m.id === valor) || MODELOS_IA[0];
-
-  useEffect(() => {
-    if (!aberto) return;
-    const fora = e => { if (!raiz.current?.contains(e.target)) setAberto(false); };
-    const esc = e => { if (e.key === 'Escape') setAberto(false); };
-    document.addEventListener('mousedown', fora);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', esc); };
-  }, [aberto]);
-
-  return (
-    <div className="seletor-modelo" ref={raiz}>
-      <button type="button" className="seletor-modelo-botao" aria-haspopup="listbox" aria-expanded={aberto}
-        onClick={() => setAberto(a => !a)} title="Escolher o modelo de IA">
-        <i className="bi bi-stars" aria-hidden="true"></i>{atual.nome}
-        <i className={`bi bi-chevron-${aberto ? 'up' : 'down'} seta`} aria-hidden="true"></i>
-      </button>
-      {aberto && (
-        <ul className="seletor-modelo-lista" role="listbox" aria-label="Modelo de IA">
-          {MODELOS_IA.map(m => (
-            <li key={m.id} role="option" aria-selected={m.id === atual.id}>
-              <button type="button" onClick={() => { aoMudar(m.id); setAberto(false); }}>
-                <span className="nome">{m.nome}</span>
-                <span className="descricao">{m.descricao}</span>
-                {m.id === atual.id && <i className="bi bi-check-lg" aria-hidden="true"></i>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
 
 let _idMsg = 0;
 
@@ -60,9 +21,6 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
   const [exportando, setExportando] = useState(null); // `${idMsg}-${formato}`
   const [ampliado, setAmpliado] = useState(null);     // imagem aberta em tela cheia
   const [mapaAtual, setMapaAtual] = useState(null);   // config do último mapa (o agente ajusta a partir dele)
-  // Modelo escolhido fica salvo no navegador para a próxima visita
-  const [modelo, setModelo] = useState(() => localStorage.getItem('cnm-modelo-ia') || MODELOS_IA[0].id);
-  useEffect(() => { localStorage.setItem('cnm-modelo-ia', modelo); }, [modelo]);
   const inputRef = useRef(null);
   const textoRef = useRef(null);
   const fimRef = useRef(null);
@@ -135,7 +93,6 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
         planilha: planilha && { id: planilha.id, nome: planilha.nome, aba: planilha.aba },
         config: mapaAtual || CONFIG_INICIAL,
         temMapa: !!mapaAtual,
-        modelo,
       }, setProgresso);
       if (d.erro) {
         setMensagens(ms => [...ms, { id: ++_idMsg, papel: 'assistente', texto: d.erro, erro: true }]);
@@ -286,7 +243,9 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                 placeholder={planilha ? 'Descreva o mapa ou peça um ajuste…' : 'Anexe a planilha e descreva o mapa…'}
                 aria-label="Mensagem"
               />
-              <SeletorModelo valor={modelo} aoMudar={setModelo} />
+              <span className="selo-modelo" title="Modelo de IA">
+                <i className="bi bi-stars" aria-hidden="true"></i>Meridiano 1
+              </span>
               <button type="button" className="btn-enviar" onClick={() => enviar()} disabled={!podeEnviar}
                 aria-label="Enviar" title="Enviar (Enter)">
                 <i className="bi bi-arrow-up"></i>

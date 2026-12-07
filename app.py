@@ -449,7 +449,6 @@ def chat():
                 config_base=d.get("config") or {},
                 tem_mapa=bool(d.get("tem_mapa")),
                 pipeline=_PIPELINE,
-                modelo=str(d.get("modelo") or agente.MODELO_PADRAO),
                 avisar=lambda texto: fila.put({"tipo": "progresso", "texto": texto}),
             )
             mapa = None

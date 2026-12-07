@@ -43,8 +43,7 @@ Modos na tela: **chat com IA** (padrão; `agente.py`), **criar manualmente** (o 
   espelho de `montarFormData` (api.js): **mudou um, muda o outro**. Por isso o mapa do chat abre
   em "Ajustar manualmente" e baixa PNG/SVG pelas rotas de sempre.
 - app.py injeta as funções do pipeline (`agente.Pipeline`); agente.py não importa app.py.
-- Seletor de modelo na caixa do chat: nomes de fachada "Meridiano 1" (Opus) e "Meridiano 1 Ágil"
-  (Sonnet). Lista em `agente.MODELOS` e `MODELOS_IA` (api.js): **mudou um, muda o outro**.
+- Um modelo só, com nome de fachada "Meridiano 1" (Opus; selo fixo na caixa do chat, em Chat.jsx).
 - O histórico vai do front a cada mensagem (só texto); o servidor não guarda conversa.
 - Cada mensagem loga no console os tokens gastos (`[agente] ...`).
 
