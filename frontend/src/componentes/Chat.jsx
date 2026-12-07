@@ -1,11 +1,13 @@
 // Chat com o agente de IA: o usuário anexa a planilha, descreve o mapa e o agente
 // (agente.py, no Flask) devolve texto + mapa. O mapa vem com a mesma config do modo
 // manual, então dá para baixar PNG/SVG e abrir em "Ajustar manualmente".
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { CONFIG_INICIAL, conversar, enviarPlanilhaChat, exportar } from '../api';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { CONFIG_INICIAL, conversar, enviarPlanilhaChat, exportar, gerar } from '../api';
 import { Avisos } from './AreaMapa';
 import { BotoesAvaliacao } from './Feedback';
 import TextoFormatado from './TextoFormatado';
+import { PLANILHAS } from './PlanilhasExemplo';
+import EditorLayout from './EditorLayout';
 import { salvarMapa } from '../historico';
 
 // Modelos de IA do seletor. Hoje é um só (o servidor usa sempre agente.MODELO); a lista
@@ -66,11 +68,17 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
   const [exportando, setExportando] = useState(null); // `${idMsg}-${formato}`
   const [ampliado, setAmpliado] = useState(null);     // imagem aberta em tela cheia
   const [mapaAtual, setMapaAtual] = useState(null);   // config do último mapa (o agente ajusta a partir dele)
+  const [editando, setEditando] = useState(null);     // mensagem cujo mapa está no editor de layout
   const inputRef = useRef(null);
   const textoRef = useRef(null);
   const fimRef = useRef(null);
 
   useImperativeHandle(ref, () => ({ anexar, novoChat }));
+
+  const alvoEditor = useMemo(
+    () => editando && { arquivo: editando.mapa.arquivo, aba: editando.mapa.aba, config: editando.mapa.config },
+    [editando]);
+  const fecharEditor = useCallback(() => setEditando(null), []);
 
   // Resposta nova: mostra o começo dela (o texto vem antes do mapa); no resto, vai ao fim
   useEffect(() => {
@@ -100,22 +108,42 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
     return () => document.removeEventListener('keydown', esc);
   }, [ampliado]);
 
+  // Devolve true se a planilha foi anexada
   async function anexar(file) {
-    if (!file) return;
+    if (!file) return false;
     setSubindo(true);
     try {
       const d = await enviarPlanilhaChat(file);
-      if (d.erro) { toast(d.erro, 'err'); return; }
+      if (d.erro) { toast(d.erro, 'err'); return false; }
       setPlanilha({ id: d.id, nome: d.nome, aba: null, file });
       setAnexoNovo(true);
       setMapaAtual(null); // planilha nova = colunas novas; o próximo mapa parte do zero
+      return true;
     } catch (e) {
       toast('Erro ao enviar a planilha: ' + e.message, 'err');
+      return false;
     } finally {
       setSubindo(false);
       if (inputRef.current) inputRef.current.value = '';
       textoRef.current?.focus();
     }
+  }
+
+  // "Testar no chat" dos cartões de exemplo: anexa a planilha modelo e deixa um pedido
+  // pronto na caixa (a pessoa revisa e envia)
+  async function testarExemplo(p) {
+    setSubindo(true);
+    let file;
+    try {
+      const r = await fetch(`/static/exemplos/${p.arquivo}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      file = new File([await r.blob()], p.arquivo, { type: 'text/csv' });
+    } catch (e) {
+      toast('Erro ao abrir a planilha de exemplo: ' + e.message, 'err');
+      setSubindo(false);
+      return;
+    }
+    if (await anexar(file)) setTexto(p.pedido);
   }
 
   function novoChat() {
@@ -155,7 +183,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
         mapa: d.mapa && { ...d.mapa, arquivo: planilha.file, aba: d.aba },
       }]);
     } catch (e) {
-      setMensagens(ms => [...ms, { id: ++_idMsg, papel: 'assistente', texto: 'Sem conexão com o servidor: ' + e.message, erro: true }]);
+      setMensagens(ms => [...ms, { id: ++_idMsg, papel: 'assistente', texto: 'Erro desconhecido.', erro: true }]);
     } finally {
       setEnviando(false);
       setProgresso(null);
@@ -171,6 +199,26 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
       toast('Erro ao baixar: ' + e.message, 'err');
     } finally {
       setExportando(null);
+    }
+  }
+
+  // Editor de layout: redesenha o mapa da mensagem com a nova disposição (null = automática)
+  async function aplicarLayout(layout) {
+    const msg = editando;
+    const novaConfig = { ...msg.mapa.config, layout };
+    try {
+      const d = await gerar(msg.mapa.arquivo, msg.mapa.aba, novaConfig);
+      if (d.erro) { toast('Erro: ' + d.erro, 'err'); return; }
+      const mapa = { ...msg.mapa, imagem: d.imagem, avisos: d.avisos, config: novaConfig };
+      setMensagens(ms => ms.map(m => (m.id === msg.id ? { ...m, mapa } : m)));
+      // Se é o mapa mais recente, a IA continua os ajustes a partir dele (com o layout)
+      const ultimoComMapa = [...mensagens].reverse().find(m => m.mapa);
+      if (ultimoComMapa?.id === msg.id) setMapaAtual(novaConfig);
+      salvarMapa({ ...mapa, origem: 'chat', pedido: msg.pedido }).then(aoMapaSalvo).catch(() => {});
+      setEditando(null);
+      toast(layout ? 'Layout aplicado!' : 'Layout automático de volta.', 'ok');
+    } catch (e) {
+      toast('Erro de conexão: ' + e.message, 'err');
     }
   }
 
@@ -206,6 +254,27 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
               <p>Anexe a planilha com os códigos IBGE ou os nomes dos lugares e descreva o mapa.
                 Depois é só pedir ajustes na mesma conversa.</p>
               <p className="dica-arrastar"><i className="bi bi-cloud-arrow-up"></i>Você também pode arrastar a planilha para qualquer lugar da tela.</p>
+              <section className="exemplos-inicio" aria-labelledby="exemplos-inicio-titulo">
+                <h2 id="exemplos-inicio-titulo">Ainda não tem uma planilha? Teste com um modelo</h2>
+                <ul>
+                  {PLANILHAS.map(p => (
+                    <li key={p.arquivo}>
+                      <i className={`bi ${p.icone}`} aria-hidden="true"></i>
+                      <b>{p.titulo}</b>
+                      <span>{p.resumo}</span>
+                      <div className="exemplos-inicio-acoes">
+                        <button type="button" className="btn-pri" onClick={() => testarExemplo(p)} disabled={subindo}>
+                          <i className="bi bi-stars" aria-hidden="true"></i>Testar no chat
+                        </button>
+                        <a href={`/static/exemplos/${p.arquivo}`} download className="btn-sec"
+                          title={`Baixar o modelo de ${p.titulo.toLowerCase()} (CSV)`} aria-label={`Baixar o modelo de ${p.titulo.toLowerCase()} (CSV)`}>
+                          <i className="bi bi-download" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
               <p className="aviso-beta">
                 <i className="bi bi-info-circle"></i>
                 Esta é uma versão de testes: a IA pode errar. Confira cada mapa antes de usar.
@@ -235,6 +304,9 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                               : <><i className={`bi ${f === 'png' ? 'bi-download' : 'bi-filetype-svg'}`}></i>Baixar {f.toUpperCase()}</>}
                           </button>
                         ))}
+                        <button type="button" onClick={() => setEditando(m)} title="Arrastar e redimensionar o mapa e a legenda">
+                          <i className="bi bi-aspect-ratio"></i>Editar layout
+                        </button>
                         <BotoesAvaliacao
                           contexto={{ pedido: m.pedido, resposta: m.texto, config: m.mapa.config, modo: 'chat' }}
                           aoNegativo={aoFeedbackNegativo} toast={toast}
@@ -304,6 +376,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
           <img src={ampliado} alt="Mapa ampliado" />
         </div>
       )}
+      <EditorLayout alvo={alvoEditor} aoFechar={fecharEditor} aoAplicar={aplicarLayout} />
     </main>
   );
 });

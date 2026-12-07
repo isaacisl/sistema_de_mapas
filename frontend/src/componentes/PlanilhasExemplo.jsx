@@ -1,18 +1,26 @@
 // Modelos de planilha para baixar (gerados por preparar_exemplos.py em static/exemplos/).
 import Modal from './Modal';
 
-const PLANILHAS = [
+// Também usada nos cartões da tela inicial do chat (Chat.jsx): `resumo` é o texto curto do
+// cartão e `pedido` é o pedido que o "Testar no chat" deixa pronto na caixa de mensagem.
+export const PLANILHAS = [
   {
     arquivo: 'exemplo_municipios.csv', icone: 'bi-buildings', titulo: 'Municípios',
-    desc: 'Uma linha por município, identificado pelo código IBGE de 7 dígitos. Traz as 27 capitais.',
+    desc: 'Uma linha por município, identificado pelo código IBGE de 7 dígitos. Traz os 5.570 municípios do Brasil.',
+    resumo: 'Os 5.570 municípios, pelo código IBGE',
+    pedido: 'Faça um mapa dos municípios pela coluna valor_exemplo',
   },
   {
     arquivo: 'exemplo_estados.csv', icone: 'bi-map', titulo: 'Estados',
     desc: 'Uma linha por estado, identificado pela sigla (SP, BA, RS…).',
+    resumo: 'Os 27 estados, pela sigla',
+    pedido: 'Faça um mapa dos estados pela coluna faixa_exemplo',
   },
   {
     arquivo: 'exemplo_regioes.csv', icone: 'bi-globe-americas', titulo: 'Regiões',
     desc: 'Uma linha por região: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.',
+    resumo: 'As 5 regiões, pelo nome',
+    pedido: 'Faça um mapa das regiões pela coluna valor_exemplo',
   },
 ];
 

@@ -6,7 +6,7 @@ import { NOMES_NIVEL, resolverCatCores } from './dados';
 import EtapaPlanilha from './componentes/EtapaPlanilha';
 import EtapaDados from './componentes/EtapaDados';
 import EtapaAparencia from './componentes/EtapaAparencia';
-import { SecaoLegenda, SecaoLinhas, SecaoTitulo } from './componentes/AjustesOpcionais';
+import { SecaoLegenda, SecaoLinhas, SecaoRotulos, SecaoTitulo } from './componentes/AjustesOpcionais';
 import RodapeGerar, { oQueFalta } from './componentes/RodapeGerar';
 import AreaMapa from './componentes/AreaMapa';
 import ModalAjuda from './componentes/ModalAjuda';
@@ -14,6 +14,7 @@ import Tutorial from './componentes/Tutorial';
 import Chat from './componentes/Chat';
 import MeusMapas from './componentes/MeusMapas';
 import PlanilhasExemplo from './componentes/PlanilhasExemplo';
+import EditorLayout from './componentes/EditorLayout';
 import { ModalFeedback } from './componentes/Feedback';
 import { salvarMapa } from './historico';
 
@@ -41,7 +42,9 @@ export default function App() {
   const [gerando, setGerando] = useState(false);
   const [exportando, setExportando] = useState(null); // 'png' | 'svg'
   const [modal, setModal] = useState(null);
-  const [secoes, setSecoes] = useState({ linhas: false, legenda: false, titulo: false });
+  const [editorLayout, setEditorLayout] = useState(null); // { arquivo, aba, config } do mapa sendo editado
+  const fecharEditor = useCallback(() => setEditorLayout(null), []);
+  const [secoes, setSecoes] = useState({ linhas: false, legenda: false, rotulos: false, titulo: false });
   const [toasts, setToasts] = useState([]);
   const [arrastando, setArrastando] = useState(false);
   const inputRef = useRef(null);
@@ -163,6 +166,23 @@ export default function App() {
     }
   }
 
+  // Editor de layout: redesenha o mapa da tela com a nova disposição (layout null = automática)
+  async function aplicarLayout(layout) {
+    const novaConfig = { ...resultado.config, layout };
+    try {
+      const d = await gerar(arquivo, aba, novaConfig);
+      if (d.erro) { toast('Erro: ' + d.erro, 'err'); return; }
+      setResultado(r => ({ ...r, id: ++_idResultado, imagem: d.imagem, avisos: d.avisos, config: novaConfig }));
+      mudar({ layout });   // o próximo "Gerar mapa" mantém a disposição
+      salvarMapa({ imagem: d.imagem, avisos: d.avisos, config: novaConfig, aba, arquivo, origem: 'manual' })
+        .then(mapaSalvo).catch(() => {});
+      setEditorLayout(null);
+      toast(layout ? 'Layout aplicado!' : 'Layout automático de volta.', 'ok');
+    } catch (e) {
+      toast('Erro de conexão: ' + e.message, 'err');
+    }
+  }
+
   function baixarHtml() {
     if (resultado?.tipo !== 'html') return;
     baixarBlob(new Blob([resultado.html], { type: 'text/html' }), 'mapa_cnm.html');
@@ -279,6 +299,7 @@ export default function App() {
                 arquivo={arquivo} analise={analise} aba={aba} inputRef={inputRef} arrastando={arrastando}
                 aoEscolher={f => carregarArquivo(f)} aoRemover={removerArquivo}
                 aoMudarAba={a => carregarArquivo(arquivo, a)} abrirModal={setModal}
+                aoVerExemplos={() => setExemplosAbertos(true)}
               />
               <EtapaDados analise={analise} config={config} mudar={mudar} abrirModal={setModal} />
             </div>
@@ -288,6 +309,7 @@ export default function App() {
             <div className="etapa-opc">Ajustes opcionais</div>
             <SecaoLinhas config={config} mudar={mudar} aberta={secoes.linhas} aoAlternar={() => alternarSecao('linhas')} />
             <SecaoLegenda analise={analise} config={config} mudar={mudar} aberta={secoes.legenda} aoAlternar={() => alternarSecao('legenda')} />
+            <SecaoRotulos config={config} mudar={mudar} aberta={secoes.rotulos} aoAlternar={() => alternarSecao('rotulos')} />
             <SecaoTitulo config={config} mudar={mudar} aberta={secoes.titulo} aoAlternar={() => alternarSecao('titulo')} />
           </div>
 
@@ -298,6 +320,7 @@ export default function App() {
           resultado={resultado} tipoMapa={config.tipoMapa} temArquivo={!!arquivo}
           carregando={carregando} exportando={exportando}
           aoBaixar={baixar} aoBaixarHtml={baixarHtml}
+          aoEditarLayout={() => setEditorLayout({ arquivo, aba, config: resultado.config })}
           aoEscolherArquivo={() => inputRef.current?.click()}
         />
         </div>
@@ -308,6 +331,7 @@ export default function App() {
       </div>
 
       <ModalAjuda qual={modal} aoFechar={() => setModal(null)} />
+      <EditorLayout alvo={editorLayout} aoFechar={fecharEditor} aoAplicar={aplicarLayout} />
       <PlanilhasExemplo aberto={exemplosAbertos} aoFechar={fecharExemplos} />
       <ModalFeedback contexto={feedback} aoFechar={fecharFeedback} toast={toast} />
       <Tutorial

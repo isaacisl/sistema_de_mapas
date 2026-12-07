@@ -361,6 +361,31 @@ def gerar_mapa():
     return jsonify(resp)
 
 
+@app.route("/gerar-mapa-camadas", methods=["POST"])
+def gerar_mapa_camadas():
+    """Editor de layout: o mesmo mapa de /gerar-mapa, mas com o mapa e a legenda em
+    imagens separadas e a posição de cada um no quadro (ver _gerar_camadas)."""
+    arquivo = request.files.get("arquivo")
+    if not arquivo:
+        return jsonify({"erro": "Nenhum arquivo enviado"}), 400
+    try:
+        df = _ler_csv(arquivo, sheet_name=request.form.get("sheet_name") or None)
+        df = _tratar_numeros_br(df)
+    except Exception as e:
+        return jsonify({"erro": f"Erro ao ler arquivo: {e}"}), 400
+
+    params = _extrair_params(request.form)
+    params["col_geo"]   = request.form.get("col_geo", "")
+    params["col_valor"] = request.form.get("col_valor", "")
+    params["camadas"]   = True
+    try:
+        camadas, _ = _gerar_choropleth_csv(df, **params)
+    except Exception as e:
+        import traceback; traceback.print_exc()
+        return jsonify({"erro": str(e)}), 500
+    return jsonify(camadas)
+
+
 # ── Chat com IA (lógica do agente em agente.py) ────────────────────────────────
 # A planilha é enviada uma vez (/chat/planilha) e fica numa pasta temporária; cada
 # mensagem (/chat) manda só o id dela, o histórico do chat e a config do mapa na tela.
@@ -418,19 +443,16 @@ def chat_planilha():
 
 
 def _mensagem_erro_chat(e: Exception) -> str:
-    """Erro do agente → frase para o usuário (a resposta já começou, então não há status HTTP)."""
+    """Erro do agente → frase para o usuário (a resposta já começou, então não há status HTTP).
+    O usuário nunca vê o motivo (saldo, chave, limite...): só "Erro desconhecido". O detalhe
+    fica no console do servidor."""
     if isinstance(e, agente.IANaoConfigurada):
-        return "A IA não está configurada no servidor (falta a chave ANTHROPIC_API_KEY)."
-    if isinstance(e, (anthropic.AuthenticationError, anthropic.PermissionDeniedError)):
-        print(f"[chat] chave recusada: {e}")
-        return "A chave da IA foi recusada (inválida ou sem permissão). Confira a ANTHROPIC_API_KEY."
-    if isinstance(e, anthropic.RateLimitError):
-        return "Muitos pedidos à IA agora. Espere um minuto e tente de novo."
-    if isinstance(e, (anthropic.APIConnectionError, anthropic.APIStatusError)):
+        print("[chat] IA não configurada (falta ANTHROPIC_API_KEY)")
+    elif isinstance(e, anthropic.APIError):
         print(f"[chat] erro da API: {e}")
-        return "A IA está indisponível no momento. Tente de novo em instantes."
-    import traceback; traceback.print_exception(e)
-    return f"Erro ao processar a mensagem: {e}"
+    else:
+        import traceback; traceback.print_exception(e)
+    return "Erro desconhecido."
 
 
 @app.route("/chat", methods=["POST"])
@@ -571,6 +593,10 @@ def _extrair_params(form):
         leg_tam       = fi("leg_tam", 9),
         cat_cores     = json.loads(f("cat_cores", "{}") or "{}"),
         filtros       = json.loads(f("filtros", "[]") or "[]"),
+        # nome em cima de cada área: "" | "sigla" | "nome" | "sigla_valor" (só UF e região)
+        rotulos       = f("rotulos", ""),
+        # disposição livre do mapa e da legenda (editor de layout); null = automática
+        layout        = _layout_valido(json.loads(f("layout", "null") or "null")),
         sem_dado_hachura = fb("sem_dado_hachura", False),
         cor_sem_dado  = f("cor_sem_dado", "#f0f0f0"),
         cor_hachura   = f("cor_hachura", "#999999"),
@@ -962,6 +988,201 @@ def _diagnostico_cores(merged, col_plot, col_render, escala, norm_log, vmin, vma
     return info
 
 
+# ── Rótulos: nome de cada área em cima dela ────────────────────────────────────
+ROTULOS = ("sigla", "nome", "sigla_valor")
+
+
+def _desenhar_rotulos(fig, ax, merged, nivel, modo, col_plot):
+    """Escreve a sigla/nome (e o valor) no meio de cada estado ou região. Município não
+    entra: com milhares de áreas o mapa vira uma mancha de texto. Região não tem sigla,
+    então mostra sempre o nome (Norte, Nordeste…).
+    A cor do texto segue a cor que ficou embaixo dele: branco em área escura, preto em
+    área clara (vale para qualquer paleta e tipo de legenda, porque lê o mapa já pintado)."""
+    if modo not in ROTULOS or nivel not in ("uf", "regiao"):
+        return
+    import matplotlib.patheffects as pe
+
+    leg = ax.get_legend()
+    if leg: leg.set_visible(False)        # a legenda não pode atrapalhar a leitura da cor
+    fig.canvas.draw()
+    if leg: leg.set_visible(True)
+    img = np.asarray(fig.canvas.buffer_rgba())[..., :3] / 255
+    H, W = img.shape[:2]
+    # Estado com valor ocupa duas linhas: letra menor, senão o Nordeste se embola
+    tam = 13 if nivel == "regiao" else 8 if modo == "sigla_valor" else 9
+
+    for _, lin in merged.iterrows():
+        geom = lin.geometry
+        if geom is None or geom.is_empty:
+            continue
+        # representative_point fica sempre DENTRO da área (o centroide pode cair fora)
+        p = geom.representative_point()
+        if nivel == "regiao":
+            texto = str(lin.get("NM_REGIAO", ""))
+        else:
+            texto = str(lin.get("NM_UF" if modo == "nome" else "SIGLA_UF", ""))
+        v = lin.get(col_plot)
+        if modo == "sigla_valor" and v is not None and pd.notna(v):
+            try:
+                texto += "\n" + _fmt_valor_br(v)
+            except (TypeError, ValueError):
+                texto += "\n" + str(v)          # categórico: mostra a categoria
+
+        # cor embaixo do ponto: mediana de uma janelinha (evita cair bem na linha de divisa)
+        x, y = ax.transData.transform((p.x, p.y))
+        xi, yi = int(round(x)), int(round(H - y))
+        claro = True
+        if 0 <= xi < W and 0 <= yi < H:
+            jan = img[max(0, yi - 3):yi + 4, max(0, xi - 3):xi + 4].reshape(-1, 3)
+            r, g, b = np.median(jan, axis=0)
+            claro = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55
+        cor, contorno = ("#1a1a1a", "white") if claro else ("white", "#1a1a1a")
+        ax.text(p.x, p.y, texto, ha="center", va="center", fontsize=tam, fontweight="bold",
+                color=cor, zorder=6, linespacing=1.1,
+                path_effects=[pe.withStroke(linewidth=2, foreground=contorno, alpha=0.5)])
+
+
+# ── Editor de layout ───────────────────────────────────────────────────────────
+# A posição de cada peça (mapa e legenda) vai na config como caixa [x, y, largura, altura],
+# em fração do quadro (0–1), com y medido DE CIMA (como no navegador). A caixa do mapa
+# inclui o título. Com layout, a imagem final é o quadro inteiro (sem recorte "tight"),
+# para sair igual ao que a pessoa montou no editor.
+
+def _layout_valido(layout):
+    """Só aceita {mapa?: [x,y,w,h], legenda?: [x,y,w,h]} com números no quadro."""
+    if not isinstance(layout, dict):
+        return None
+    saida = {}
+    for peca in ("mapa", "legenda"):
+        cx = layout.get(peca)
+        try:
+            x, y, w, h = (float(v) for v in cx)
+        except (TypeError, ValueError):
+            continue
+        if w > 0.01 and h > 0.01:
+            saida[peca] = [min(max(x, -0.5), 1), min(max(y, -0.5), 1), min(w, 1.5), min(h, 1.5)]
+    return saida or None
+
+
+def _caixa_fig(artista, fig, renderer):
+    """Caixa ocupada pelo artista, em fração do quadro, com y de cima: [x, y, w, h]."""
+    bb = artista.get_tightbbox(renderer)
+    W, H = fig.bbox.width, fig.bbox.height
+    return [float(bb.x0 / W), float(1 - bb.y1 / H), float(bb.width / W), float(bb.height / H)]
+
+
+def _encaixar_eixo(fig, eixo, alvo, proporcional=True):
+    """Move/escala o eixo até a caixa desenhada (com título e rótulos) caber no alvo.
+    O texto não muda de tamanho junto, então corrige em algumas rodadas."""
+    for _ in range(3):
+        fig.canvas.draw()
+        x, y, w, h = _caixa_fig(eixo, fig, fig.canvas.get_renderer())
+        if w <= 0 or h <= 0:
+            return
+        sx, sy = alvo[2] / w, alvo[3] / h
+        if proporcional:
+            sx = sy = min(sx, sy)
+        # centro do que está desenhado → centro do alvo (y de baixo, como o matplotlib)
+        cx0, cy0 = x + w / 2, 1 - (y + h / 2)
+        cx1, cy1 = alvo[0] + alvo[2] / 2, 1 - (alvo[1] + alvo[3] / 2)
+        p = eixo.get_position(original=True)
+        eixo.set_position([cx1 + (p.x0 - cx0) * sx, cy1 + (p.y0 - cy0) * sy,
+                           p.width * sx, p.height * sy])
+
+
+def _encaixar_legenda(fig, ax, alvo, leg_fonte):
+    """Redimensionar a legenda = mudar o tamanho da letra (os quadradinhos acompanham).
+    Recria a legenda com a fonte nova, ancorada no canto de cima à esquerda do alvo."""
+    for _ in range(3):
+        leg = ax.get_legend()
+        if not leg:
+            return
+        fig.canvas.draw()
+        _, _, w, h = _caixa_fig(leg, fig, fig.canvas.get_renderer())
+        if w <= 0 or h <= 0:
+            return
+        s = min(alvo[2] / w, alvo[3] / h)
+        textos = leg.get_texts()
+        tam = (textos[0].get_fontsize() if textos else 9) * s
+        tit = leg.get_title()
+        tam_tit = (tit.get_fontsize() if tit.get_text() else tam) * s
+        handles = list(leg.legend_handles)
+        for hd in handles:   # marcadores (legenda categórica do geopandas) crescem junto
+            if hasattr(hd, "set_markersize") and hasattr(hd, "get_markersize"):
+                hd.set_markersize(hd.get_markersize() * s)
+        # centraliza no alvo quando a proporção não bate
+        x0 = alvo[0] + (alvo[2] - w * s) / 2
+        y0 = alvo[1] + (alvo[3] - h * s) / 2
+        leg.remove()
+        nova = ax.legend(handles, [t.get_text() for t in textos], title=tit.get_text() or None,
+                         loc="upper left", bbox_to_anchor=(x0, 1 - y0), bbox_transform=fig.transFigure,
+                         borderaxespad=0, frameon=True, framealpha=0.9,
+                         fontsize=tam, title_fontsize=tam_tit)
+        for t in nova.get_texts() + [nova.get_title()]:
+            try: t.set_fontfamily(leg_fonte)
+            except Exception: pass
+
+
+def _aplicar_layout(fig, ax, layout, leg_fonte):
+    barras = [a for a in fig.axes if a is not ax]   # colorbar da legenda "Contínua"
+    leg = ax.get_legend()
+    if layout.get("mapa"):
+        if leg: leg.set_visible(False)              # a caixa do mapa não conta a legenda
+        _encaixar_eixo(fig, ax, layout["mapa"])
+        if leg: leg.set_visible(True)
+    if layout.get("legenda"):
+        if barras:
+            _encaixar_eixo(fig, barras[0], layout["legenda"], proporcional=False)
+        elif leg:
+            _encaixar_legenda(fig, ax, layout["legenda"], leg_fonte)
+
+
+def _recorte_png(fig, caixa, dpi):
+    """PNG transparente só da caixa [x, y, w, h] (fração, y de cima) do quadro."""
+    from matplotlib.transforms import Bbox
+    Wi, Hi = fig.get_size_inches()
+    x, y, w, h = caixa
+    bb = Bbox.from_bounds(x * Wi, (1 - y - h) * Hi, w * Wi, h * Hi)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=dpi, bbox_inches=bb, transparent=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def _gerar_camadas(fig, ax, dpi):
+    """Mapa e legenda em imagens separadas + a caixa de cada um, para o editor do front.
+    Devolve {proporcao: largura/altura do quadro, mapa: {imagem, caixa}, legenda: ... | None}."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    leg = ax.get_legend()
+    barras = [a for a in fig.axes if a is not ax]
+    folga = 2 / fig.dpi / max(fig.get_size_inches())   # ~2 px para não cortar a borda
+
+    def com_folga(c):
+        return [c[0] - folga, c[1] - folga, c[2] + 2 * folga, c[3] + 2 * folga]
+
+    legenda = None
+    if barras:
+        cx = com_folga(_caixa_fig(barras[0], fig, r))
+        ax.set_visible(False)
+        for b in barras[1:]: b.set_visible(False)
+        legenda = {"imagem": _recorte_png(fig, cx, dpi), "caixa": cx}
+        ax.set_visible(True)
+        for b in barras: b.set_visible(False)
+    elif leg and leg.get_visible():
+        cx = com_folga(_caixa_fig(leg, fig, r))
+        escondidos = [a for a in ax.get_children() if a is not leg and a.get_visible()]
+        for a in escondidos: a.set_visible(False)
+        legenda = {"imagem": _recorte_png(fig, cx, dpi), "caixa": cx}
+        for a in escondidos: a.set_visible(True)
+        leg.set_visible(False)
+
+    fig.canvas.draw()
+    cx = com_folga(_caixa_fig(ax, fig, fig.canvas.get_renderer()))
+    mapa = {"imagem": _recorte_png(fig, cx, dpi), "caixa": cx}
+    Wi, Hi = fig.get_size_inches()
+    return {"proporcao": Wi / Hi, "mapa": mapa, "legenda": legenda}
+
+
 def _renderizar(merged, col_plot, nome_val,
                 palette, escala_cor, tipo_viz,
                 tipo_legenda, orient_leg, loc_leg, k_legenda,
@@ -979,6 +1200,7 @@ def _renderizar(merged, col_plot, nome_val,
                 sem_dado_hachura=False,
                 cor_sem_dado="#f0f0f0", cor_hachura="#999999",
                 diag=None,
+                layout=None, camadas=False, rotulos="",
                 dpi=120, formato_export="png", nivel="municipio", **_):
 
     # Nome das áreas usado nas legendas "Contagem" e "Faixa e Contagem"
@@ -1471,6 +1693,11 @@ def _renderizar(merged, col_plot, nome_val,
     except Exception:
         pass
 
+    try:
+        _desenhar_rotulos(fig, ax, merged, nivel, rotulos, col_plot)
+    except Exception as _e:
+        print(f"[WARN] Rótulos falharam: {_e}")
+
     # Título
     if not titulo_ativo:
         titulo_texto = ""
@@ -1561,8 +1788,17 @@ def _renderizar(merged, col_plot, nome_val,
             print(f"[WARN] Legenda (rename/sort/style) falhou: {_e}")
 
     ax.axis("off")
+    if layout:
+        _aplicar_layout(fig, ax, layout, leg_fonte)
+    if camadas:
+        try:
+            return _gerar_camadas(fig, ax, dpi)
+        finally:
+            plt.close(fig)
     buf = io.BytesIO()
-    fig.savefig(buf, format=formato_export, dpi=dpi, bbox_inches="tight", facecolor="white")
+    # Com layout a imagem é o quadro inteiro, do jeito que a pessoa montou no editor
+    fig.savefig(buf, format=formato_export, dpi=dpi, bbox_inches=None if layout else "tight",
+                facecolor="white")
     buf.seek(0)
     plt.close(fig)
     return buf.read()

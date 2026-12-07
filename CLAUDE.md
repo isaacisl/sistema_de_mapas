@@ -31,6 +31,7 @@ Modos na tela: **chat com IA** (padrão; `agente.py`), **criar manualmente** (o 
 | `/` | entrega `static/dist/index.html` (o app React) |
 | `/analisar-csv` | lê a planilha, lista abas, detecta coluna geo (`_detectar_geo`) e colunas |
 | `/gerar-mapa` | mapa estático (`_gerar_choropleth_csv` → `_renderizar`, Matplotlib); com `exportar=true` devolve o arquivo PNG/SVG |
+| `/gerar-mapa-camadas` | editor de layout: mesmo mapa, mas mapa e legenda em PNGs separados + a caixa de cada um (`_gerar_camadas`) |
 | `/gerar-mapa-html` | mapa interativo Folium (import do folium é tardio, dentro da rota) |
 | `/chat/planilha` | salva a planilha do chat numa pasta temporária (6 h) e devolve um id |
 | `/chat` | roda o agente (`agente.responder`) com histórico + id da planilha + config do mapa na tela; responde em partes (NDJSON): `progresso` a cada etapa do agente, depois `fim` ou `erro` |
@@ -52,6 +53,17 @@ Filtros de linhas (`filtros` na config: `[{coluna, operador, valor|valores}]`) s
 `_aplicar_filtros` nas duas rotas de mapa; o agente preenche, o modo manual só mostra e remove
 (etapa Dados). Legenda "Nome e valor" (uma linha por área, máx. `LIMITE_NOME_VALOR`) é montada
 em `_renderizar` depois do plot.
+
+Editor de layout (`EditorLayout.jsx`, botão "Editar layout" no modo manual e em cada mapa do chat):
+`layout` na config = `{mapa?, legenda?}` com caixas `[x, y, w, h]` em fração do quadro (y de cima).
+`_aplicar_layout` encaixa o eixo do mapa (com título) e a legenda nelas. Redimensionar a legenda
+muda o tamanho da letra. Com layout, a imagem sai do quadro inteiro, sem recorte `tight`.
+Escolher um canto da legenda (manual ou `posicao_legenda` do agente) desfaz a legenda livre.
+
+Rótulos (`rotulos`: sigla | nome | sigla_valor; seção "Nomes no mapa" e parâmetro do agente):
+`_desenhar_rotulos` escreve no `representative_point()` de cada área, só em UF e região (região
+mostra sempre o nome). No chat, mapa por UF sai com `sigla` por padrão (primeiro mapa ou quando o
+nível vira UF; `gerar_mapa` em agente.py). A cor do texto vem do pixel já pintado embaixo do ponto (claro → preto).
 
 Leitura de planilha: `_ler_csv` → `_detectar_linha_cabecalho` (cabeçalho fora da linha 1)
 → `_limpar_colunas_vazias` → `_tratar_numeros_br` (vírgula decimal, ponto de milhar).

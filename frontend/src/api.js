@@ -45,6 +45,11 @@ export const CONFIG_INICIAL = {
   tituloHa: 'center',
   tituloX: 0.5,
   tituloY: 1.02,
+  // Disposição livre (editor de layout): { mapa?: [x, y, w, h], legenda?: [x, y, w, h] }
+  // em fração do quadro, y de cima. null = posição automática (locLeg)
+  layout: null,
+  // Nome em cima de cada área (só estado e região): '' | 'sigla' | 'nome' | 'sigla_valor'
+  rotulos: '',
   // Saída
   tipoMapa: 'figura',
   tileLayer: 'urbano',
@@ -91,6 +96,8 @@ function montarFormData(arquivo, aba, c, extras = {}) {
     col_valor: c.colValor,
     agregacao: c.agregacao,
     filtros: JSON.stringify(c.filtros || []),
+    layout: JSON.stringify(c.layout || null),
+    rotulos: c.rotulos || '',
     ...extras,
   };
   if (aba) campos.sheet_name = aba;
@@ -120,6 +127,11 @@ export async function gerar(arquivo, aba, config) {
     return lerJson(await fetch('/gerar-mapa-html', { method: 'POST', body: fd }));
   }
   return lerJson(await fetch('/gerar-mapa', { method: 'POST', body: montarFormData(arquivo, aba, config) }));
+}
+
+// Editor de layout: { proporcao, mapa: { imagem, caixa }, legenda: { imagem, caixa } | null } ou { erro }
+export async function gerarCamadas(arquivo, aba, config) {
+  return lerJson(await fetch('/gerar-mapa-camadas', { method: 'POST', body: montarFormData(arquivo, aba, config) }));
 }
 
 // Exportação em alta resolução: o servidor devolve o arquivo (png/svg) direto
@@ -166,7 +178,7 @@ export async function conversar({ mensagens, planilha, config, temMapa }, aoProg
       else if (ev.tipo === 'fim') return ev;
     }
   }
-  return { erro: 'A conexão com o servidor caiu antes da resposta. Tente de novo.' };
+  return { erro: 'Erro desconhecido.' };
 }
 
 // Feedback da versão beta: { tipo: 'positivo'|'negativo'|'geral', comentario, pedido, resposta, config, modo }

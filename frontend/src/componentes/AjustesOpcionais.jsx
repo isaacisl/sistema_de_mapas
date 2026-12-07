@@ -1,4 +1,4 @@
-// Ajustes opcionais (seções recolhíveis): linhas, legenda e título do mapa.
+// Ajustes opcionais (seções recolhíveis): linhas, legenda, nomes no mapa e título do mapa.
 import { useState } from 'react';
 import {
   Amostras, BotaoAjuda, CorComPersonalizada, Deslizante, Pilulas, Rotulo, Secao, SelectFontes,
@@ -99,6 +99,13 @@ export function SecaoLinhas({ config, mudar, aberta, aoAlternar }) {
   );
 }
 
+// Layout sem a posição livre da legenda (o mapa continua onde a pessoa deixou)
+function semLegendaLivre(layout) {
+  if (!layout?.legenda) return layout || null;
+  const { legenda, ...resto } = layout;
+  return Object.keys(resto).length ? resto : null;
+}
+
 function PreviaLegenda({ tipo }) {
   const info = PREV_LEGENDA[tipo] || PREV_LEGENDA['Contínua'];
   const v = info.visual;
@@ -134,6 +141,7 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
   const opac = desligado => ({ opacity: desligado ? 0.4 : 1 });
   const categorias = config.tipoViz === 'categorico' ? analise?.valores_unicos?.[config.colValor] : null;
   const tituloLegLigado = !sem && config.tituloLegAtivo;
+  const livre = !!config.layout?.legenda;
 
   return (
     <Secao
@@ -170,8 +178,10 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
 
       <div className="fg" style={{ marginTop: 6, ...opac(sem) }}>
         <label htmlFor="sel-loc-leg">Posição da legenda <span className="opc">(opcional)</span></label>
-        <select id="sel-loc-leg" className="form-select form-select-sm" value={config.locLeg} disabled={sem}
-          onChange={e => mudar({ locLeg: e.target.value })}>
+        {/* Com posição livre (editor de layout), escolher um canto desfaz a posição livre */}
+        <select id="sel-loc-leg" className="form-select form-select-sm" value={livre ? 'livre' : config.locLeg} disabled={sem}
+          onChange={e => mudar({ locLeg: e.target.value, layout: semLegendaLivre(config.layout) })}>
+          {livre && <option value="livre" disabled>Livre (editor de layout)</option>}
           {POSICOES_LEGENDA.map(p => <option key={p.valor} value={p.valor}>{p.nome}</option>)}
         </select>
       </div>
@@ -227,6 +237,43 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
             disabled={!tituloLegLigado} value={config.legTam} onChange={e => mudar({ legTam: e.target.value })} />
         </div>
       </div>
+    </Secao>
+  );
+}
+
+const TIPOS_ROTULO = [
+  { valor: 'sigla', rotulo: 'Sigla' },
+  { valor: 'nome', rotulo: 'Nome' },
+  { valor: 'sigla_valor', rotulo: 'Sigla e valor' },
+];
+
+// Nome de cada estado/região em cima da área (servidor: _desenhar_rotulos). Município não
+// tem: com milhares de áreas o mapa vira uma mancha de texto.
+export function SecaoRotulos({ config, mudar, aberta, aoAlternar }) {
+  const pode = config.nivel !== 'municipio';
+  const ligado = pode && !!config.rotulos;
+  return (
+    <Secao
+      id="sec-rotulos" icone="bi-tag" titulo="Nomes no mapa" aberta={aberta} aoAlternar={aoAlternar}
+      ajuda={<>Escreve a sigla ou o nome de cada estado (ou região) em cima dele. A cor do texto muda sozinha: branca nas áreas escuras, preta nas claras. Nos estados pequenos do Nordeste, <b>Nome</b> e <b>Sigla e valor</b> podem se sobrepor.</>}
+    >
+      <div className="d-flex align-items-center gap-2 mb-2">
+        <input type="checkbox" id="chk-rotulos" className="form-check-input mt-0" disabled={!pode}
+          checked={ligado} onChange={e => mudar({ rotulos: e.target.checked ? 'sigla' : '' })} />
+        <label htmlFor="chk-rotulos" style={{ fontSize: 12, margin: 0, cursor: pode ? 'pointer' : 'default' }}>
+          Mostrar o nome de cada área
+        </label>
+      </div>
+      {!pode && <small className="text-muted" style={{ fontSize: 11.5 }}>Disponível nos mapas por estado ou por região.</small>}
+      {ligado && (
+        <div className="fg">
+          <span className="lbl-s">O que escrever</span>
+          <Pilulas nome="tipo-rotulo" valor={config.rotulos} opcoes={TIPOS_ROTULO} aoMudar={v => mudar({ rotulos: v })} />
+          {config.nivel === 'regiao' && config.rotulos !== 'sigla_valor' && (
+            <small className="text-muted" style={{ fontSize: 11.5 }}>Região não tem sigla: aparece o nome (Norte, Sul…).</small>
+          )}
+        </div>
+      )}
     </Secao>
   );
 }

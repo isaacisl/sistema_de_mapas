@@ -7,19 +7,11 @@ import csv
 import os
 import random
 
-PASTA = os.path.join(os.path.dirname(__file__), "static", "exemplos")
+import pandas as pd
 
-CAPITAIS = [
-    ("1200401", "Rio Branco", "AC"), ("2704302", "Maceió", "AL"), ("1302603", "Manaus", "AM"),
-    ("1600303", "Macapá", "AP"), ("2927408", "Salvador", "BA"), ("2304400", "Fortaleza", "CE"),
-    ("5300108", "Brasília", "DF"), ("3205309", "Vitória", "ES"), ("5208707", "Goiânia", "GO"),
-    ("2111300", "São Luís", "MA"), ("3106200", "Belo Horizonte", "MG"), ("5002704", "Campo Grande", "MS"),
-    ("5103403", "Cuiabá", "MT"), ("1501402", "Belém", "PA"), ("2507507", "João Pessoa", "PB"),
-    ("2611606", "Recife", "PE"), ("2211001", "Teresina", "PI"), ("4106902", "Curitiba", "PR"),
-    ("3304557", "Rio de Janeiro", "RJ"), ("2408102", "Natal", "RN"), ("1100205", "Porto Velho", "RO"),
-    ("1400100", "Boa Vista", "RR"), ("4314902", "Porto Alegre", "RS"), ("4205407", "Florianópolis", "SC"),
-    ("2800308", "Aracaju", "SE"), ("3550308", "São Paulo", "SP"), ("1721000", "Palmas", "TO"),
-]
+PASTA = os.path.join(os.path.dirname(__file__), "static", "exemplos")
+# Lista dos municípios sai da mesma malha que o sistema usa no mapa (todo código casa)
+GEO_MUNICIPIOS = os.path.join(os.path.dirname(__file__), "geodata", "municipio.parquet")
 
 ESTADOS = [
     ("AC", "Acre", "Norte"), ("AL", "Alagoas", "Nordeste"), ("AM", "Amazonas", "Norte"),
@@ -38,6 +30,15 @@ REGIOES = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"]
 FAIXAS = ["Baixo", "Médio", "Alto"]
 
 
+def municipios():
+    """(código IBGE, nome, UF) dos 5.570 municípios, por UF e nome."""
+    df = pd.read_parquet(GEO_MUNICIPIOS, columns=["CD_MUN", "NM_MUN", "SIGLA_UF"])
+    # A malha traz as lagoas dos Patos e Mirim como "Área Operacional"; não são municípios
+    df = df[~df["NM_MUN"].str.startswith("Área Operacional")]
+    df = df.sort_values(["SIGLA_UF", "NM_MUN"])
+    return list(df.itertuples(index=False, name=None))
+
+
 def gravar(nome, cabecalho, linhas):
     # utf-8-sig + ";" para o Excel em português abrir com acentos e colunas certas
     with open(os.path.join(PASTA, nome), "w", newline="", encoding="utf-8-sig") as fh:
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     os.makedirs(PASTA, exist_ok=True)
     random.seed(2026)  # sempre os mesmos valores fictícios
     gravar("exemplo_municipios.csv", ["codigo_ibge", "municipio", "uf", "valor_exemplo", "faixa_exemplo"],
-           [(c, n, u, random.randint(100, 9999), random.choice(FAIXAS)) for c, n, u in CAPITAIS])
+           [(c, n, u, random.randint(100, 9999), random.choice(FAIXAS)) for c, n, u in municipios()])
     gravar("exemplo_estados.csv", ["uf", "estado", "regiao", "valor_exemplo", "faixa_exemplo"],
            [(s, n, r, random.randint(100, 9999), random.choice(FAIXAS)) for s, n, r in ESTADOS])
     gravar("exemplo_regioes.csv", ["regiao", "valor_exemplo"],

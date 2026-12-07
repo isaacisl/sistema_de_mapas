@@ -2039,6 +2039,102 @@ hr.divider {
   margin-top: 1px
 }
 
+/* Planilhas de exemplo na tela inicial do chat: um cartão por nível do mapa */
+.exemplos-inicio {
+  width: 100%;
+  max-width: 680px;
+  margin: 4px auto 24px
+}
+
+.exemplos-inicio h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2744;
+  margin-bottom: 12px
+}
+
+.exemplos-inicio ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px
+}
+
+.exemplos-inicio li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 14px 12px;
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-top: 3px solid var(--blue);
+  border-radius: 9px;
+  text-align: left
+}
+
+.exemplos-inicio li>i {
+  font-size: 22px;
+  color: var(--blue);
+  margin-bottom: 4px
+}
+
+.exemplos-inicio li b {
+  font-size: 15px;
+  color: #1a2744
+}
+
+.exemplos-inicio li span {
+  font-size: 12.5px;
+  color: #5a6474;
+  line-height: 1.4;
+  margin-bottom: 10px
+}
+
+.exemplos-inicio-acoes {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto
+}
+
+.exemplos-inicio-acoes .btn-pri {
+  flex: 1;
+  justify-content: center
+}
+
+.exemplos-inicio-acoes .btn-pri:focus-visible,
+.exemplos-inicio-acoes .btn-sec:focus-visible,
+.link-exemplos:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
+}
+
+@media (max-width: 640px) {
+  .exemplos-inicio ul {
+    grid-template-columns: 1fr
+  }
+}
+
+/* Modo manual: link para os modelos, abaixo da área de soltar a planilha */
+.link-exemplos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer
+}
+
+.link-exemplos:hover {
+  text-decoration: underline
+}
+
 /* Modo manual: a navegação some e a volta ao chat fica no topo do painel */
 #nav[hidden] {
   display: none
@@ -2549,3 +2645,155 @@ hr.divider {
 }
 .btn-tirar-filtro:hover { color: var(--blue); background: #dde7f7; }
 .btn-tirar-filtro:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* ── EDITOR DE LAYOUT (EditorLayout.jsx) ─────────────────────────────────────
+   Quadro branco = a imagem final; mapa e legenda são peças que se arrastam. */
+.editor-dica {
+  margin-bottom: 10px
+}
+
+.editor-palco {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  background: #e9edf3;
+  border-radius: 9px
+}
+
+.editor-quadro {
+  position: relative;
+  width: min(100%, calc(62vh * var(--proporcao)));
+  aspect-ratio: var(--proporcao);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 45, 122, .18);
+  touch-action: none;
+  user-select: none
+}
+
+.editor-peca {
+  position: absolute;
+  cursor: move;
+  outline: 1px dashed transparent;
+  touch-action: none
+}
+
+.editor-peca img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none
+}
+
+.editor-quadro:hover .editor-peca {
+  outline-color: #9fb4d6
+}
+
+.editor-peca.sel {
+  outline: 2px solid var(--blue);
+  z-index: 1
+}
+
+.editor-peca:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
+}
+
+.editor-nome {
+  position: absolute;
+  top: -22px;
+  left: -2px;
+  padding: 2px 7px;
+  border-radius: 5px 5px 0 0;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: none
+}
+
+.editor-peca.sel .editor-nome {
+  display: block
+}
+
+.editor-alca {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 2px solid var(--blue);
+  border-radius: 3px;
+  cursor: nwse-resize;
+  display: none
+}
+
+.editor-peca.sel .editor-alca,
+.editor-peca:hover .editor-alca {
+  display: block
+}
+
+.editor-rodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px
+}
+
+.editor-rodape small {
+  flex: 1;
+  font-size: 12.5px;
+  color: #6b778a
+}
+
+.editor-carregando,
+.editor-erro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 0;
+  justify-content: center;
+  font-size: 14px;
+  color: #5a6474
+}
+
+.editor-erro {
+  color: #b3261e
+}
+
+@media (max-width: 640px) {
+  .editor-rodape {
+    flex-wrap: wrap
+  }
+
+  .editor-rodape small {
+    flex-basis: 100%
+  }
+}
+
+/* Botão "Editar layout" no cabeçalho do mapa (modo manual): secundário, ao lado dos downloads */
+#btn-layout {
+  padding: 6px 12px;
+  border: 1px solid #c9d6ea;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px
+}
+
+#btn-layout:hover:not(:disabled) {
+  background: #eef3fb
+}
+
+#btn-layout:disabled {
+  color: #90a4ae;
+  border-color: #dde3ec;
+  cursor: not-allowed
+}

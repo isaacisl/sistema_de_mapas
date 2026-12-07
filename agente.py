@@ -136,6 +136,8 @@ def config_para_form(c: dict) -> dict:
         "nivel": c["nivel"],
         "agregacao": c["agregacao"],
         "filtros": json.dumps(c.get("filtros") or [], ensure_ascii=False),
+        "layout": json.dumps(c.get("layout")),
+        "rotulos": c.get("rotulos") or "",
     }
 
 
@@ -473,6 +475,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
         divisas_municipios: Optional[bool] = None,
         cores_categorias: Optional[dict[str, str]] = None,
         filtros: Optional[list[Filtro]] = None,
+        rotulos: Optional[Literal["", "sigla", "nome", "sigla_valor"]] = None,
     ) -> str:
         """Gera o mapa e mostra para o usuário. Parâmetros omitidos mantêm o valor do mapa atual
         (ou o padrão, no primeiro mapa). Devolve um resumo do resultado ou o erro.
@@ -489,13 +492,14 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             foco_regiao: Mostra só esta região. "" para o Brasil todo.
             tipo_legenda: Tipo de legenda. "Faixa e Contagem" mostra faixa de valores e quantas áreas há em cada cor. "Nome e valor" lista cada área com o seu valor, do maior para o menor (até 30 linhas).
             classes_legenda: Número de faixas/cores da legenda (2 a 9).
-            posicao_legenda: Canto do mapa onde fica a legenda.
+            posicao_legenda: Canto do mapa onde fica a legenda. Desfaz a posição que o usuário montou no editor de layout.
             titulo_legenda: Título da legenda. "" usa o nome da coluna de valor.
             titulo: Título do mapa, curto e legível. No primeiro mapa, sempre mande um. "" só se o usuário pedir sem título.
             divisas_estados: Desenhar as divisas dos estados.
             divisas_regioes: Desenhar as divisas das regiões.
             divisas_municipios: Desenhar as divisas dos municípios.
             cores_categorias: Só para "categorico": cor (hex, ex. "#c62828") de cada categoria, pelo valor exato.
+            rotulos: Escreve em cima de cada área: "sigla" (SP, BA…; use esta quando o usuário pedir os nomes dos estados), "nome" (nome completo; nos estados pequenos do Nordeste se sobrepõe), "sigla_valor" (sigla e o valor). "" tira. Em mapa por UF, se omitido, sai "sigla" por padrão. Só funciona com nivel "uf" ou "regiao" (região mostra sempre o nome); em município não existe, avise o usuário.
             filtros: Usa só as linhas da planilha que passam em TODOS estes filtros (ex.: só "Prefeito", só 2024, população > 50000). Omitido mantém os filtros atuais; [] remove todos. Mande a lista completa (os que continuam + os novos).
         """
         df = estado["df"]
@@ -509,6 +513,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             "focoUf": foco_uf, "focoRegiao": foco_regiao, "tipoLegenda": tipo_legenda,
             "locLeg": posicao_legenda, "tituloLeg": titulo_legenda,
             "showUf": divisas_estados, "showReg": divisas_regioes, "showMun": divisas_municipios,
+            "rotulos": rotulos,
         }
         c.update({k: v for k, v in mudancas.items() if v is not None})
         if classes_legenda is not None:
@@ -522,6 +527,9 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             c["catCores"] = {k: _sem_cinza(v, usadas) for k, v in cores_categorias.items()}
         if filtros is not None:
             c["filtros"] = [f.model_dump(exclude_none=True) for f in filtros]
+        if posicao_legenda is not None and c.get("layout"):
+            # Canto escolhido vale mais que a posição livre do editor de layout
+            c["layout"] = {k: v for k, v in c["layout"].items() if k != "legenda"} or None
         if foco_uf:
             c["focoRegiao"] = ""
         if foco_regiao:
@@ -536,6 +544,12 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             if titulo is None and not c.get("tituloAtivo"):
                 c["tituloAtivo"] = True
                 c["tituloTexto"] = _titulo_automatico(c)
+        # Mapa por UF sai com as siglas em cima de cada estado: no primeiro mapa ou quando
+        # o nível acabou de virar "uf". Em ajustes do mesmo mapa, vale o que está na tela.
+        primeiro = not tem_mapa and not estado.get("gerou")
+        virou_uf = primeiro or estado["config"].get("nivel") != "uf"
+        if rotulos is None and c["nivel"] == "uf" and virou_uf and not c.get("rotulos"):
+            c["rotulos"] = "sigla"
         if c["tipoViz"] == "categorico" and c["colValor"]:
             # Igual ao front (resolverCatCores): cor escolhida ou a padrão pela posição.
             # Sem isso o matplotlib usa a paleta, e a primeira categoria fica quase branca.
@@ -558,6 +572,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             raise ToolError(f"Erro ao gerar o mapa: {e}")
 
         estado["config"] = c
+        estado["gerou"] = True
         estado["mapa"] = {"png": png, "avisos": avisos, "config": c}
         avisar("Conferindo o mapa…")
         resumo = {"ok": True}

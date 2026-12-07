@@ -1,28 +1,5572 @@
 ﻿codigo_ibge;municipio;uf;valor_exemplo;faixa_exemplo
-1200401;Rio Branco;AC;2051;Médio
-2704302;Maceió;AL;8333;Alto
-1302603;Manaus;AM;1781;Baixo
-1600303;Macapá;AP;9947;Alto
-2927408;Salvador;BA;9218;Médio
-2304400;Fortaleza;CE;9480;Alto
-5300108;Brasília;DF;8142;Alto
-3205309;Vitória;ES;7326;Baixo
-5208707;Goiânia;GO;141;Alto
-2111300;São Luís;MA;1422;Baixo
-3106200;Belo Horizonte;MG;4806;Baixo
-5002704;Campo Grande;MS;7467;Baixo
-5103403;Cuiabá;MT;8132;Alto
-1501402;Belém;PA;5248;Baixo
-2507507;João Pessoa;PB;6608;Médio
-2611606;Recife;PE;5796;Médio
-2211001;Teresina;PI;6266;Alto
-4106902;Curitiba;PR;8514;Alto
-3304557;Rio de Janeiro;RJ;1350;Alto
-2408102;Natal;RN;5677;Baixo
-1100205;Porto Velho;RO;9233;Alto
-1400100;Boa Vista;RR;4886;Médio
-4314902;Porto Alegre;RS;7594;Baixo
-4205407;Florianópolis;SC;9560;Médio
-2800308;Aracaju;SE;505;Alto
-3550308;São Paulo;SP;6143;Médio
-1721000;Palmas;TO;7654;Médio
+1200013;Acrelândia;AC;2051;Médio
+1200054;Assis Brasil;AC;8333;Alto
+1200104;Brasiléia;AC;1781;Baixo
+1200138;Bujari;AC;9947;Alto
+1200179;Capixaba;AC;9218;Médio
+1200203;Cruzeiro do Sul;AC;9480;Alto
+1200252;Epitaciolândia;AC;8142;Alto
+1200302;Feijó;AC;7326;Baixo
+1200328;Jordão;AC;141;Alto
+1200344;Manoel Urbano;AC;1422;Baixo
+1200351;Marechal Thaumaturgo;AC;4806;Baixo
+1200336;Mâncio Lima;AC;7467;Baixo
+1200385;Plácido de Castro;AC;8132;Alto
+1200807;Porto Acre;AC;5248;Baixo
+1200393;Porto Walter;AC;6608;Médio
+1200401;Rio Branco;AC;5796;Médio
+1200427;Rodrigues Alves;AC;6266;Alto
+1200435;Santa Rosa do Purus;AC;8514;Alto
+1200500;Sena Madureira;AC;1350;Alto
+1200450;Senador Guiomard;AC;5677;Baixo
+1200609;Tarauacá;AC;9233;Alto
+1200708;Xapuri;AC;4886;Médio
+2700201;Anadia;AL;7594;Baixo
+2700300;Arapiraca;AL;9560;Médio
+2700409;Atalaia;AL;505;Alto
+2700508;Barra de Santo Antônio;AL;6143;Médio
+2700607;Barra de São Miguel;AL;7654;Médio
+2700706;Batalha;AL;1585;Médio
+2700904;Belo Monte;AL;9696;Alto
+2700805;Belém;AL;8266;Baixo
+2701001;Boca da Mata;AL;7070;Alto
+2701100;Branquinha;AL;9933;Médio
+2701209;Cacimbinhas;AL;6623;Alto
+2701308;Cajueiro;AL;4337;Médio
+2701357;Campestre;AL;9340;Médio
+2701407;Campo Alegre;AL;8504;Alto
+2701506;Campo Grande;AL;515;Alto
+2701605;Canapi;AL;3778;Baixo
+2701704;Capela;AL;900;Alto
+2701803;Carneiros;AL;8672;Alto
+2701902;Chã Preta;AL;1780;Alto
+2702009;Coité do Nóia;AL;7135;Médio
+2702108;Colônia Leopoldina;AL;2433;Médio
+2702207;Coqueiro Seco;AL;3850;Baixo
+2702306;Coruripe;AL;7584;Alto
+2702355;Craíbas;AL;7790;Alto
+2702405;Delmiro Gouveia;AL;9039;Médio
+2702504;Dois Riachos;AL;9271;Médio
+2702553;Estrela de Alagoas;AL;5140;Alto
+2702603;Feira Grande;AL;8323;Alto
+2702702;Feliz Deserto;AL;7946;Médio
+2702801;Flexeiras;AL;7195;Baixo
+2702900;Girau do Ponciano;AL;4923;Médio
+2703007;Ibateguara;AL;251;Baixo
+2703106;Igaci;AL;2555;Alto
+2703205;Igreja Nova;AL;9885;Médio
+2703304;Inhapi;AL;8667;Médio
+2703403;Jacaré dos Homens;AL;5997;Baixo
+2703502;Jacuípe;AL;4361;Alto
+2703601;Japaratinga;AL;8055;Médio
+2703700;Jaramataia;AL;8476;Médio
+2703759;Jequiá da Praia;AL;7214;Alto
+2703809;Joaquim Gomes;AL;650;Médio
+2703908;Jundiá;AL;5288;Médio
+2704005;Junqueiro;AL;1711;Médio
+2704104;Lagoa da Canoa;AL;8540;Médio
+2704203;Limoeiro de Anadia;AL;7520;Baixo
+2704302;Maceió;AL;7075;Alto
+2704401;Major Isidoro;AL;7950;Baixo
+2704906;Mar Vermelho;AL;4465;Médio
+2704500;Maragogi;AL;6164;Baixo
+2704609;Maravilha;AL;3288;Alto
+2704708;Marechal Deodoro;AL;6838;Baixo
+2704807;Maribondo;AL;7462;Baixo
+2705002;Mata Grande;AL;1610;Baixo
+2705101;Matriz de Camaragibe;AL;7492;Alto
+2705200;Messias;AL;9055;Baixo
+2705309;Minador do Negrão;AL;3357;Baixo
+2705408;Monteirópolis;AL;2079;Alto
+2705507;Murici;AL;831;Alto
+2705606;Novo Lino;AL;4499;Alto
+2705903;Olho d'Água Grande;AL;5953;Baixo
+2705705;Olho d'Água das Flores;AL;184;Médio
+2705804;Olho d'Água do Casado;AL;9652;Alto
+2706000;Olivença;AL;8160;Alto
+2706109;Ouro Branco;AL;2309;Alto
+2706208;Palestina;AL;3752;Médio
+2706307;Palmeira dos Índios;AL;9732;Baixo
+2706422;Pariconha;AL;9899;Alto
+2706448;Paripueira;AL;8369;Médio
+2706505;Passo de Camaragibe;AL;1483;Médio
+2706604;Paulo Jacinto;AL;2723;Baixo
+2706703;Penedo;AL;9701;Médio
+2706802;Piaçabuçu;AL;8418;Médio
+2706901;Pilar;AL;6496;Baixo
+2707008;Pindoba;AL;8620;Baixo
+2707107;Piranhas;AL;6260;Baixo
+2707305;Porto Calvo;AL;1838;Médio
+2707503;Porto Real do Colégio;AL;1303;Baixo
+2707404;Porto de Pedras;AL;5785;Alto
+2707206;Poço das Trincheiras;AL;5890;Baixo
+2706406;Pão de Açúcar;AL;519;Alto
+2707602;Quebrangulo;AL;7899;Médio
+2707701;Rio Largo;AL;5075;Médio
+2707800;Roteiro;AL;5441;Baixo
+2707909;Santa Luzia do Norte;AL;8252;Médio
+2708006;Santana do Ipanema;AL;9465;Alto
+2708105;Santana do Mundaú;AL;2897;Baixo
+2708907;Satuba;AL;9787;Alto
+2708956;Senador Rui Palmeira;AL;3491;Médio
+2708204;São Brás;AL;5611;Médio
+2708303;São José da Laje;AL;9901;Baixo
+2708402;São José da Tapera;AL;1238;Alto
+2708501;São Luís do Quitunde;AL;6639;Baixo
+2708600;São Miguel dos Campos;AL;3302;Alto
+2708709;São Miguel dos Milagres;AL;2940;Baixo
+2708808;São Sebastião;AL;9025;Baixo
+2709004;Tanque d'Arca;AL;7502;Alto
+2709103;Taquarana;AL;3188;Médio
+2709152;Teotônio Vilela;AL;435;Baixo
+2709202;Traipu;AL;8782;Baixo
+2709301;União dos Palmares;AL;8568;Baixo
+2709400;Viçosa;AL;2727;Alto
+2700102;Água Branca;AL;3147;Médio
+1300029;Alvarães;AM;4569;Médio
+1300060;Amaturá;AM;8832;Médio
+1300086;Anamã;AM;1388;Médio
+1300102;Anori;AM;5095;Baixo
+1300144;Apuí;AM;5737;Baixo
+1300201;Atalaia do Norte;AM;4416;Médio
+1300300;Autazes;AM;8252;Médio
+1300409;Barcelos;AM;4813;Médio
+1300508;Barreirinha;AM;2999;Médio
+1300607;Benjamin Constant;AM;8608;Médio
+1300631;Beruri;AM;7384;Baixo
+1300680;Boa Vista do Ramos;AM;8738;Alto
+1300706;Boca do Acre;AM;4586;Baixo
+1300805;Borba;AM;3611;Baixo
+1300839;Caapiranga;AM;180;Baixo
+1300904;Canutama;AM;7540;Alto
+1301001;Carauari;AM;5513;Médio
+1301100;Careiro;AM;9030;Alto
+1301159;Careiro da Várzea;AM;3089;Baixo
+1301209;Coari;AM;5866;Baixo
+1301308;Codajás;AM;5862;Alto
+1301407;Eirunepé;AM;9477;Alto
+1301506;Envira;AM;3647;Baixo
+1301605;Fonte Boa;AM;4695;Alto
+1301654;Guajará;AM;9406;Alto
+1301704;Humaitá;AM;3613;Alto
+1301803;Ipixuna;AM;4928;Alto
+1301852;Iranduba;AM;4492;Alto
+1301902;Itacoatiara;AM;9205;Baixo
+1301951;Itamarati;AM;1762;Médio
+1302009;Itapiranga;AM;1679;Médio
+1302108;Japurá;AM;2906;Baixo
+1302207;Juruá;AM;1090;Médio
+1302306;Jutaí;AM;3139;Alto
+1302405;Lábrea;AM;1841;Alto
+1302504;Manacapuru;AM;5237;Médio
+1302553;Manaquiri;AM;9735;Baixo
+1302603;Manaus;AM;4868;Médio
+1302702;Manicoré;AM;2744;Médio
+1302801;Maraã;AM;4296;Baixo
+1302900;Maués;AM;327;Médio
+1303007;Nhamundá;AM;4311;Médio
+1303106;Nova Olinda do Norte;AM;352;Baixo
+1303205;Novo Airão;AM;1680;Baixo
+1303304;Novo Aripuanã;AM;476;Médio
+1303403;Parintins;AM;2115;Baixo
+1303502;Pauini;AM;9294;Alto
+1303536;Presidente Figueiredo;AM;5839;Médio
+1303569;Rio Preto da Eva;AM;7571;Alto
+1303601;Santa Isabel do Rio Negro;AM;722;Médio
+1303700;Santo Antônio do Içá;AM;5278;Alto
+1304005;Silves;AM;3632;Alto
+1303809;São Gabriel da Cachoeira;AM;7680;Médio
+1303908;São Paulo de Olivença;AM;2056;Alto
+1303957;São Sebastião do Uatumã;AM;6230;Alto
+1304062;Tabatinga;AM;4221;Médio
+1304104;Tapauá;AM;4882;Médio
+1304203;Tefé;AM;1044;Alto
+1304237;Tonantins;AM;7255;Baixo
+1304260;Uarini;AM;4710;Alto
+1304302;Urucará;AM;5515;Médio
+1304401;Urucurituba;AM;2104;Médio
+1600105;Amapá;AP;6926;Médio
+1600204;Calçoene;AP;9694;Baixo
+1600212;Cutias;AP;8982;Médio
+1600238;Ferreira Gomes;AP;3334;Alto
+1600253;Itaubal;AP;1019;Alto
+1600279;Laranjal do Jari;AP;1944;Baixo
+1600303;Macapá;AP;2110;Baixo
+1600402;Mazagão;AP;711;Baixo
+1600501;Oiapoque;AP;8662;Médio
+1600154;Pedra Branca do Amapari;AP;9880;Alto
+1600535;Porto Grande;AP;5051;Baixo
+1600550;Pracuúba;AP;7059;Alto
+1600600;Santana;AP;2169;Médio
+1600055;Serra do Navio;AP;6904;Médio
+1600709;Tartarugalzinho;AP;6279;Baixo
+1600808;Vitória do Jari;AP;6997;Alto
+2900207;Abaré;BA;3697;Baixo
+2900108;Abaíra;BA;3105;Alto
+2900306;Acajutiba;BA;565;Alto
+2900355;Adustina;BA;8969;Alto
+2900603;Aiquara;BA;9191;Médio
+2900702;Alagoinhas;BA;4277;Baixo
+2900801;Alcobaça;BA;3839;Baixo
+2900900;Almadina;BA;371;Médio
+2901007;Amargosa;BA;8966;Médio
+2901106;Amélia Rodrigues;BA;6946;Médio
+2901155;América Dourada;BA;5256;Baixo
+2901205;Anagé;BA;9826;Baixo
+2901304;Andaraí;BA;3037;Alto
+2901353;Andorinha;BA;722;Alto
+2901403;Angical;BA;8522;Médio
+2901502;Anguera;BA;5682;Alto
+2901601;Antas;BA;8627;Alto
+2901700;Antônio Cardoso;BA;5301;Baixo
+2901809;Antônio Gonçalves;BA;286;Alto
+2901908;Aporá;BA;4078;Médio
+2901957;Apuarema;BA;1055;Baixo
+2902005;Aracatu;BA;8433;Baixo
+2902104;Araci;BA;6638;Alto
+2902203;Aramari;BA;5997;Baixo
+2902252;Arataca;BA;9301;Médio
+2902302;Aratuípe;BA;5730;Baixo
+2902054;Araçás;BA;6239;Médio
+2902401;Aurelino Leal;BA;7624;Alto
+2902500;Baianópolis;BA;7596;Alto
+2902609;Baixa Grande;BA;7867;Alto
+2902658;Banzaê;BA;9612;Médio
+2902708;Barra;BA;3178;Baixo
+2902807;Barra da Estiva;BA;6826;Baixo
+2902906;Barra do Choça;BA;8043;Baixo
+2903003;Barra do Mendes;BA;5907;Alto
+2903102;Barra do Rocha;BA;6790;Baixo
+2903201;Barreiras;BA;2927;Baixo
+2903235;Barro Alto;BA;4999;Médio
+2903300;Barro Preto;BA;9057;Alto
+2903276;Barrocas;BA;4442;Baixo
+2903409;Belmonte;BA;1750;Baixo
+2903508;Belo Campo;BA;8839;Baixo
+2903607;Biritinga;BA;9641;Médio
+2903706;Boa Nova;BA;9481;Baixo
+2903805;Boa Vista do Tupim;BA;6543;Médio
+2903904;Bom Jesus da Lapa;BA;8930;Alto
+2903953;Bom Jesus da Serra;BA;2689;Alto
+2904001;Boninal;BA;1819;Baixo
+2904050;Bonito;BA;2424;Alto
+2904100;Boquira;BA;6476;Médio
+2904209;Botuporã;BA;9070;Médio
+2904407;Brejolândia;BA;5185;Baixo
+2904308;Brejões;BA;9811;Alto
+2904506;Brotas de Macaúbas;BA;3209;Baixo
+2904605;Brumado;BA;4899;Médio
+2904704;Buerarema;BA;8966;Médio
+2904753;Buritirama;BA;5952;Baixo
+2904803;Caatiba;BA;6467;Baixo
+2904852;Cabaceiras do Paraguaçu;BA;254;Alto
+2904902;Cachoeira;BA;7964;Médio
+2905008;Caculé;BA;5927;Alto
+2905156;Caetanos;BA;2899;Alto
+2905206;Caetité;BA;8557;Baixo
+2905305;Cafarnaum;BA;3042;Médio
+2905404;Cairu;BA;8932;Baixo
+2905503;Caldeirão Grande;BA;2785;Baixo
+2905602;Camacan;BA;2011;Alto
+2905800;Camamu;BA;132;Médio
+2905701;Camaçari;BA;1142;Médio
+2905909;Campo Alegre de Lourdes;BA;5058;Baixo
+2906006;Campo Formoso;BA;8818;Baixo
+2906204;Canarana;BA;9922;Alto
+2906303;Canavieiras;BA;4165;Baixo
+2906402;Candeal;BA;1841;Médio
+2906501;Candeias;BA;8039;Baixo
+2906600;Candiba;BA;1298;Médio
+2906808;Cansanção;BA;4401;Alto
+2906824;Canudos;BA;5039;Alto
+2906105;Canápolis;BA;2025;Médio
+2906857;Capela do Alto Alegre;BA;7872;Médio
+2906873;Capim Grosso;BA;2081;Alto
+2906907;Caravelas;BA;8602;Baixo
+2906899;Caraíbas;BA;5976;Alto
+2907004;Cardeal da Silva;BA;7570;Alto
+2907103;Carinhanha;BA;5754;Baixo
+2907202;Casa Nova;BA;1231;Baixo
+2907301;Castro Alves;BA;8207;Médio
+2907400;Catolândia;BA;4446;Alto
+2907509;Catu;BA;3803;Baixo
+2907558;Caturama;BA;5424;Médio
+2905107;Caém;BA;8394;Alto
+2907608;Central;BA;5534;Médio
+2907707;Chorrochó;BA;8180;Médio
+2907905;Cipó;BA;5239;Baixo
+2908002;Coaraci;BA;3319;Médio
+2908101;Cocos;BA;3707;Alto
+2908200;Conceição da Feira;BA;5810;Médio
+2908309;Conceição do Almeida;BA;6812;Alto
+2908408;Conceição do Coité;BA;6352;Baixo
+2908507;Conceição do Jacuípe;BA;2629;Médio
+2908606;Conde;BA;9382;Alto
+2908705;Condeúba;BA;2190;Médio
+2908804;Contendas do Sincorá;BA;4484;Médio
+2908903;Coração de Maria;BA;2030;Médio
+2909000;Cordeiros;BA;4465;Médio
+2909109;Coribe;BA;4419;Baixo
+2909208;Coronel João Sá;BA;9031;Alto
+2909307;Correntina;BA;4493;Baixo
+2909406;Cotegipe;BA;5535;Baixo
+2909505;Cravolândia;BA;9296;Baixo
+2909703;Cristópolis;BA;4489;Médio
+2909604;Crisópolis;BA;9510;Médio
+2909802;Cruz das Almas;BA;6673;Médio
+2909901;Curaçá;BA;455;Alto
+2906709;Cândido Sales;BA;5493;Alto
+2907806;Cícero Dantas;BA;6811;Médio
+2910057;Dias d'Ávila;BA;1656;Alto
+2910107;Dom Basílio;BA;8204;Alto
+2910206;Dom Macedo Costa;BA;9052;Alto
+2910008;Dário Meira;BA;3539;Médio
+2910305;Elísio Medrado;BA;5869;Alto
+2910404;Encruzilhada;BA;5514;Baixo
+2910503;Entre Rios;BA;6649;Alto
+2910602;Esplanada;BA;2933;Baixo
+2910701;Euclides da Cunha;BA;4475;Alto
+2910727;Eunápolis;BA;4231;Baixo
+2910776;Feira da Mata;BA;5572;Alto
+2910800;Feira de Santana;BA;6893;Médio
+2910859;Filadélfia;BA;8012;Médio
+2910909;Firmino Alves;BA;292;Baixo
+2911006;Floresta Azul;BA;3702;Alto
+2911105;Formosa do Rio Preto;BA;2079;Alto
+2910750;Fátima;BA;4501;Médio
+2911204;Gandu;BA;391;Baixo
+2911253;Gavião;BA;7589;Alto
+2911303;Gentio do Ouro;BA;4636;Alto
+2911402;Glória;BA;6152;Baixo
+2911501;Gongogi;BA;9205;Alto
+2911600;Governador Mangabeira;BA;3174;Alto
+2911659;Guajeru;BA;286;Baixo
+2911709;Guanambi;BA;2653;Médio
+2911808;Guaratinga;BA;3694;Médio
+2911857;Heliópolis;BA;3481;Alto
+2911907;Iaçu;BA;2898;Alto
+2912004;Ibiassucê;BA;5169;Baixo
+2912103;Ibicaraí;BA;9399;Médio
+2912202;Ibicoara;BA;8649;Alto
+2912301;Ibicuí;BA;9751;Alto
+2912400;Ibipeba;BA;2283;Baixo
+2912509;Ibipitanga;BA;563;Médio
+2912608;Ibiquera;BA;6973;Baixo
+2912707;Ibirapitanga;BA;3135;Alto
+2912806;Ibirapuã;BA;8511;Baixo
+2912905;Ibirataia;BA;7813;Alto
+2913002;Ibitiara;BA;5691;Médio
+2913101;Ibititá;BA;5792;Médio
+2913200;Ibotirama;BA;7959;Médio
+2913309;Ichu;BA;8100;Médio
+2913408;Igaporã;BA;4197;Baixo
+2913457;Igrapiúna;BA;8128;Baixo
+2913507;Iguaí;BA;456;Médio
+2913606;Ilhéus;BA;6099;Médio
+2913705;Inhambupe;BA;7736;Baixo
+2913804;Ipecaetá;BA;6121;Médio
+2913903;Ipiaú;BA;8493;Alto
+2914000;Ipirá;BA;6652;Médio
+2914109;Ipupiara;BA;3676;Alto
+2914208;Irajuba;BA;987;Médio
+2914307;Iramaia;BA;1157;Alto
+2914406;Iraquara;BA;8438;Alto
+2914505;Irará;BA;8820;Médio
+2914604;Irecê;BA;8006;Alto
+2914653;Itabela;BA;1586;Alto
+2914703;Itaberaba;BA;8659;Alto
+2914802;Itabuna;BA;5426;Médio
+2914901;Itacaré;BA;5309;Alto
+2915007;Itaeté;BA;5664;Médio
+2915106;Itagi;BA;3068;Baixo
+2915205;Itagibá;BA;9308;Baixo
+2915304;Itagimirim;BA;4318;Alto
+2915353;Itaguaçu da Bahia;BA;8628;Médio
+2915403;Itaju do Colônia;BA;1842;Alto
+2915502;Itajuípe;BA;3619;Baixo
+2915601;Itamaraju;BA;7699;Baixo
+2915700;Itamari;BA;3535;Médio
+2915809;Itambé;BA;8423;Alto
+2915908;Itanagra;BA;2172;Alto
+2916005;Itanhém;BA;3561;Médio
+2916104;Itaparica;BA;8104;Baixo
+2916302;Itapebi;BA;9256;Alto
+2916401;Itapetinga;BA;5437;Médio
+2916500;Itapicuru;BA;6522;Alto
+2916609;Itapitanga;BA;8932;Baixo
+2916203;Itapé;BA;2590;Alto
+2916708;Itaquara;BA;9132;Alto
+2916807;Itarantim;BA;2608;Alto
+2916856;Itatim;BA;2458;Baixo
+2916906;Itiruçu;BA;9487;Baixo
+2917003;Itiúba;BA;665;Médio
+2917102;Itororó;BA;5004;Baixo
+2917201;Ituaçu;BA;2380;Médio
+2917300;Ituberá;BA;8952;Alto
+2917334;Iuiu;BA;5943;Baixo
+2917359;Jaborandi;BA;7592;Baixo
+2917409;Jacaraci;BA;3156;Alto
+2917508;Jacobina;BA;978;Baixo
+2917607;Jaguaquara;BA;2621;Médio
+2917706;Jaguarari;BA;8123;Alto
+2917805;Jaguaripe;BA;575;Médio
+2917904;Jandaíra;BA;3719;Alto
+2918001;Jequié;BA;6066;Alto
+2918100;Jeremoabo;BA;1607;Médio
+2918209;Jiquiriçá;BA;6764;Baixo
+2918308;Jitaúna;BA;5416;Baixo
+2918357;João Dourado;BA;8426;Baixo
+2918407;Juazeiro;BA;7814;Baixo
+2918456;Jucuruçu;BA;1053;Baixo
+2918506;Jussara;BA;5883;Alto
+2918555;Jussari;BA;4314;Médio
+2918605;Jussiape;BA;560;Baixo
+2918704;Lafaiete Coutinho;BA;8345;Baixo
+2918753;Lagoa Real;BA;1575;Médio
+2918803;Laje;BA;7196;Baixo
+2919009;Lajedinho;BA;2896;Baixo
+2919058;Lajedo do Tabocal;BA;3780;Alto
+2918902;Lajedão;BA;8202;Baixo
+2919108;Lamarão;BA;6200;Baixo
+2919157;Lapão;BA;8879;Médio
+2919207;Lauro de Freitas;BA;7033;Médio
+2919306;Lençóis;BA;6050;Alto
+2919405;Licínio de Almeida;BA;3527;Médio
+2919504;Livramento de Nossa Senhora;BA;7316;Alto
+2919553;Luís Eduardo Magalhães;BA;7993;Baixo
+2919603;Macajuba;BA;3557;Alto
+2919702;Macarani;BA;3302;Baixo
+2919801;Macaúbas;BA;1391;Médio
+2919900;Macururé;BA;2689;Baixo
+2919926;Madre de Deus;BA;2920;Baixo
+2919959;Maetinga;BA;7203;Baixo
+2920007;Maiquinique;BA;7110;Baixo
+2920106;Mairi;BA;9060;Baixo
+2920205;Malhada;BA;4502;Médio
+2920304;Malhada de Pedras;BA;6083;Médio
+2920403;Manoel Vitorino;BA;256;Médio
+2920452;Mansidão;BA;8636;Médio
+2920502;Maracás;BA;4574;Médio
+2920601;Maragogipe;BA;8098;Baixo
+2920700;Maraú;BA;1860;Baixo
+2920809;Marcionílio Souza;BA;9269;Baixo
+2920908;Mascote;BA;5981;Médio
+2921005;Mata de São João;BA;6283;Alto
+2921054;Matina;BA;9816;Baixo
+2921104;Medeiros Neto;BA;9278;Médio
+2921203;Miguel Calmon;BA;4275;Alto
+2921302;Milagres;BA;1391;Médio
+2921401;Mirangaba;BA;7776;Médio
+2921450;Mirante;BA;9047;Alto
+2921500;Monte Santo;BA;8788;Baixo
+2921609;Morpará;BA;4623;Médio
+2921708;Morro do Chapéu;BA;709;Baixo
+2921807;Mortugaba;BA;9769;Baixo
+2921906;Mucugê;BA;1250;Alto
+2922003;Mucuri;BA;7512;Alto
+2922052;Mulungu do Morro;BA;1882;Médio
+2922102;Mundo Novo;BA;9520;Médio
+2922201;Muniz Ferreira;BA;7941;Alto
+2922250;Muquém do São Francisco;BA;459;Baixo
+2922300;Muritiba;BA;5316;Baixo
+2922409;Mutuípe;BA;535;Baixo
+2922508;Nazaré;BA;6519;Baixo
+2922607;Nilo Peçanha;BA;2855;Alto
+2922656;Nordestina;BA;4277;Baixo
+2922706;Nova Canaã;BA;856;Alto
+2922730;Nova Fátima;BA;1265;Alto
+2922755;Nova Ibiá;BA;8633;Baixo
+2922805;Nova Itarana;BA;5587;Alto
+2922854;Nova Redenção;BA;2610;Médio
+2922904;Nova Soure;BA;7813;Baixo
+2923001;Nova Viçosa;BA;5379;Alto
+2923035;Novo Horizonte;BA;7778;Alto
+2923050;Novo Triunfo;BA;4073;Médio
+2923100;Olindina;BA;4006;Alto
+2923209;Oliveira dos Brejinhos;BA;5221;Médio
+2923308;Ouriçangas;BA;776;Médio
+2923357;Ourolândia;BA;4183;Alto
+2923407;Palmas de Monte Alto;BA;3119;Médio
+2923506;Palmeiras;BA;3190;Baixo
+2923605;Paramirim;BA;9739;Médio
+2923704;Paratinga;BA;9775;Médio
+2923803;Paripiranga;BA;8010;Alto
+2923902;Pau Brasil;BA;367;Médio
+2924009;Paulo Afonso;BA;3680;Médio
+2924207;Pedro Alexandre;BA;657;Alto
+2924108;Pedrão;BA;7725;Baixo
+2924306;Piatã;BA;4927;Baixo
+2924405;Pilão Arcado;BA;8641;Médio
+2924504;Pindaí;BA;4479;Médio
+2924603;Pindobaçu;BA;9608;Baixo
+2924652;Pintadas;BA;5891;Alto
+2924678;Piraí do Norte;BA;8619;Baixo
+2924702;Piripá;BA;8789;Baixo
+2924801;Piritiba;BA;9320;Médio
+2924900;Planaltino;BA;3652;Alto
+2925006;Planalto;BA;1344;Alto
+2925204;Pojuca;BA;2886;Médio
+2925253;Ponto Novo;BA;6742;Baixo
+2925303;Porto Seguro;BA;1831;Médio
+2925402;Potiraguá;BA;6668;Baixo
+2925105;Poções;BA;4102;Baixo
+2925501;Prado;BA;937;Médio
+2925600;Presidente Dutra;BA;2868;Alto
+2925709;Presidente Jânio Quadros;BA;4464;Médio
+2925758;Presidente Tancredo Neves;BA;1485;Médio
+2924058;Pé de Serra;BA;2846;Baixo
+2925808;Queimadas;BA;3680;Alto
+2925907;Quijingue;BA;9313;Baixo
+2925931;Quixabeira;BA;7430;Alto
+2925956;Rafael Jambeiro;BA;682;Médio
+2926004;Remanso;BA;7750;Alto
+2926103;Retirolândia;BA;667;Baixo
+2926400;Riacho de Santana;BA;7988;Baixo
+2926202;Riachão das Neves;BA;4872;Baixo
+2926301;Riachão do Jacuípe;BA;2858;Alto
+2926509;Ribeira do Amparo;BA;1173;Médio
+2926608;Ribeira do Pombal;BA;3452;Baixo
+2926657;Ribeirão do Largo;BA;4800;Alto
+2927002;Rio Real;BA;814;Médio
+2926707;Rio de Contas;BA;4349;Baixo
+2926806;Rio do Antônio;BA;9054;Baixo
+2926905;Rio do Pires;BA;9069;Alto
+2927101;Rodelas;BA;8565;Alto
+2927200;Ruy Barbosa;BA;8950;Baixo
+2927309;Salinas da Margarida;BA;8214;Baixo
+2927408;Salvador;BA;8974;Médio
+2927606;Santa Brígida;BA;3840;Alto
+2927507;Santa Bárbara;BA;6538;Médio
+2927705;Santa Cruz Cabrália;BA;1532;Baixo
+2927804;Santa Cruz da Vitória;BA;615;Baixo
+2927903;Santa Inês;BA;6874;Médio
+2928059;Santa Luzia;BA;9207;Baixo
+2928109;Santa Maria da Vitória;BA;7327;Alto
+2928406;Santa Rita de Cássia;BA;3024;Baixo
+2928505;Santa Terezinha;BA;3981;Baixo
+2928000;Santaluz;BA;9261;Baixo
+2928208;Santana;BA;8371;Médio
+2928307;Santanópolis;BA;6650;Médio
+2928604;Santo Amaro;BA;2867;Médio
+2928703;Santo Antônio de Jesus;BA;1614;Baixo
+2928802;Santo Estêvão;BA;5741;Baixo
+2929602;Sapeaçu;BA;2234;Alto
+2929750;Saubara;BA;8567;Baixo
+2929800;Saúde;BA;7871;Alto
+2929909;Seabra;BA;2540;Alto
+2930006;Sebastião Laranjeiras;BA;5382;Baixo
+2930105;Senhor do Bonfim;BA;8209;Alto
+2930204;Sento Sé;BA;1990;Baixo
+2930303;Serra Dourada;BA;124;Médio
+2930402;Serra Preta;BA;1567;Alto
+2930154;Serra do Ramalho;BA;8259;Alto
+2930501;Serrinha;BA;6958;Alto
+2930600;Serrolândia;BA;9385;Médio
+2930709;Simões Filho;BA;8493;Médio
+2930774;Sobradinho;BA;1463;Alto
+2930808;Souto Soares;BA;9787;Baixo
+2929701;Sátiro Dias;BA;4233;Baixo
+2928901;São Desidério;BA;1993;Médio
+2928950;São Domingos;BA;4110;Médio
+2929107;São Felipe;BA;9842;Alto
+2929206;São Francisco do Conde;BA;9541;Alto
+2929008;São Félix;BA;9380;Baixo
+2929057;São Félix do Coribe;BA;5127;Alto
+2929255;São Gabriel;BA;8804;Baixo
+2929305;São Gonçalo dos Campos;BA;567;Médio
+2929354;São José da Vitória;BA;2975;Alto
+2929370;São José do Jacuípe;BA;7606;Alto
+2929404;São Miguel das Matas;BA;1690;Baixo
+2929503;São Sebastião do Passé;BA;7824;Baixo
+2930758;Sítio do Mato;BA;8334;Alto
+2930766;Sítio do Quinto;BA;7933;Baixo
+2930907;Tabocas do Brejo Velho;BA;1206;Baixo
+2931004;Tanhaçu;BA;165;Alto
+2931053;Tanque Novo;BA;8741;Médio
+2931103;Tanquinho;BA;2518;Médio
+2931202;Taperoá;BA;4229;Baixo
+2931301;Tapiramutá;BA;7379;Alto
+2931350;Teixeira de Freitas;BA;4941;Baixo
+2931400;Teodoro Sampaio;BA;6344;Alto
+2931509;Teofilândia;BA;182;Médio
+2931608;Teolândia;BA;9721;Baixo
+2931707;Terra Nova;BA;1676;Baixo
+2931806;Tremedal;BA;5420;Médio
+2931905;Tucano;BA;1218;Médio
+2932002;Uauá;BA;4584;Médio
+2932200;Ubaitaba;BA;7374;Alto
+2932309;Ubatã;BA;4972;Médio
+2932101;Ubaíra;BA;7406;Alto
+2932408;Uibaí;BA;6824;Médio
+2932457;Umburanas;BA;4956;Médio
+2932507;Una;BA;2855;Baixo
+2932606;Urandi;BA;9077;Baixo
+2932705;Uruçuca;BA;3451;Baixo
+2932804;Utinga;BA;4924;Alto
+2933000;Valente;BA;6708;Baixo
+2932903;Valença;BA;5431;Baixo
+2933174;Varzedo;BA;1763;Baixo
+2933208;Vera Cruz;BA;6410;Baixo
+2933257;Vereda;BA;9955;Médio
+2933307;Vitória da Conquista;BA;8889;Médio
+2933158;Várzea Nova;BA;3502;Alto
+2933059;Várzea da Roça;BA;9096;Médio
+2933109;Várzea do Poço;BA;8995;Alto
+2933406;Wagner;BA;6293;Alto
+2933455;Wanderley;BA;4419;Médio
+2933505;Wenceslau Guimarães;BA;7508;Baixo
+2933604;Xique-Xique;BA;2977;Alto
+2900405;Água Fria;BA;5048;Baixo
+2900504;Érico Cardoso;BA;3301;Médio
+2300101;Abaiara;CE;2882;Médio
+2300150;Acarape;CE;9610;Baixo
+2300200;Acaraú;CE;7388;Médio
+2300309;Acopiara;CE;8241;Alto
+2300408;Aiuaba;CE;1069;Alto
+2300507;Alcântaras;CE;5131;Alto
+2300606;Altaneira;CE;692;Alto
+2300705;Alto Santo;CE;8518;Médio
+2300754;Amontada;CE;9304;Médio
+2300804;Antonina do Norte;CE;6883;Baixo
+2300903;Apuiarés;CE;8863;Alto
+2301000;Aquiraz;CE;4778;Alto
+2301109;Aracati;CE;8390;Médio
+2301208;Aracoiaba;CE;5846;Médio
+2301257;Ararendá;CE;8713;Baixo
+2301307;Araripe;CE;321;Médio
+2301406;Aratuba;CE;8712;Médio
+2301505;Arneiroz;CE;6447;Alto
+2301604;Assaré;CE;6067;Baixo
+2301703;Aurora;CE;9262;Alto
+2301802;Baixio;CE;6291;Médio
+2301851;Banabuiú;CE;577;Baixo
+2301901;Barbalha;CE;3968;Baixo
+2301950;Barreira;CE;2964;Médio
+2302008;Barro;CE;6548;Médio
+2302057;Barroquinha;CE;2677;Médio
+2302107;Baturité;CE;8505;Baixo
+2302206;Beberibe;CE;6227;Baixo
+2302305;Bela Cruz;CE;9034;Baixo
+2302404;Boa Viagem;CE;1762;Baixo
+2302503;Brejo Santo;CE;3661;Médio
+2302602;Camocim;CE;2117;Médio
+2302701;Campos Sales;CE;9954;Médio
+2302800;Canindé;CE;8552;Alto
+2302909;Capistrano;CE;1713;Médio
+2303006;Caridade;CE;3950;Médio
+2303204;Caririaçu;CE;5188;Baixo
+2303105;Cariré;CE;1684;Baixo
+2303303;Cariús;CE;5699;Alto
+2303402;Carnaubal;CE;2568;Médio
+2303501;Cascavel;CE;6880;Baixo
+2303600;Catarina;CE;1828;Baixo
+2303659;Catunda;CE;9184;Médio
+2303709;Caucaia;CE;5685;Alto
+2303808;Cedro;CE;3067;Baixo
+2303907;Chaval;CE;1518;Médio
+2303956;Chorozinho;CE;3978;Baixo
+2303931;Choró;CE;7364;Médio
+2304004;Coreaú;CE;1731;Alto
+2304103;Crateús;CE;7040;Baixo
+2304202;Crato;CE;1593;Baixo
+2304236;Croatá;CE;7698;Médio
+2304251;Cruz;CE;1127;Médio
+2304269;Deputado Irapuan Pinheiro;CE;8257;Baixo
+2304277;Ereré;CE;7453;Médio
+2304285;Eusébio;CE;5859;Alto
+2304301;Farias Brito;CE;1714;Baixo
+2304350;Forquilha;CE;6778;Baixo
+2304400;Fortaleza;CE;7114;Alto
+2304459;Fortim;CE;1225;Médio
+2304509;Frecheirinha;CE;9029;Alto
+2304608;General Sampaio;CE;4164;Médio
+2304707;Granja;CE;1885;Médio
+2304806;Granjeiro;CE;2867;Baixo
+2304657;Graça;CE;2420;Alto
+2304905;Groaíras;CE;5138;Médio
+2304954;Guaiúba;CE;7221;Baixo
+2305001;Guaraciaba do Norte;CE;3809;Médio
+2305100;Guaramiranga;CE;1342;Médio
+2305209;Hidrolândia;CE;1456;Alto
+2305233;Horizonte;CE;4428;Médio
+2305266;Ibaretama;CE;7094;Alto
+2305308;Ibiapina;CE;9576;Médio
+2305332;Ibicuitinga;CE;3932;Alto
+2305357;Icapuí;CE;8681;Baixo
+2305407;Icó;CE;8743;Médio
+2305506;Iguatu;CE;4246;Baixo
+2305605;Independência;CE;9201;Alto
+2305654;Ipaporanga;CE;4224;Alto
+2305704;Ipaumirim;CE;7638;Médio
+2305803;Ipu;CE;6873;Alto
+2305902;Ipueiras;CE;4369;Baixo
+2306009;Iracema;CE;9775;Médio
+2306108;Irauçuba;CE;2770;Médio
+2306256;Itaitinga;CE;8573;Médio
+2306207;Itaiçaba;CE;4449;Médio
+2306306;Itapajé;CE;1907;Alto
+2306405;Itapipoca;CE;4143;Baixo
+2306504;Itapiúna;CE;3345;Alto
+2306553;Itarema;CE;9847;Médio
+2306603;Itatira;CE;5313;Alto
+2306702;Jaguaretama;CE;2111;Alto
+2306801;Jaguaribara;CE;5612;Médio
+2306900;Jaguaribe;CE;7051;Alto
+2307007;Jaguaruana;CE;7665;Alto
+2307106;Jardim;CE;6265;Alto
+2307205;Jati;CE;1844;Médio
+2307254;Jijoca de Jericoacoara;CE;7154;Alto
+2307304;Juazeiro do Norte;CE;7520;Alto
+2307403;Jucás;CE;5415;Alto
+2307502;Lavras da Mangabeira;CE;6283;Médio
+2307601;Limoeiro do Norte;CE;336;Médio
+2307635;Madalena;CE;6429;Alto
+2307650;Maracanaú;CE;5846;Médio
+2307700;Maranguape;CE;7961;Baixo
+2307809;Marco;CE;6001;Médio
+2307908;Martinópole;CE;7734;Baixo
+2308005;Massapê;CE;9982;Baixo
+2308104;Mauriti;CE;4916;Alto
+2308203;Meruoca;CE;9024;Baixo
+2308302;Milagres;CE;2003;Médio
+2308351;Milhã;CE;7173;Médio
+2308377;Miraíma;CE;6390;Médio
+2308401;Missão Velha;CE;4316;Baixo
+2308500;Mombaça;CE;3479;Baixo
+2308609;Monsenhor Tabosa;CE;1044;Baixo
+2308708;Morada Nova;CE;3849;Baixo
+2308807;Moraújo;CE;914;Alto
+2308906;Morrinhos;CE;6114;Alto
+2309003;Mucambo;CE;8942;Médio
+2309102;Mulungu;CE;1789;Alto
+2309201;Nova Olinda;CE;8890;Alto
+2309300;Nova Russas;CE;990;Médio
+2309409;Novo Oriente;CE;2179;Baixo
+2309458;Ocara;CE;6954;Baixo
+2309508;Orós;CE;2009;Alto
+2309607;Pacajus;CE;1194;Baixo
+2309706;Pacatuba;CE;1276;Alto
+2309805;Pacoti;CE;6459;Baixo
+2309904;Pacujá;CE;2343;Médio
+2310001;Palhano;CE;9305;Alto
+2310100;Palmácia;CE;492;Médio
+2310209;Paracuru;CE;6800;Médio
+2310258;Paraipaba;CE;9221;Alto
+2310308;Parambu;CE;7328;Baixo
+2310407;Paramoti;CE;936;Médio
+2310506;Pedra Branca;CE;5205;Baixo
+2310605;Penaforte;CE;4482;Alto
+2310704;Pentecoste;CE;8884;Baixo
+2310803;Pereiro;CE;6607;Alto
+2310852;Pindoretama;CE;899;Baixo
+2310902;Piquet Carneiro;CE;7528;Alto
+2310951;Pires Ferreira;CE;6859;Médio
+2311009;Poranga;CE;7326;Alto
+2311108;Porteiras;CE;2507;Baixo
+2311207;Potengi;CE;4809;Baixo
+2311231;Potiretama;CE;2209;Médio
+2311264;Quiterianópolis;CE;3240;Médio
+2311306;Quixadá;CE;7669;Alto
+2311355;Quixelô;CE;2569;Baixo
+2311405;Quixeramobim;CE;5365;Baixo
+2311504;Quixeré;CE;4935;Baixo
+2311603;Redenção;CE;1788;Baixo
+2311702;Reriutaba;CE;7740;Médio
+2311801;Russas;CE;1362;Médio
+2311900;Saboeiro;CE;6504;Baixo
+2311959;Salitre;CE;264;Médio
+2312205;Santa Quitéria;CE;9553;Alto
+2312007;Santana do Acaraú;CE;1619;Médio
+2312106;Santana do Cariri;CE;9151;Baixo
+2312700;Senador Pompeu;CE;3285;Médio
+2312809;Senador Sá;CE;4296;Baixo
+2312908;Sobral;CE;5074;Alto
+2313005;Solonópole;CE;9312;Baixo
+2312304;São Benedito;CE;9004;Baixo
+2312403;São Gonçalo do Amarante;CE;3788;Médio
+2312502;São João do Jaguaribe;CE;9246;Médio
+2312601;São Luís do Curu;CE;2355;Baixo
+2313104;Tabuleiro do Norte;CE;2552;Baixo
+2313203;Tamboril;CE;9148;Médio
+2313252;Tarrafas;CE;2060;Médio
+2313302;Tauá;CE;4218;Alto
+2313351;Tejuçuoca;CE;7815;Médio
+2313401;Tianguá;CE;3230;Baixo
+2313500;Trairi;CE;3016;Médio
+2313559;Tururu;CE;7861;Baixo
+2313609;Ubajara;CE;9852;Baixo
+2313708;Umari;CE;4801;Alto
+2313757;Umirim;CE;906;Alto
+2313807;Uruburetama;CE;5754;Baixo
+2313906;Uruoca;CE;4622;Médio
+2313955;Varjota;CE;657;Médio
+2314102;Viçosa do Ceará;CE;2587;Médio
+2314003;Várzea Alegre;CE;7542;Médio
+5300108;Brasília;DF;1793;Baixo
+3200102;Afonso Cláudio;ES;5128;Baixo
+3200201;Alegre;ES;4334;Alto
+3200300;Alfredo Chaves;ES;6889;Baixo
+3200359;Alto Rio Novo;ES;7944;Médio
+3200409;Anchieta;ES;4752;Médio
+3200508;Apiacá;ES;2245;Alto
+3200607;Aracruz;ES;875;Baixo
+3200706;Atílio Vivácqua;ES;4869;Médio
+3200805;Baixo Guandu;ES;1575;Baixo
+3200904;Barra de São Francisco;ES;3418;Alto
+3201001;Boa Esperança;ES;285;Baixo
+3201100;Bom Jesus do Norte;ES;5263;Baixo
+3201159;Brejetuba;ES;554;Alto
+3201209;Cachoeiro de Itapemirim;ES;5316;Baixo
+3201308;Cariacica;ES;4245;Médio
+3201407;Castelo;ES;8633;Médio
+3201506;Colatina;ES;5577;Alto
+3201605;Conceição da Barra;ES;3686;Baixo
+3201704;Conceição do Castelo;ES;5963;Alto
+3201803;Divino de São Lourenço;ES;9534;Alto
+3201902;Domingos Martins;ES;8165;Alto
+3202009;Dores do Rio Preto;ES;8105;Alto
+3202108;Ecoporanga;ES;7127;Baixo
+3202207;Fundão;ES;5707;Médio
+3202256;Governador Lindenberg;ES;3407;Alto
+3202405;Guarapari;ES;4261;Alto
+3202306;Guaçuí;ES;8698;Médio
+3202454;Ibatiba;ES;6695;Alto
+3202504;Ibiraçu;ES;1425;Alto
+3202553;Ibitirama;ES;440;Médio
+3202603;Iconha;ES;7730;Alto
+3202652;Irupi;ES;957;Alto
+3202702;Itaguaçu;ES;9904;Baixo
+3202801;Itapemirim;ES;7840;Baixo
+3202900;Itarana;ES;7850;Médio
+3203007;Iúna;ES;2070;Alto
+3203056;Jaguaré;ES;5931;Baixo
+3203106;Jerônimo Monteiro;ES;4428;Baixo
+3203130;João Neiva;ES;4080;Médio
+3203163;Laranja da Terra;ES;3795;Alto
+3203205;Linhares;ES;3501;Médio
+3203304;Mantenópolis;ES;3596;Médio
+3203320;Marataízes;ES;246;Baixo
+3203346;Marechal Floriano;ES;729;Alto
+3203353;Marilândia;ES;8742;Médio
+3203403;Mimoso do Sul;ES;5852;Baixo
+3203502;Montanha;ES;6551;Alto
+3203601;Mucurici;ES;2267;Baixo
+3203700;Muniz Freire;ES;9965;Médio
+3203809;Muqui;ES;3038;Médio
+3203908;Nova Venécia;ES;7158;Médio
+3204005;Pancas;ES;7024;Médio
+3204054;Pedro Canário;ES;9212;Médio
+3204104;Pinheiros;ES;3392;Baixo
+3204203;Piúma;ES;6596;Médio
+3204252;Ponto Belo;ES;6129;Baixo
+3204302;Presidente Kennedy;ES;9006;Alto
+3204351;Rio Bananal;ES;9877;Alto
+3204401;Rio Novo do Sul;ES;8123;Médio
+3204500;Santa Leopoldina;ES;5299;Alto
+3204559;Santa Maria de Jetibá;ES;4012;Alto
+3204609;Santa Teresa;ES;5518;Alto
+3205002;Serra;ES;1556;Baixo
+3205010;Sooretama;ES;4490;Baixo
+3204658;São Domingos do Norte;ES;1397;Médio
+3204708;São Gabriel da Palha;ES;2980;Baixo
+3204807;São José do Calçado;ES;3794;Médio
+3204906;São Mateus;ES;6756;Médio
+3204955;São Roque do Canaã;ES;7549;Baixo
+3205036;Vargem Alta;ES;4591;Alto
+3205069;Venda Nova do Imigrante;ES;4854;Alto
+3205101;Viana;ES;1603;Alto
+3205150;Vila Pavão;ES;857;Médio
+3205176;Vila Valério;ES;7708;Médio
+3205200;Vila Velha;ES;1202;Médio
+3205309;Vitória;ES;8706;Alto
+3200169;Água Doce do Norte;ES;7169;Alto
+3200136;Águia Branca;ES;5251;Médio
+5200050;Abadia de Goiás;GO;1599;Baixo
+5200100;Abadiânia;GO;4689;Baixo
+5200134;Acreúna;GO;1003;Alto
+5200159;Adelândia;GO;2221;Baixo
+5200308;Alexânia;GO;5435;Alto
+5200506;Aloândia;GO;5303;Baixo
+5200555;Alto Horizonte;GO;4446;Alto
+5200605;Alto Paraíso de Goiás;GO;4526;Baixo
+5200803;Alvorada do Norte;GO;4741;Baixo
+5200829;Amaralina;GO;9369;Médio
+5200852;Americano do Brasil;GO;7981;Médio
+5200902;Amorinópolis;GO;7633;Alto
+5201207;Anhanguera;GO;1318;Alto
+5201306;Anicuns;GO;2211;Médio
+5201108;Anápolis;GO;4464;Médio
+5201405;Aparecida de Goiânia;GO;229;Baixo
+5201454;Aparecida do Rio Doce;GO;6503;Baixo
+5201504;Aporé;GO;6166;Médio
+5201702;Aragarças;GO;9252;Alto
+5201801;Aragoiânia;GO;224;Alto
+5202155;Araguapaz;GO;9260;Baixo
+5201603;Araçu;GO;1238;Baixo
+5202353;Arenópolis;GO;360;Alto
+5202502;Aruanã;GO;803;Alto
+5202601;Aurilândia;GO;5236;Alto
+5202809;Avelinópolis;GO;2247;Baixo
+5203104;Baliza;GO;444;Médio
+5203203;Barro Alto;GO;941;Baixo
+5203302;Bela Vista de Goiás;GO;9821;Baixo
+5203401;Bom Jardim de Goiás;GO;7369;Baixo
+5203500;Bom Jesus de Goiás;GO;3356;Alto
+5203559;Bonfinópolis;GO;2653;Médio
+5203575;Bonópolis;GO;3390;Baixo
+5203609;Brazabrantes;GO;735;Médio
+5203807;Britânia;GO;7521;Baixo
+5203906;Buriti Alegre;GO;3367;Baixo
+5203939;Buriti de Goiás;GO;5208;Alto
+5203962;Buritinópolis;GO;8350;Médio
+5204003;Cabeceiras;GO;7454;Alto
+5204102;Cachoeira Alta;GO;8768;Alto
+5204250;Cachoeira Dourada;GO;1679;Médio
+5204201;Cachoeira de Goiás;GO;6650;Baixo
+5204409;Caiapônia;GO;1822;Médio
+5204508;Caldas Novas;GO;6665;Baixo
+5204557;Caldazinha;GO;5924;Baixo
+5204607;Campestre de Goiás;GO;1413;Baixo
+5204656;Campinaçu;GO;3143;Baixo
+5204706;Campinorte;GO;4119;Alto
+5204805;Campo Alegre de Goiás;GO;4036;Baixo
+5204854;Campo Limpo de Goiás;GO;915;Médio
+5204904;Campos Belos;GO;191;Alto
+5204953;Campos Verdes;GO;3477;Baixo
+5205000;Carmo do Rio Verde;GO;214;Médio
+5205059;Castelândia;GO;2830;Médio
+5205109;Catalão;GO;3325;Médio
+5205208;Caturaí;GO;1516;Médio
+5205307;Cavalcante;GO;8169;Baixo
+5204300;Caçu;GO;5624;Médio
+5205406;Ceres;GO;3021;Alto
+5205455;Cezarina;GO;4111;Baixo
+5205471;Chapadão do Céu;GO;1438;Baixo
+5205497;Cidade Ocidental;GO;6959;Médio
+5205513;Cocalzinho de Goiás;GO;792;Alto
+5205521;Colinas do Sul;GO;1633;Baixo
+5205901;Corumbaíba;GO;9967;Médio
+5205802;Corumbá de Goiás;GO;7874;Baixo
+5206206;Cristalina;GO;5657;Médio
+5206305;Cristianópolis;GO;9988;Alto
+5206404;Crixás;GO;2938;Alto
+5206503;Cromínia;GO;2877;Baixo
+5206602;Cumari;GO;9842;Alto
+5205703;Córrego do Ouro;GO;1206;Alto
+5206701;Damianópolis;GO;3217;Baixo
+5206800;Damolândia;GO;8149;Baixo
+5206909;Davinópolis;GO;2211;Médio
+5207105;Diorama;GO;1750;Alto
+5208301;Divinópolis de Goiás;GO;6973;Baixo
+5207253;Doverlândia;GO;6126;Alto
+5207352;Edealina;GO;2065;Baixo
+5207402;Edéia;GO;9667;Alto
+5207501;Estrela do Norte;GO;9914;Baixo
+5207535;Faina;GO;4884;Médio
+5207600;Fazenda Nova;GO;479;Alto
+5207808;Firminópolis;GO;6696;Médio
+5207907;Flores de Goiás;GO;5683;Médio
+5208004;Formosa;GO;4356;Alto
+5208103;Formoso;GO;5245;Baixo
+5208152;Gameleira de Goiás;GO;7031;Médio
+5208509;Goiandira;GO;3865;Médio
+5208806;Goianira;GO;1679;Médio
+5208400;Goianápolis;GO;8264;Médio
+5208608;Goianésia;GO;8590;Baixo
+5209101;Goiatuba;GO;5286;Alto
+5208905;Goiás;GO;7699;Baixo
+5208707;Goiânia;GO;4274;Alto
+5209150;Gouvelândia;GO;1592;Baixo
+5209200;Guapó;GO;4461;Baixo
+5209408;Guarani de Goiás;GO;7557;Alto
+5209291;Guaraíta;GO;2738;Médio
+5209457;Guarinos;GO;4451;Baixo
+5209606;Heitoraí;GO;6763;Médio
+5209804;Hidrolina;GO;2581;Alto
+5209705;Hidrolândia;GO;2884;Alto
+5209903;Iaciara;GO;507;Alto
+5209937;Inaciolândia;GO;2948;Baixo
+5209952;Indiara;GO;8742;Alto
+5210000;Inhumas;GO;2297;Alto
+5210109;Ipameri;GO;5181;Baixo
+5210158;Ipiranga de Goiás;GO;2635;Baixo
+5210208;Iporá;GO;4918;Baixo
+5210307;Israelândia;GO;6710;Baixo
+5210406;Itaberaí;GO;8645;Baixo
+5210562;Itaguari;GO;7752;Alto
+5210604;Itaguaru;GO;513;Alto
+5210802;Itajá;GO;9830;Alto
+5210901;Itapaci;GO;6077;Baixo
+5211008;Itapirapuã;GO;6360;Baixo
+5211206;Itapuranga;GO;2067;Alto
+5211305;Itarumã;GO;8634;Alto
+5211404;Itauçu;GO;9190;Médio
+5211503;Itumbiara;GO;279;Médio
+5211602;Ivolândia;GO;2101;Médio
+5211701;Jandaia;GO;2073;Médio
+5211800;Jaraguá;GO;8881;Baixo
+5211909;Jataí;GO;1824;Baixo
+5212006;Jaupaci;GO;3885;Alto
+5212055;Jesúpolis;GO;2446;Médio
+5212105;Joviânia;GO;3016;Médio
+5212204;Jussara;GO;9791;Médio
+5212253;Lagoa Santa;GO;7261;Alto
+5212303;Leopoldo de Bulhões;GO;3288;Alto
+5212501;Luziânia;GO;7810;Alto
+5212600;Mairipotaba;GO;2397;Médio
+5212709;Mambaí;GO;6586;Alto
+5212808;Mara Rosa;GO;638;Alto
+5212907;Marzagão;GO;8478;Baixo
+5212956;Matrinchã;GO;1664;Alto
+5213004;Maurilândia;GO;9736;Médio
+5213053;Mimoso de Goiás;GO;1889;Baixo
+5213087;Minaçu;GO;1637;Baixo
+5213103;Mineiros;GO;8760;Médio
+5213400;Moiporá;GO;6678;Baixo
+5213509;Monte Alegre de Goiás;GO;7571;Baixo
+5213707;Montes Claros de Goiás;GO;425;Baixo
+5213756;Montividiu;GO;2198;Baixo
+5213772;Montividiu do Norte;GO;9007;Médio
+5213806;Morrinhos;GO;9602;Médio
+5213855;Morro Agudo de Goiás;GO;9953;Médio
+5213905;Mossâmedes;GO;3452;Médio
+5214002;Mozarlândia;GO;3728;Baixo
+5214051;Mundo Novo;GO;8139;Médio
+5214101;Mutunópolis;GO;6578;Médio
+5214408;Nazário;GO;5352;Baixo
+5214507;Nerópolis;GO;1176;Baixo
+5214606;Niquelândia;GO;6029;Baixo
+5214705;Nova América;GO;956;Alto
+5214804;Nova Aurora;GO;965;Médio
+5214838;Nova Crixás;GO;3273;Alto
+5214861;Nova Glória;GO;8038;Baixo
+5214879;Nova Iguaçu de Goiás;GO;7874;Baixo
+5214903;Nova Roma;GO;2130;Baixo
+5215009;Nova Veneza;GO;4524;Baixo
+5215207;Novo Brasil;GO;3957;Alto
+5215231;Novo Gama;GO;6095;Baixo
+5215256;Novo Planalto;GO;6944;Médio
+5215306;Orizona;GO;9174;Médio
+5215405;Ouro Verde de Goiás;GO;679;Alto
+5215504;Ouvidor;GO;9212;Alto
+5215603;Padre Bernardo;GO;6758;Alto
+5215652;Palestina de Goiás;GO;361;Baixo
+5215702;Palmeiras de Goiás;GO;5421;Médio
+5215801;Palmelo;GO;3667;Baixo
+5215900;Palminópolis;GO;6439;Baixo
+5216007;Panamá;GO;784;Baixo
+5216304;Paranaiguara;GO;510;Baixo
+5216403;Paraúna;GO;2999;Médio
+5216452;Perolândia;GO;128;Baixo
+5216809;Petrolina de Goiás;GO;1881;Médio
+5216908;Pilar de Goiás;GO;2694;Baixo
+5217104;Piracanjuba;GO;6127;Alto
+5217203;Piranhas;GO;2030;Baixo
+5217302;Pirenópolis;GO;4563;Alto
+5217401;Pires do Rio;GO;2347;Alto
+5217609;Planaltina;GO;4206;Baixo
+5217708;Pontalina;GO;8459;Baixo
+5218003;Porangatu;GO;4833;Baixo
+5218052;Porteirão;GO;9396;Baixo
+5218102;Portelândia;GO;8762;Baixo
+5218300;Posse;GO;3608;Alto
+5218391;Professor Jamil;GO;6697;Alto
+5218508;Quirinópolis;GO;1178;Baixo
+5218607;Rialma;GO;6243;Baixo
+5218706;Rianápolis;GO;1965;Alto
+5218789;Rio Quente;GO;2242;Baixo
+5218805;Rio Verde;GO;2966;Baixo
+5218904;Rubiataba;GO;8654;Alto
+5219001;Sanclerlândia;GO;6285;Baixo
+5219100;Santa Bárbara de Goiás;GO;8110;Alto
+5219209;Santa Cruz de Goiás;GO;7702;Médio
+5219258;Santa Fé de Goiás;GO;6582;Baixo
+5219308;Santa Helena de Goiás;GO;4836;Alto
+5219357;Santa Isabel;GO;295;Médio
+5219407;Santa Rita do Araguaia;GO;5095;Baixo
+5219456;Santa Rita do Novo Destino;GO;4788;Médio
+5219506;Santa Rosa de Goiás;GO;8613;Alto
+5219605;Santa Tereza de Goiás;GO;5425;Médio
+5219704;Santa Terezinha de Goiás;GO;2595;Médio
+5219712;Santo Antônio da Barra;GO;2399;Médio
+5219738;Santo Antônio de Goiás;GO;7152;Médio
+5219753;Santo Antônio do Descoberto;GO;1254;Alto
+5220454;Senador Canedo;GO;2666;Alto
+5220504;Serranópolis;GO;8131;Médio
+5220603;Silvânia;GO;4279;Alto
+5220686;Simolândia;GO;7384;Médio
+5219803;São Domingos;GO;6671;Baixo
+5219902;São Francisco de Goiás;GO;4620;Alto
+5220009;São João d'Aliança;GO;7751;Baixo
+5220058;São João da Paraúna;GO;3768;Alto
+5220157;São Luiz do Norte;GO;3828;Médio
+5220108;São Luís de Montes Belos;GO;942;Alto
+5220207;São Miguel do Araguaia;GO;6023;Médio
+5220264;São Miguel do Passa Quatro;GO;446;Médio
+5220280;São Patrício;GO;9512;Médio
+5220405;São Simão;GO;6072;Médio
+5220702;Sítio d'Abadia;GO;276;Alto
+5221007;Taquaral de Goiás;GO;6867;Baixo
+5221080;Teresina de Goiás;GO;5633;Médio
+5221197;Terezópolis de Goiás;GO;4440;Alto
+5221403;Trindade;GO;3705;Baixo
+5221452;Trombas;GO;3431;Alto
+5221304;Três Ranchos;GO;7728;Alto
+5221551;Turvelândia;GO;9956;Baixo
+5221502;Turvânia;GO;6468;Alto
+5221577;Uirapuru;GO;8032;Médio
+5221700;Uruana;GO;1890;Baixo
+5221601;Uruaçu;GO;9935;Médio
+5221809;Urutaí;GO;4709;Médio
+5221858;Valparaíso de Goiás;GO;4791;Médio
+5221908;Varjão;GO;9895;Médio
+5222005;Vianópolis;GO;834;Baixo
+5222054;Vicentinópolis;GO;7629;Baixo
+5222203;Vila Boa;GO;536;Médio
+5222302;Vila Propício;GO;6934;Alto
+5200175;Água Fria de Goiás;GO;4100;Baixo
+5200209;Água Limpa;GO;6995;Médio
+5200258;Águas Lindas de Goiás;GO;167;Médio
+2100105;Afonso Cunha;MA;5654;Médio
+2100204;Alcântara;MA;8354;Alto
+2100303;Aldeias Altas;MA;6355;Médio
+2100402;Altamira do Maranhão;MA;1407;Médio
+2100436;Alto Alegre do Maranhão;MA;5048;Alto
+2100477;Alto Alegre do Pindaré;MA;1052;Médio
+2100501;Alto Parnaíba;MA;9311;Alto
+2100550;Amapá do Maranhão;MA;2966;Baixo
+2100600;Amarante do Maranhão;MA;4177;Alto
+2100709;Anajatuba;MA;7157;Baixo
+2100808;Anapurus;MA;3060;Baixo
+2100832;Apicum-Açu;MA;9614;Alto
+2100873;Araguanã;MA;8828;Médio
+2100907;Araioses;MA;6814;Alto
+2100956;Arame;MA;5543;Baixo
+2101004;Arari;MA;8255;Baixo
+2101103;Axixá;MA;1941;Baixo
+2100055;Açailândia;MA;525;Alto
+2101202;Bacabal;MA;8580;Alto
+2101251;Bacabeira;MA;8288;Médio
+2101301;Bacuri;MA;466;Baixo
+2101350;Bacurituba;MA;2984;Alto
+2101400;Balsas;MA;2193;Baixo
+2101608;Barra do Corda;MA;304;Médio
+2101707;Barreirinhas;MA;376;Baixo
+2101509;Barão de Grajaú;MA;7052;Alto
+2101772;Bela Vista do Maranhão;MA;2472;Alto
+2101731;Belágua;MA;8641;Médio
+2101806;Benedito Leite;MA;5219;Baixo
+2101905;Bequimão;MA;8263;Alto
+2101939;Bernardo do Mearim;MA;2450;Baixo
+2101970;Boa Vista do Gurupi;MA;6315;Alto
+2102002;Bom Jardim;MA;2611;Médio
+2102036;Bom Jesus das Selvas;MA;4465;Baixo
+2102077;Bom Lugar;MA;1127;Médio
+2102101;Brejo;MA;7293;Médio
+2102150;Brejo de Areia;MA;7063;Médio
+2102200;Buriti;MA;4546;Baixo
+2102309;Buriti Bravo;MA;2813;Alto
+2102325;Buriticupu;MA;3502;Baixo
+2102358;Buritirana;MA;7176;Alto
+2102374;Cachoeira Grande;MA;7874;Médio
+2102408;Cajapió;MA;7434;Alto
+2102507;Cajari;MA;2693;Baixo
+2102556;Campestre do Maranhão;MA;4794;Baixo
+2102705;Cantanhede;MA;6200;Baixo
+2102754;Capinzal do Norte;MA;4849;Médio
+2102804;Carolina;MA;7342;Alto
+2102903;Carutapera;MA;9998;Alto
+2103000;Caxias;MA;6557;Médio
+2103109;Cedral;MA;2283;Alto
+2103125;Central do Maranhão;MA;5849;Baixo
+2103174;Centro Novo do Maranhão;MA;1133;Alto
+2103158;Centro do Guilherme;MA;9793;Alto
+2103208;Chapadinha;MA;679;Baixo
+2103257;Cidelândia;MA;3646;Baixo
+2103307;Codó;MA;1292;Baixo
+2103406;Coelho Neto;MA;7179;Alto
+2103505;Colinas;MA;6590;Alto
+2103554;Conceição do Lago-Açu;MA;6927;Alto
+2103604;Coroatá;MA;2674;Baixo
+2103703;Cururupu;MA;7726;Baixo
+2102606;Cândido Mendes;MA;3704;Alto
+2103752;Davinópolis;MA;3188;Baixo
+2103802;Dom Pedro;MA;2916;Alto
+2103901;Duque Bacelar;MA;4574;Alto
+2104008;Esperantinópolis;MA;8109;Baixo
+2104057;Estreito;MA;6185;Alto
+2104073;Feira Nova do Maranhão;MA;550;Alto
+2104081;Fernando Falcão;MA;2181;Alto
+2104099;Formosa da Serra Negra;MA;6227;Baixo
+2104107;Fortaleza dos Nogueiras;MA;3065;Baixo
+2104206;Fortuna;MA;8143;Médio
+2104305;Godofredo Viana;MA;2903;Médio
+2104404;Gonçalves Dias;MA;6412;Médio
+2104503;Governador Archer;MA;8224;Alto
+2104552;Governador Edison Lobão;MA;8307;Baixo
+2104602;Governador Eugênio Barros;MA;7793;Baixo
+2104628;Governador Luiz Rocha;MA;8087;Alto
+2104651;Governador Newton Bello;MA;6722;Baixo
+2104677;Governador Nunes Freire;MA;4961;Médio
+2104800;Grajaú;MA;2564;Médio
+2104701;Graça Aranha;MA;666;Alto
+2104909;Guimarães;MA;7099;Alto
+2105005;Humberto de Campos;MA;4338;Médio
+2105104;Icatu;MA;162;Baixo
+2105203;Igarapé Grande;MA;1372;Médio
+2105153;Igarapé do Meio;MA;6240;Alto
+2105302;Imperatriz;MA;4801;Médio
+2105351;Itaipava do Grajaú;MA;635;Alto
+2105401;Itapecuru Mirim;MA;7147;Médio
+2105427;Itinga do Maranhão;MA;8835;Médio
+2105450;Jatobá;MA;5492;Alto
+2105476;Jenipapo dos Vieiras;MA;853;Baixo
+2105609;Joselândia;MA;7609;Alto
+2105500;João Lisboa;MA;4497;Alto
+2105658;Junco do Maranhão;MA;8643;Médio
+2105906;Lago Verde;MA;1988;Médio
+2105708;Lago da Pedra;MA;9001;Baixo
+2105807;Lago do Junco;MA;112;Baixo
+2105948;Lago dos Rodrigues;MA;3492;Baixo
+2105963;Lagoa Grande do Maranhão;MA;1148;Médio
+2105922;Lagoa do Mato;MA;7120;Baixo
+2105989;Lajeado Novo;MA;4324;Alto
+2106003;Lima Campos;MA;576;Alto
+2106102;Loreto;MA;3347;Médio
+2106201;Luís Domingues;MA;8480;Alto
+2106300;Magalhães de Almeida;MA;1274;Alto
+2106326;Maracaçumé;MA;5533;Alto
+2106359;Marajá do Sena;MA;6996;Baixo
+2106375;Maranhãozinho;MA;352;Baixo
+2106409;Mata Roma;MA;1120;Baixo
+2106508;Matinha;MA;9529;Alto
+2106607;Matões;MA;5627;Alto
+2106631;Matões do Norte;MA;4781;Médio
+2106672;Milagres do Maranhão;MA;5156;Médio
+2106706;Mirador;MA;1158;Médio
+2106755;Miranda do Norte;MA;1770;Médio
+2106805;Mirinzal;MA;8096;Médio
+2107001;Montes Altos;MA;4152;Alto
+2106904;Monção;MA;2294;Baixo
+2107100;Morros;MA;913;Alto
+2107209;Nina Rodrigues;MA;2914;Médio
+2107258;Nova Colinas;MA;4863;Alto
+2107308;Nova Iorque;MA;739;Alto
+2107357;Nova Olinda do Maranhão;MA;2791;Alto
+2107407;Olho d'Água das Cunhãs;MA;1185;Alto
+2107456;Olinda Nova do Maranhão;MA;8358;Alto
+2107605;Palmeirândia;MA;1068;Médio
+2107704;Paraibano;MA;9697;Alto
+2107803;Parnarama;MA;5525;Baixo
+2107902;Passagem Franca;MA;1340;Médio
+2108009;Pastos Bons;MA;3031;Baixo
+2108058;Paulino Neves;MA;8057;Alto
+2108108;Paulo Ramos;MA;3872;Baixo
+2107506;Paço do Lumiar;MA;6365;Alto
+2108207;Pedreiras;MA;9377;Médio
+2108256;Pedro do Rosário;MA;9376;Médio
+2108306;Penalva;MA;1674;Médio
+2108405;Peri Mirim;MA;8694;Médio
+2108454;Peritoró;MA;4827;Baixo
+2108504;Pindaré-Mirim;MA;4501;Médio
+2108603;Pinheiro;MA;5072;Médio
+2108702;Pio XII;MA;8428;Baixo
+2108801;Pirapemas;MA;5561;Alto
+2109007;Porto Franco;MA;4475;Alto
+2109056;Porto Rico do Maranhão;MA;8315;Baixo
+2108900;Poção de Pedras;MA;6301;Médio
+2109106;Presidente Dutra;MA;6086;Alto
+2109205;Presidente Juscelino;MA;5896;Médio
+2109239;Presidente Médici;MA;2356;Médio
+2109270;Presidente Sarney;MA;3069;Alto
+2109304;Presidente Vargas;MA;4560;Médio
+2109403;Primeira Cruz;MA;7226;Baixo
+2109452;Raposa;MA;8632;Médio
+2109502;Riachão;MA;3612;Médio
+2109551;Ribamar Fiquene;MA;574;Alto
+2109601;Rosário;MA;5739;Médio
+2109700;Sambaíba;MA;1433;Baixo
+2109759;Santa Filomena do Maranhão;MA;6182;Médio
+2109809;Santa Helena;MA;6025;Baixo
+2109908;Santa Inês;MA;6820;Alto
+2110005;Santa Luzia;MA;4796;Baixo
+2110039;Santa Luzia do Paruá;MA;6889;Alto
+2110104;Santa Quitéria do Maranhão;MA;6420;Alto
+2110203;Santa Rita;MA;8959;Alto
+2110237;Santana do Maranhão;MA;2076;Alto
+2110278;Santo Amaro do Maranhão;MA;5130;Alto
+2110302;Santo Antônio dos Lopes;MA;3525;Baixo
+2111722;Satubinha;MA;1320;Médio
+2111748;Senador Alexandre Costa;MA;1436;Médio
+2111763;Senador La Rocque;MA;3733;Alto
+2111789;Serrano do Maranhão;MA;563;Médio
+2111904;Sucupira do Norte;MA;4586;Médio
+2111953;Sucupira do Riachão;MA;7491;Médio
+2110401;São Benedito do Rio Preto;MA;6422;Baixo
+2110500;São Bento;MA;9199;Alto
+2110609;São Bernardo;MA;6722;Alto
+2110658;São Domingos do Azeitão;MA;9390;Baixo
+2110708;São Domingos do Maranhão;MA;8908;Baixo
+2110856;São Francisco do Brejão;MA;5151;Alto
+2110906;São Francisco do Maranhão;MA;4550;Baixo
+2110807;São Félix de Balsas;MA;8613;Médio
+2111201;São José de Ribamar;MA;1206;Baixo
+2111250;São José dos Basílios;MA;4242;Baixo
+2111003;São João Batista;MA;7080;Alto
+2111029;São João do Carú;MA;5244;Médio
+2111052;São João do Paraíso;MA;3830;Baixo
+2111078;São João do Soter;MA;4531;Baixo
+2111102;São João dos Patos;MA;9657;Alto
+2111300;São Luís;MA;6018;Médio
+2111409;São Luís Gonzaga do Maranhão;MA;6705;Baixo
+2111508;São Mateus do Maranhão;MA;8474;Baixo
+2111532;São Pedro da Água Branca;MA;7414;Médio
+2111573;São Pedro dos Crentes;MA;6363;Médio
+2111607;São Raimundo das Mangabeiras;MA;8807;Baixo
+2111631;São Raimundo do Doca Bezerra;MA;8225;Baixo
+2111672;São Roberto;MA;4676;Alto
+2111706;São Vicente Ferrer;MA;6454;Médio
+2111805;Sítio Novo;MA;4950;Baixo
+2112001;Tasso Fragoso;MA;2893;Baixo
+2112100;Timbiras;MA;308;Baixo
+2112209;Timon;MA;8292;Médio
+2112233;Trizidela do Vale;MA;9076;Médio
+2112274;Tufilândia;MA;2202;Alto
+2112308;Tuntum;MA;5541;Alto
+2112407;Turiaçu;MA;462;Baixo
+2112456;Turilândia;MA;6116;Alto
+2112506;Tutóia;MA;7732;Alto
+2112605;Urbano Santos;MA;7374;Alto
+2112704;Vargem Grande;MA;1141;Médio
+2112803;Viana;MA;6306;Alto
+2112852;Vila Nova dos Martírios;MA;8506;Médio
+2113009;Vitorino Freire;MA;8483;Médio
+2112902;Vitória do Mearim;MA;9464;Alto
+2114007;Zé Doca;MA;9716;Médio
+2100154;Água Doce do Maranhão;MA;2067;Médio
+3100104;Abadia dos Dourados;MG;9830;Médio
+3100203;Abaeté;MG;8963;Alto
+3100302;Abre Campo;MG;5752;Médio
+3100401;Acaiaca;MG;8132;Médio
+3100807;Aguanil;MG;6839;Médio
+3101102;Aimorés;MG;288;Alto
+3101201;Aiuruoca;MG;6196;Médio
+3101300;Alagoa;MG;4876;Alto
+3101409;Albertina;MG;8770;Baixo
+3101607;Alfenas;MG;6832;Médio
+3101631;Alfredo Vasconcelos;MG;1064;Alto
+3101706;Almenara;MG;9049;Alto
+3101805;Alpercata;MG;8192;Alto
+3101904;Alpinópolis;MG;5652;Baixo
+3102001;Alterosa;MG;1240;Médio
+3102050;Alto Caparaó;MG;3168;Médio
+3153509;Alto Jequitibá;MG;5081;Alto
+3102100;Alto Rio Doce;MG;7560;Baixo
+3102209;Alvarenga;MG;8113;Médio
+3102308;Alvinópolis;MG;4366;Alto
+3102407;Alvorada de Minas;MG;3364;Médio
+3101508;Além Paraíba;MG;4662;Baixo
+3102506;Amparo do Serra;MG;3374;Baixo
+3102605;Andradas;MG;314;Baixo
+3102803;Andrelândia;MG;9386;Baixo
+3102852;Angelândia;MG;7357;Baixo
+3102902;Antônio Carlos;MG;2357;Alto
+3103009;Antônio Dias;MG;995;Baixo
+3103108;Antônio Prado de Minas;MG;5452;Médio
+3103306;Aracitaba;MG;5682;Baixo
+3103504;Araguari;MG;5225;Alto
+3103603;Arantina;MG;795;Médio
+3103702;Araponga;MG;8155;Médio
+3103751;Araporã;MG;8401;Médio
+3103801;Arapuá;MG;5048;Médio
+3104007;Araxá;MG;7882;Alto
+3103207;Araçaí;MG;1531;Baixo
+3103405;Araçuaí;MG;1920;Médio
+3103900;Araújos;MG;9642;Alto
+3104106;Arceburgo;MG;3034;Alto
+3104205;Arcos;MG;3603;Alto
+3104304;Areado;MG;8797;Baixo
+3104403;Argirita;MG;2403;Médio
+3104452;Aricanduva;MG;1557;Médio
+3104502;Arinos;MG;4696;Médio
+3104601;Astolfo Dutra;MG;2130;Alto
+3104700;Ataléia;MG;4604;Baixo
+3104809;Augusto de Lima;MG;5335;Baixo
+3100500;Açucena;MG;2043;Médio
+3104908;Baependi;MG;9521;Baixo
+3105004;Baldim;MG;8274;Alto
+3105103;Bambuí;MG;8527;Médio
+3105202;Bandeira;MG;3197;Médio
+3105301;Bandeira do Sul;MG;6728;Médio
+3105608;Barbacena;MG;5114;Médio
+3105707;Barra Longa;MG;1339;Médio
+3105905;Barroso;MG;7758;Baixo
+3105400;Barão de Cocais;MG;2364;Baixo
+3105509;Barão do Monte Alto;MG;1593;Baixo
+3106002;Bela Vista de Minas;MG;4530;Médio
+3106101;Belmiro Braga;MG;2326;Alto
+3106200;Belo Horizonte;MG;8095;Médio
+3106309;Belo Oriente;MG;1983;Baixo
+3106408;Belo Vale;MG;2944;Alto
+3106507;Berilo;MG;7434;Médio
+3106655;Berizal;MG;4226;Baixo
+3106606;Bertópolis;MG;4945;Baixo
+3106705;Betim;MG;748;Alto
+3106804;Bias Fortes;MG;6913;Médio
+3106903;Bicas;MG;2933;Alto
+3107000;Biquinhas;MG;2718;Médio
+3107109;Boa Esperança;MG;3464;Baixo
+3107208;Bocaina de Minas;MG;5012;Baixo
+3107307;Bocaiúva;MG;3325;Médio
+3107406;Bom Despacho;MG;9544;Baixo
+3107505;Bom Jardim de Minas;MG;8485;Baixo
+3107604;Bom Jesus da Penha;MG;8448;Baixo
+3107703;Bom Jesus do Amparo;MG;4850;Alto
+3107802;Bom Jesus do Galho;MG;5571;Médio
+3107901;Bom Repouso;MG;4727;Médio
+3108008;Bom Sucesso;MG;1300;Médio
+3108107;Bonfim;MG;8894;Médio
+3108206;Bonfinópolis de Minas;MG;6566;Baixo
+3108255;Bonito de Minas;MG;7823;Baixo
+3108305;Borda da Mata;MG;2332;Médio
+3108404;Botelhos;MG;2552;Baixo
+3108503;Botumirim;MG;4983;Alto
+3108552;Brasilândia de Minas;MG;2438;Médio
+3108602;Brasília de Minas;MG;6143;Baixo
+3108909;Brazópolis;MG;1380;Alto
+3108800;Braúnas;MG;6453;Baixo
+3109006;Brumadinho;MG;6548;Alto
+3108701;Brás Pires;MG;5659;Alto
+3109105;Bueno Brandão;MG;3955;Médio
+3109204;Buenópolis;MG;1071;Baixo
+3109253;Bugre;MG;7839;Baixo
+3109303;Buritis;MG;894;Alto
+3109402;Buritizeiro;MG;6012;Baixo
+3109451;Cabeceira Grande;MG;8932;Médio
+3109501;Cabo Verde;MG;5899;Alto
+3109808;Cachoeira Dourada;MG;9608;Médio
+3109600;Cachoeira da Prata;MG;7137;Baixo
+3109709;Cachoeira de Minas;MG;5399;Médio
+3102704;Cachoeira de Pajeú;MG;1628;Alto
+3109907;Caetanópolis;MG;8471;Baixo
+3110004;Caeté;MG;935;Baixo
+3110103;Caiana;MG;692;Médio
+3110202;Cajuri;MG;1218;Médio
+3110301;Caldas;MG;6406;Médio
+3110400;Camacho;MG;6077;Médio
+3110509;Camanducaia;MG;7464;Baixo
+3110707;Cambuquira;MG;2877;Baixo
+3110608;Cambuí;MG;4481;Alto
+3110905;Campanha;MG;8886;Alto
+3110806;Campanário;MG;3883;Baixo
+3111002;Campestre;MG;2885;Baixo
+3111101;Campina Verde;MG;6653;Alto
+3111150;Campo Azul;MG;5719;Médio
+3111200;Campo Belo;MG;645;Alto
+3111408;Campo Florido;MG;9740;Alto
+3111309;Campo do Meio;MG;2904;Baixo
+3111507;Campos Altos;MG;3964;Alto
+3111606;Campos Gerais;MG;4482;Baixo
+3111903;Cana Verde;MG;107;Médio
+3111705;Canaã;MG;9802;Alto
+3112000;Candeias;MG;148;Alto
+3112059;Cantagalo;MG;7058;Baixo
+3111804;Canápolis;MG;2183;Baixo
+3112109;Caparaó;MG;7328;Médio
+3112208;Capela Nova;MG;5425;Baixo
+3112307;Capelinha;MG;5498;Médio
+3112406;Capetinga;MG;9264;Baixo
+3112505;Capim Branco;MG;4416;Médio
+3112604;Capinópolis;MG;8262;Médio
+3112653;Capitão Andrade;MG;5148;Alto
+3112703;Capitão Enéas;MG;5833;Baixo
+3112802;Capitólio;MG;9948;Alto
+3112901;Caputira;MG;5335;Alto
+3113107;Caranaíba;MG;6008;Alto
+3113206;Carandaí;MG;3216;Alto
+3113305;Carangola;MG;2817;Alto
+3113404;Caratinga;MG;8948;Baixo
+3113008;Caraí;MG;7701;Baixo
+3113503;Carbonita;MG;3274;Alto
+3113602;Careaçu;MG;6765;Baixo
+3113701;Carlos Chagas;MG;3223;Alto
+3113909;Carmo da Cachoeira;MG;9205;Médio
+3114006;Carmo da Mata;MG;3567;Baixo
+3114105;Carmo de Minas;MG;4135;Médio
+3114204;Carmo do Cajuru;MG;6069;Baixo
+3114303;Carmo do Paranaíba;MG;6868;Alto
+3114402;Carmo do Rio Claro;MG;217;Médio
+3113800;Carmésia;MG;8194;Alto
+3114501;Carmópolis de Minas;MG;6769;Baixo
+3114550;Carneirinho;MG;5473;Alto
+3114600;Carrancas;MG;1960;Alto
+3114808;Carvalhos;MG;9185;Baixo
+3114709;Carvalhópolis;MG;7855;Médio
+3114907;Casa Grande;MG;1968;Baixo
+3115003;Cascalho Rico;MG;5696;Baixo
+3115300;Cataguases;MG;9622;Alto
+3115359;Catas Altas;MG;3125;Médio
+3115409;Catas Altas da Noruega;MG;7851;Médio
+3115458;Catuji;MG;3975;Médio
+3115474;Catuti;MG;685;Alto
+3115508;Caxambu;MG;7812;Baixo
+3115607;Cedro do Abaeté;MG;535;Alto
+3115706;Central de Minas;MG;231;Alto
+3115805;Centralina;MG;885;Alto
+3116001;Chalé;MG;6392;Baixo
+3116159;Chapada Gaúcha;MG;7413;Médio
+3116100;Chapada do Norte;MG;3806;Baixo
+3116209;Chiador;MG;6998;Médio
+3115904;Chácara;MG;4650;Médio
+3116308;Cipotânea;MG;2703;Médio
+3116407;Claraval;MG;4930;Baixo
+3116506;Claro dos Poções;MG;7001;Alto
+3116605;Cláudio;MG;9135;Baixo
+3116704;Coimbra;MG;4470;Baixo
+3116803;Coluna;MG;2056;Baixo
+3116902;Comendador Gomes;MG;4850;Alto
+3117009;Comercinho;MG;1779;Médio
+3117108;Conceição da Aparecida;MG;2665;Médio
+3115201;Conceição da Barra de Minas;MG;1559;Médio
+3117306;Conceição das Alagoas;MG;2331;Baixo
+3117207;Conceição das Pedras;MG;5598;Baixo
+3117405;Conceição de Ipanema;MG;5363;Baixo
+3117504;Conceição do Mato Dentro;MG;1341;Médio
+3117603;Conceição do Pará;MG;5645;Médio
+3117702;Conceição do Rio Verde;MG;6635;Médio
+3117801;Conceição dos Ouros;MG;5977;Alto
+3117876;Confins;MG;2625;Médio
+3117900;Congonhal;MG;445;Médio
+3118007;Congonhas;MG;9309;Alto
+3118106;Congonhas do Norte;MG;1538;Alto
+3118205;Conquista;MG;8428;Alto
+3118304;Conselheiro Lafaiete;MG;5791;Alto
+3118403;Conselheiro Pena;MG;9540;Baixo
+3118502;Consolação;MG;8608;Baixo
+3118601;Contagem;MG;2682;Alto
+3118700;Coqueiral;MG;9867;Alto
+3118809;Coração de Jesus;MG;579;Médio
+3118908;Cordisburgo;MG;7893;Baixo
+3119005;Cordislândia;MG;9976;Baixo
+3119104;Corinto;MG;3766;Baixo
+3119203;Coroaci;MG;7444;Médio
+3119302;Coromandel;MG;8273;Baixo
+3119401;Coronel Fabriciano;MG;6469;Baixo
+3119500;Coronel Murta;MG;2053;Médio
+3119609;Coronel Pacheco;MG;9858;Médio
+3119708;Coronel Xavier Chaves;MG;8012;Médio
+3120102;Couto de Magalhães de Minas;MG;5087;Médio
+3120201;Cristais;MG;7456;Alto
+3120409;Cristiano Otoni;MG;7523;Alto
+3120508;Cristina;MG;4042;Médio
+3120300;Cristália;MG;7162;Alto
+3120151;Crisólita;MG;9616;Alto
+3120607;Crucilândia;MG;2048;Médio
+3120706;Cruzeiro da Fortaleza;MG;7542;Alto
+3120805;Cruzília;MG;7177;Alto
+3120839;Cuparaque;MG;1123;Baixo
+3120870;Curral de Dentro;MG;4836;Baixo
+3120904;Curvelo;MG;3232;Médio
+3115102;Cássia;MG;5243;Alto
+3119807;Córrego Danta;MG;9552;Médio
+3119955;Córrego Fundo;MG;6306;Baixo
+3120003;Córrego Novo;MG;3059;Médio
+3119906;Córrego do Bom Jesus;MG;9079;Baixo
+3117836;Cônego Marinho;MG;7288;Médio
+3121001;Datas;MG;4469;Alto
+3121100;Delfim Moreira;MG;7620;Médio
+3121209;Delfinópolis;MG;1757;Médio
+3121258;Delta;MG;4722;Médio
+3121308;Descoberto;MG;7900;Alto
+3121407;Desterro de Entre Rios;MG;3174;Baixo
+3121506;Desterro do Melo;MG;3176;Médio
+3121605;Diamantina;MG;4739;Alto
+3121704;Diogo de Vasconcelos;MG;3919;Médio
+3121803;Dionísio;MG;6476;Alto
+3122009;Divino;MG;3198;Baixo
+3122108;Divino das Laranjeiras;MG;5100;Médio
+3122207;Divinolândia de Minas;MG;6562;Baixo
+3121902;Divinésia;MG;9254;Baixo
+3122306;Divinópolis;MG;2074;Alto
+3122355;Divisa Alegre;MG;3949;Baixo
+3122405;Divisa Nova;MG;1713;Médio
+3122454;Divisópolis;MG;8875;Baixo
+3122470;Dom Bosco;MG;956;Médio
+3122504;Dom Cavati;MG;5189;Baixo
+3122603;Dom Joaquim;MG;5177;Alto
+3122702;Dom Silvério;MG;1934;Médio
+3122801;Dom Viçoso;MG;3653;Baixo
+3122900;Dona Euzébia;MG;1791;Médio
+3123007;Dores de Campos;MG;8356;Médio
+3123106;Dores de Guanhães;MG;451;Médio
+3123205;Dores do Indaiá;MG;8325;Alto
+3123304;Dores do Turvo;MG;4808;Médio
+3123403;Doresópolis;MG;3385;Alto
+3123502;Douradoquara;MG;1478;Médio
+3123528;Durandé;MG;3882;Médio
+3123601;Elói Mendes;MG;7964;Médio
+3123700;Engenheiro Caldas;MG;1571;Baixo
+3123809;Engenheiro Navarro;MG;8234;Alto
+3123858;Entre Folhas;MG;2704;Médio
+3123908;Entre Rios de Minas;MG;5831;Alto
+3124005;Ervália;MG;5386;Alto
+3124104;Esmeraldas;MG;7128;Médio
+3124203;Espera Feliz;MG;1924;Médio
+3124302;Espinosa;MG;5179;Médio
+3124401;Espírito Santo do Dourado;MG;2209;Alto
+3124500;Estiva;MG;6904;Baixo
+3124609;Estrela Dalva;MG;948;Baixo
+3124708;Estrela do Indaiá;MG;2385;Baixo
+3124807;Estrela do Sul;MG;2978;Médio
+3124906;Eugenópolis;MG;6483;Baixo
+3125002;Ewbank da Câmara;MG;7354;Alto
+3125101;Extrema;MG;7673;Baixo
+3125200;Fama;MG;6956;Médio
+3125309;Faria Lemos;MG;7093;Médio
+3125606;Felisburgo;MG;7093;Alto
+3125705;Felixlândia;MG;7985;Baixo
+3125408;Felício dos Santos;MG;6289;Alto
+3125804;Fernandes Tourinho;MG;8020;Baixo
+3125903;Ferros;MG;1253;Médio
+3125952;Fervedouro;MG;4561;Alto
+3126000;Florestal;MG;9399;Baixo
+3126109;Formiga;MG;9392;Alto
+3126208;Formoso;MG;4670;Baixo
+3126307;Fortaleza de Minas;MG;9882;Baixo
+3126406;Fortuna de Minas;MG;7813;Alto
+3126505;Francisco Badaró;MG;7769;Médio
+3126604;Francisco Dumont;MG;6249;Baixo
+3126703;Francisco Sá;MG;2330;Médio
+3126752;Franciscópolis;MG;5967;Alto
+3126802;Frei Gaspar;MG;271;Baixo
+3126901;Frei Inocêncio;MG;4256;Médio
+3126950;Frei Lagonegro;MG;1968;Alto
+3127008;Fronteira;MG;5191;Alto
+3127057;Fronteira dos Vales;MG;9082;Baixo
+3127073;Fruta de Leite;MG;8243;Alto
+3127107;Frutal;MG;2730;Médio
+3127206;Funilândia;MG;5760;Médio
+3127305;Galiléia;MG;686;Médio
+3127339;Gameleiras;MG;3636;Alto
+3127354;Glaucilândia;MG;8217;Médio
+3127370;Goiabeira;MG;4970;Baixo
+3127388;Goianá;MG;2540;Médio
+3127503;Gonzaga;MG;2837;Baixo
+3127404;Gonçalves;MG;9424;Médio
+3127602;Gouveia;MG;866;Médio
+3127701;Governador Valadares;MG;7247;Baixo
+3127909;Grupiara;MG;8864;Médio
+3127800;Grão Mogol;MG;5244;Baixo
+3128006;Guanhães;MG;5804;Baixo
+3128105;Guapé;MG;9837;Baixo
+3128204;Guaraciaba;MG;4840;Médio
+3128253;Guaraciama;MG;878;Alto
+3128402;Guarani;MG;7464;Médio
+3128303;Guaranésia;MG;1514;Alto
+3128501;Guarará;MG;3949;Médio
+3128600;Guarda-Mor;MG;5623;Baixo
+3128709;Guaxupé;MG;4240;Alto
+3128808;Guidoval;MG;9520;Médio
+3128907;Guimarânia;MG;9782;Baixo
+3129004;Guiricema;MG;6605;Baixo
+3129103;Gurinhatã;MG;2304;Médio
+3129202;Heliodora;MG;3054;Médio
+3129301;Iapu;MG;9387;Baixo
+3129400;Ibertioga;MG;1980;Alto
+3129608;Ibiaí;MG;7419;Alto
+3129657;Ibiracatu;MG;544;Médio
+3129707;Ibiraci;MG;9147;Alto
+3129806;Ibirité;MG;8210;Médio
+3129905;Ibitiúra de Minas;MG;5639;Alto
+3130002;Ibituruna;MG;4418;Alto
+3129509;Ibiá;MG;2253;Alto
+3130051;Icaraí de Minas;MG;4394;Alto
+3130101;Igarapé;MG;5382;Baixo
+3130200;Igaratinga;MG;2279;Baixo
+3130309;Iguatama;MG;5712;Baixo
+3130408;Ijaci;MG;4310;Baixo
+3130507;Ilicínea;MG;5463;Baixo
+3130556;Imbé de Minas;MG;9550;Médio
+3130606;Inconfidentes;MG;7025;Baixo
+3130655;Indaiabira;MG;4541;Baixo
+3130705;Indianópolis;MG;4798;Baixo
+3130804;Ingaí;MG;9174;Baixo
+3130903;Inhapim;MG;7357;Baixo
+3131000;Inhaúma;MG;1473;Médio
+3131109;Inimutaba;MG;9020;Baixo
+3131158;Ipaba;MG;9923;Alto
+3131208;Ipanema;MG;5651;Médio
+3131307;Ipatinga;MG;8533;Baixo
+3131406;Ipiaçu;MG;7234;Baixo
+3131505;Ipuiúna;MG;1371;Baixo
+3131604;Iraí de Minas;MG;4386;Alto
+3131703;Itabira;MG;1947;Baixo
+3131802;Itabirinha;MG;3963;Médio
+3131901;Itabirito;MG;3141;Médio
+3132008;Itacambira;MG;7939;Alto
+3132107;Itacarambi;MG;7477;Médio
+3132206;Itaguara;MG;3411;Baixo
+3132305;Itaipé;MG;641;Médio
+3132404;Itajubá;MG;819;Baixo
+3132503;Itamarandiba;MG;8144;Alto
+3132602;Itamarati de Minas;MG;7535;Médio
+3132701;Itambacuri;MG;7497;Médio
+3132800;Itambé do Mato Dentro;MG;8401;Alto
+3132909;Itamogi;MG;8035;Alto
+3133006;Itamonte;MG;1451;Baixo
+3133105;Itanhandu;MG;1309;Baixo
+3133204;Itanhomi;MG;8369;Baixo
+3133303;Itaobim;MG;823;Baixo
+3133402;Itapagipe;MG;3369;Baixo
+3133501;Itapecerica;MG;617;Alto
+3133600;Itapeva;MG;3463;Baixo
+3133709;Itatiaiuçu;MG;7152;Médio
+3133907;Itaverava;MG;4486;Médio
+3133758;Itaú de Minas;MG;8281;Baixo
+3133808;Itaúna;MG;2171;Baixo
+3134004;Itinga;MG;8239;Médio
+3134103;Itueta;MG;2718;Alto
+3134202;Ituiutaba;MG;8112;Alto
+3134301;Itumirim;MG;2920;Baixo
+3134400;Iturama;MG;4481;Médio
+3134509;Itutinga;MG;4170;Baixo
+3134608;Jaboticatubas;MG;1205;Médio
+3134707;Jacinto;MG;1982;Alto
+3134905;Jacutinga;MG;9165;Baixo
+3134806;Jacuí;MG;4405;Médio
+3135001;Jaguaraçu;MG;3348;Baixo
+3135076;Jampruca;MG;7366;Médio
+3135100;Janaúba;MG;360;Baixo
+3135209;Januária;MG;1591;Baixo
+3135308;Japaraíba;MG;1452;Baixo
+3135357;Japonvar;MG;918;Alto
+3135050;Jaíba;MG;6313;Médio
+3135407;Jeceaba;MG;7115;Baixo
+3135456;Jenipapo de Minas;MG;2515;Baixo
+3135506;Jequeri;MG;5440;Médio
+3135605;Jequitaí;MG;9349;Alto
+3135704;Jequitibá;MG;3934;Alto
+3135803;Jequitinhonha;MG;2588;Alto
+3135902;Jesuânia;MG;2259;Médio
+3136108;Joanésia;MG;448;Médio
+3136405;Joaquim Felício;MG;883;Baixo
+3136009;Joaíma;MG;4217;Médio
+3136504;Jordânia;MG;6063;Médio
+3136579;Josenópolis;MG;6932;Baixo
+3136520;José Gonçalves de Minas;MG;2198;Médio
+3136553;José Raydan;MG;5923;Alto
+3136207;João Monlevade;MG;2302;Médio
+3136306;João Pinheiro;MG;9492;Baixo
+3136652;Juatuba;MG;3416;Alto
+3136702;Juiz de Fora;MG;9150;Baixo
+3136801;Juramento;MG;2099;Médio
+3136900;Juruaia;MG;6372;Alto
+3136959;Juvenília;MG;2935;Baixo
+3137007;Ladainha;MG;3493;Baixo
+3137106;Lagamar;MG;5629;Alto
+3137403;Lagoa Dourada;MG;8402;Alto
+3137502;Lagoa Formosa;MG;4101;Alto
+3137536;Lagoa Grande;MG;2337;Médio
+3137601;Lagoa Santa;MG;1703;Médio
+3137205;Lagoa da Prata;MG;3182;Baixo
+3137304;Lagoa dos Patos;MG;9586;Baixo
+3137700;Lajinha;MG;8898;Médio
+3137809;Lambari;MG;1882;Baixo
+3137908;Lamim;MG;872;Baixo
+3138005;Laranjal;MG;9422;Médio
+3138104;Lassance;MG;3137;Médio
+3138203;Lavras;MG;5034;Baixo
+3138302;Leandro Ferreira;MG;2105;Médio
+3138351;Leme do Prado;MG;4145;Baixo
+3138401;Leopoldina;MG;3857;Médio
+3138500;Liberdade;MG;7842;Alto
+3138609;Lima Duarte;MG;7833;Baixo
+3138625;Limeira do Oeste;MG;1800;Baixo
+3138658;Lontra;MG;9101;Baixo
+3138674;Luisburgo;MG;5545;Médio
+3138682;Luislândia;MG;9327;Alto
+3138708;Luminárias;MG;9794;Médio
+3138807;Luz;MG;2092;Alto
+3138906;Machacalis;MG;5412;Baixo
+3139003;Machado;MG;964;Alto
+3139102;Madre de Deus de Minas;MG;5667;Médio
+3139201;Malacacheta;MG;2449;Baixo
+3139250;Mamonas;MG;1768;Baixo
+3139300;Manga;MG;1946;Médio
+3139409;Manhuaçu;MG;8451;Médio
+3139508;Manhumirim;MG;2394;Alto
+3139607;Mantena;MG;5459;Médio
+3139805;Mar de Espanha;MG;675;Baixo
+3139706;Maravilhas;MG;5353;Médio
+3139904;Maria da Fé;MG;7653;Baixo
+3140001;Mariana;MG;1833;Médio
+3140100;Marilac;MG;1909;Baixo
+3140209;Maripá de Minas;MG;3128;Alto
+3140308;Marliéria;MG;1751;Alto
+3140407;Marmelópolis;MG;1991;Médio
+3140506;Martinho Campos;MG;9117;Médio
+3140530;Martins Soares;MG;4748;Médio
+3140555;Mata Verde;MG;5805;Alto
+3140605;Materlândia;MG;4282;Alto
+3140704;Mateus Leme;MG;1218;Alto
+3171501;Mathias Lobato;MG;5512;Médio
+3140803;Matias Barbosa;MG;981;Alto
+3140852;Matias Cardoso;MG;3198;Médio
+3140902;Matipó;MG;574;Alto
+3141009;Mato Verde;MG;8875;Baixo
+3141108;Matozinhos;MG;9795;Médio
+3141207;Matutina;MG;3710;Alto
+3141306;Medeiros;MG;9765;Médio
+3141405;Medina;MG;1151;Alto
+3141504;Mendes Pimentel;MG;1773;Alto
+3141603;Mercês;MG;154;Médio
+3141702;Mesquita;MG;503;Baixo
+3141801;Minas Novas;MG;4408;Médio
+3141900;Minduri;MG;9040;Médio
+3142007;Mirabela;MG;9732;Alto
+3142106;Miradouro;MG;2188;Baixo
+3142254;Miravânia;MG;4893;Baixo
+3142205;Miraí;MG;4752;Alto
+3142304;Moeda;MG;9778;Baixo
+3142403;Moema;MG;8680;Baixo
+3142502;Monjolos;MG;5740;Alto
+3142601;Monsenhor Paulo;MG;3913;Médio
+3142700;Montalvânia;MG;625;Baixo
+3142809;Monte Alegre de Minas;MG;9378;Baixo
+3142908;Monte Azul;MG;9687;Médio
+3143005;Monte Belo;MG;5268;Baixo
+3143104;Monte Carmelo;MG;1062;Baixo
+3143153;Monte Formoso;MG;4149;Alto
+3143203;Monte Santo de Minas;MG;4925;Médio
+3143401;Monte Sião;MG;8739;Médio
+3143302;Montes Claros;MG;2636;Baixo
+3143450;Montezuma;MG;3405;Médio
+3143500;Morada Nova de Minas;MG;634;Médio
+3143609;Morro da Garça;MG;6357;Médio
+3143708;Morro do Pilar;MG;1728;Médio
+3143807;Munhoz;MG;2178;Médio
+3143906;Muriaé;MG;9603;Médio
+3144003;Mutum;MG;7539;Baixo
+3144102;Muzambinho;MG;5594;Baixo
+3140159;Mário Campos;MG;3885;Médio
+3144201;Nacip Raydan;MG;5498;Médio
+3144300;Nanuque;MG;2490;Alto
+3144359;Naque;MG;1106;Baixo
+3144375;Natalândia;MG;1933;Baixo
+3144409;Natércia;MG;421;Alto
+3144508;Nazareno;MG;7345;Médio
+3144607;Nepomuceno;MG;3795;Baixo
+3144656;Ninheira;MG;8270;Baixo
+3144672;Nova Belém;MG;298;Alto
+3144706;Nova Era;MG;1960;Médio
+3144805;Nova Lima;MG;3632;Médio
+3144904;Nova Módica;MG;1701;Baixo
+3145000;Nova Ponte;MG;1677;Médio
+3145059;Nova Porteirinha;MG;2277;Médio
+3145109;Nova Resende;MG;2129;Médio
+3145208;Nova Serrana;MG;2863;Baixo
+3136603;Nova União;MG;5057;Alto
+3145307;Novo Cruzeiro;MG;5322;Alto
+3145356;Novo Oriente de Minas;MG;9529;Médio
+3145372;Novorizonte;MG;9337;Baixo
+3145406;Olaria;MG;4650;Médio
+3145455;Olhos-d'Água;MG;2418;Alto
+3145604;Oliveira;MG;4117;Alto
+3145703;Oliveira Fortes;MG;1543;Baixo
+3145505;Olímpio Noronha;MG;1602;Baixo
+3145802;Onça de Pitangui;MG;9514;Baixo
+3145851;Oratórios;MG;182;Alto
+3145877;Orizânia;MG;2640;Médio
+3145901;Ouro Branco;MG;4487;Alto
+3146008;Ouro Fino;MG;4492;Baixo
+3146107;Ouro Preto;MG;9300;Baixo
+3146206;Ouro Verde de Minas;MG;8660;Médio
+3146255;Padre Carvalho;MG;9962;Médio
+3146305;Padre Paraíso;MG;3481;Médio
+3146552;Pai Pedro;MG;696;Médio
+3146404;Paineiras;MG;6536;Baixo
+3146503;Pains;MG;3603;Baixo
+3146602;Paiva;MG;4457;Alto
+3146701;Palma;MG;6320;Alto
+3146750;Palmópolis;MG;5945;Alto
+3146909;Papagaios;MG;6924;Alto
+3147006;Paracatu;MG;8079;Alto
+3147204;Paraguaçu;MG;9648;Médio
+3147303;Paraisópolis;MG;1722;Médio
+3147402;Paraopeba;MG;9364;Médio
+3147105;Pará de Minas;MG;7032;Médio
+3147600;Passa Quatro;MG;4084;Baixo
+3147709;Passa Tempo;MG;1917;Alto
+3147808;Passa Vinte;MG;760;Médio
+3147501;Passabém;MG;7767;Baixo
+3147907;Passos;MG;5334;Médio
+3147956;Patis;MG;5403;Médio
+3148004;Patos de Minas;MG;853;Alto
+3148103;Patrocínio;MG;1056;Baixo
+3148202;Patrocínio do Muriaé;MG;9105;Baixo
+3148301;Paula Cândido;MG;709;Baixo
+3148400;Paulistas;MG;4845;Médio
+3148509;Pavão;MG;4575;Alto
+3148707;Pedra Azul;MG;3689;Médio
+3148756;Pedra Bonita;MG;2572;Alto
+3149002;Pedra Dourada;MG;7427;Médio
+3148806;Pedra do Anta;MG;799;Médio
+3148905;Pedra do Indaiá;MG;7770;Médio
+3149101;Pedralva;MG;3308;Alto
+3149150;Pedras de Maria da Cruz;MG;4538;Médio
+3149200;Pedrinópolis;MG;380;Médio
+3149309;Pedro Leopoldo;MG;2113;Médio
+3149408;Pedro Teixeira;MG;3623;Alto
+3149507;Pequeri;MG;1786;Médio
+3149606;Pequi;MG;9569;Médio
+3149705;Perdigão;MG;4554;Alto
+3149804;Perdizes;MG;1332;Baixo
+3149903;Perdões;MG;3181;Alto
+3149952;Periquito;MG;4563;Alto
+3150000;Pescador;MG;683;Médio
+3148608;Peçanha;MG;5588;Baixo
+3150109;Piau;MG;2813;Baixo
+3150158;Piedade de Caratinga;MG;9182;Alto
+3150208;Piedade de Ponte Nova;MG;544;Alto
+3150307;Piedade do Rio Grande;MG;5672;Médio
+3150406;Piedade dos Gerais;MG;1101;Baixo
+3150505;Pimenta;MG;6307;Baixo
+3150539;Pingo-d'Água;MG;4806;Médio
+3150570;Pintópolis;MG;4863;Médio
+3150604;Piracema;MG;2564;Alto
+3150703;Pirajuba;MG;6850;Alto
+3150802;Piranga;MG;5619;Alto
+3151008;Piranguinho;MG;7607;Baixo
+3150901;Piranguçu;MG;1893;Baixo
+3151107;Pirapetinga;MG;959;Médio
+3151206;Pirapora;MG;1841;Médio
+3151305;Piraúba;MG;1953;Médio
+3151404;Pitangui;MG;7647;Médio
+3151503;Piumhi;MG;5656;Baixo
+3151602;Planura;MG;5630;Alto
+3151909;Pocrane;MG;2468;Médio
+3152006;Pompéu;MG;5506;Baixo
+3152105;Ponte Nova;MG;7306;Baixo
+3152131;Ponto Chique;MG;3750;Baixo
+3152170;Ponto dos Volantes;MG;7084;Alto
+3152204;Porteirinha;MG;9934;Alto
+3152303;Porto Firme;MG;6526;Médio
+3152402;Poté;MG;3268;Alto
+3152501;Pouso Alegre;MG;6602;Médio
+3152600;Pouso Alto;MG;9133;Baixo
+3151701;Poço Fundo;MG;3232;Médio
+3151800;Poços de Caldas;MG;7052;Alto
+3152709;Prados;MG;5517;Alto
+3152808;Prata;MG;3624;Médio
+3153004;Pratinha;MG;2282;Médio
+3152907;Pratápolis;MG;5610;Médio
+3153103;Presidente Bernardes;MG;6502;Baixo
+3153202;Presidente Juscelino;MG;3500;Médio
+3153301;Presidente Kubitschek;MG;9728;Médio
+3153400;Presidente Olegário;MG;705;Baixo
+3153608;Prudente de Morais;MG;3567;Médio
+3153707;Quartel Geral;MG;2584;Alto
+3153806;Queluzito;MG;6391;Alto
+3153905;Raposos;MG;1332;Baixo
+3154002;Raul Soares;MG;1793;Médio
+3154101;Recreio;MG;8895;Médio
+3154150;Reduto;MG;8060;Baixo
+3154200;Resende Costa;MG;852;Médio
+3154309;Resplendor;MG;2855;Médio
+3154408;Ressaquinha;MG;2036;Alto
+3154457;Riachinho;MG;8513;Médio
+3154507;Riacho dos Machados;MG;8110;Alto
+3154705;Ribeirão Vermelho;MG;6191;Médio
+3154606;Ribeirão das Neves;MG;2899;Alto
+3154804;Rio Acima;MG;2343;Alto
+3154903;Rio Casca;MG;5551;Baixo
+3155009;Rio Doce;MG;5551;Alto
+3155207;Rio Espera;MG;8506;Alto
+3155306;Rio Manso;MG;3312;Alto
+3155405;Rio Novo;MG;3049;Baixo
+3155504;Rio Paranaíba;MG;6280;Alto
+3155603;Rio Pardo de Minas;MG;3616;Baixo
+3155702;Rio Piracicaba;MG;959;Alto
+3155801;Rio Pomba;MG;5680;Baixo
+3155900;Rio Preto;MG;1240;Médio
+3156007;Rio Vermelho;MG;9640;Baixo
+3155108;Rio do Prado;MG;2373;Médio
+3156106;Ritápolis;MG;8058;Médio
+3156205;Rochedo de Minas;MG;2412;Baixo
+3156304;Rodeiro;MG;6837;Baixo
+3156403;Romaria;MG;1572;Médio
+3156452;Rosário da Limeira;MG;4403;Alto
+3156502;Rubelita;MG;6982;Baixo
+3156601;Rubim;MG;3939;Médio
+3156700;Sabará;MG;3681;Alto
+3156809;Sabinópolis;MG;9618;Alto
+3156908;Sacramento;MG;5302;Alto
+3157005;Salinas;MG;9447;Médio
+3157104;Salto da Divisa;MG;5651;Médio
+3157203;Santa Bárbara;MG;6968;Baixo
+3157252;Santa Bárbara do Leste;MG;620;Médio
+3157278;Santa Bárbara do Monte Verde;MG;5416;Médio
+3157302;Santa Bárbara do Tugúrio;MG;9123;Alto
+3157336;Santa Cruz de Minas;MG;5398;Alto
+3157377;Santa Cruz de Salinas;MG;6941;Médio
+3157401;Santa Cruz do Escalvado;MG;2458;Baixo
+3157500;Santa Efigênia de Minas;MG;3699;Alto
+3157609;Santa Fé de Minas;MG;9230;Médio
+3157658;Santa Helena de Minas;MG;1736;Médio
+3157708;Santa Juliana;MG;3104;Médio
+3157807;Santa Luzia;MG;8677;Alto
+3157906;Santa Margarida;MG;6325;Alto
+3158003;Santa Maria de Itabira;MG;6351;Médio
+3158102;Santa Maria do Salto;MG;9803;Alto
+3158201;Santa Maria do Suaçuí;MG;5258;Baixo
+3159209;Santa Rita de Caldas;MG;7572;Baixo
+3159407;Santa Rita de Ibitipoca;MG;3455;Médio
+3159308;Santa Rita de Jacutinga;MG;4046;Alto
+3159357;Santa Rita de Minas;MG;5157;Alto
+3159506;Santa Rita do Itueto;MG;4165;Médio
+3159605;Santa Rita do Sapucaí;MG;9059;Médio
+3159704;Santa Rosa da Serra;MG;3933;Médio
+3159803;Santa Vitória;MG;7564;Alto
+3158300;Santana da Vargem;MG;9014;Baixo
+3158409;Santana de Cataguases;MG;930;Médio
+3158508;Santana de Pirapama;MG;5195;Baixo
+3158607;Santana do Deserto;MG;7713;Baixo
+3158706;Santana do Garambéu;MG;5865;Alto
+3158805;Santana do Jacaré;MG;7150;Médio
+3158904;Santana do Manhuaçu;MG;8477;Médio
+3158953;Santana do Paraíso;MG;2523;Médio
+3159001;Santana do Riacho;MG;8752;Baixo
+3159100;Santana dos Montes;MG;8418;Alto
+3159902;Santo Antônio do Amparo;MG;1467;Baixo
+3160009;Santo Antônio do Aventureiro;MG;601;Médio
+3160108;Santo Antônio do Grama;MG;4490;Baixo
+3160207;Santo Antônio do Itambé;MG;7934;Baixo
+3160306;Santo Antônio do Jacinto;MG;1813;Baixo
+3160405;Santo Antônio do Monte;MG;309;Médio
+3160454;Santo Antônio do Retiro;MG;2526;Médio
+3160504;Santo Antônio do Rio Abaixo;MG;9425;Baixo
+3160603;Santo Hipólito;MG;805;Médio
+3160702;Santos Dumont;MG;5439;Baixo
+3165404;Sapucaí-Mirim;MG;4384;Alto
+3165503;Sardoá;MG;2644;Alto
+3165537;Sarzedo;MG;4091;Baixo
+3165560;Sem-Peixe;MG;9371;Baixo
+3165578;Senador Amaral;MG;4769;Baixo
+3165602;Senador Cortes;MG;289;Alto
+3165701;Senador Firmino;MG;302;Médio
+3165800;Senador José Bento;MG;899;Médio
+3165909;Senador Modestino Gonçalves;MG;8108;Médio
+3166006;Senhora de Oliveira;MG;4937;Médio
+3166105;Senhora do Porto;MG;8803;Médio
+3166204;Senhora dos Remédios;MG;417;Médio
+3166303;Sericita;MG;1394;Alto
+3166402;Seritinga;MG;6431;Médio
+3166501;Serra Azul de Minas;MG;6614;Médio
+3166600;Serra da Saudade;MG;8449;Baixo
+3166808;Serra do Salitre;MG;1872;Alto
+3166709;Serra dos Aimorés;MG;4638;Médio
+3166907;Serrania;MG;4149;Alto
+3167004;Serranos;MG;1681;Médio
+3166956;Serranópolis de Minas;MG;5369;Baixo
+3167103;Serro;MG;220;Baixo
+3167202;Sete Lagoas;MG;5676;Médio
+3165552;Setubinha;MG;5006;Baixo
+3167301;Silveirânia;MG;3160;Baixo
+3167400;Silvianópolis;MG;1698;Médio
+3167608;Simonésia;MG;4717;Baixo
+3167509;Simão Pereira;MG;6151;Médio
+3167707;Sobrália;MG;4585;Médio
+3167806;Soledade de Minas;MG;8807;Alto
+3160801;São Bento Abade;MG;2646;Baixo
+3160900;São Brás do Suaçuí;MG;4716;Baixo
+3160959;São Domingos das Dores;MG;743;Médio
+3161007;São Domingos do Prata;MG;6995;Alto
+3161106;São Francisco;MG;8091;Alto
+3161205;São Francisco de Paula;MG;339;Baixo
+3161304;São Francisco de Sales;MG;2093;Baixo
+3161403;São Francisco do Glória;MG;5260;Baixo
+3161056;São Félix de Minas;MG;5660;Médio
+3161502;São Geraldo;MG;8837;Alto
+3161601;São Geraldo da Piedade;MG;7690;Alto
+3161650;São Geraldo do Baixio;MG;9528;Alto
+3161700;São Gonçalo do Abaeté;MG;4328;Alto
+3161809;São Gonçalo do Pará;MG;6256;Médio
+3161908;São Gonçalo do Rio Abaixo;MG;921;Baixo
+3125507;São Gonçalo do Rio Preto;MG;6651;Médio
+3162005;São Gonçalo do Sapucaí;MG;1942;Alto
+3162104;São Gotardo;MG;6917;Alto
+3162922;São Joaquim de Bicas;MG;4345;Baixo
+3162948;São José da Barra;MG;7073;Alto
+3162955;São José da Lapa;MG;6220;Alto
+3163003;São José da Safira;MG;7135;Alto
+3163102;São José da Varginha;MG;533;Baixo
+3163201;São José do Alegre;MG;829;Médio
+3163300;São José do Divino;MG;4704;Alto
+3163409;São José do Goiabal;MG;1498;Alto
+3163508;São José do Jacuri;MG;8110;Alto
+3163607;São José do Mantimento;MG;5694;Baixo
+3162203;São João Batista do Glória;MG;766;Baixo
+3162807;São João Evangelista;MG;5944;Médio
+3162906;São João Nepomuceno;MG;6844;Médio
+3162252;São João da Lagoa;MG;9949;Alto
+3162302;São João da Mata;MG;6718;Médio
+3162401;São João da Ponte;MG;9045;Médio
+3162450;São João das Missões;MG;6504;Baixo
+3162500;São João del Rei;MG;9343;Médio
+3162559;São João do Manhuaçu;MG;8288;Baixo
+3162575;São João do Manteninha;MG;4197;Alto
+3162609;São João do Oriente;MG;1831;Baixo
+3162658;São João do Pacuí;MG;2418;Médio
+3162708;São João do Paraíso;MG;8655;Médio
+3163706;São Lourenço;MG;3366;Alto
+3163805;São Miguel do Anta;MG;1974;Baixo
+3163904;São Pedro da União;MG;6747;Baixo
+3164100;São Pedro do Suaçuí;MG;4527;Médio
+3164001;São Pedro dos Ferros;MG;6755;Alto
+3164209;São Romão;MG;8909;Médio
+3164308;São Roque de Minas;MG;432;Médio
+3164407;São Sebastião da Bela Vista;MG;1084;Alto
+3164431;São Sebastião da Vargem Alegre;MG;1996;Médio
+3164472;São Sebastião do Anta;MG;8484;Médio
+3164506;São Sebastião do Maranhão;MG;1496;Alto
+3164605;São Sebastião do Oeste;MG;3074;Médio
+3164704;São Sebastião do Paraíso;MG;1145;Médio
+3164803;São Sebastião do Rio Preto;MG;7719;Médio
+3164902;São Sebastião do Rio Verde;MG;4088;Alto
+3165008;São Tiago;MG;9801;Baixo
+3165107;São Tomás de Aquino;MG;3583;Baixo
+3165206;São Tomé das Letras;MG;8205;Baixo
+3165305;São Vicente de Minas;MG;6813;Alto
+3167905;Tabuleiro;MG;8304;Baixo
+3168002;Taiobeiras;MG;4453;Baixo
+3168051;Taparuba;MG;685;Baixo
+3168101;Tapira;MG;2945;Médio
+3168200;Tapiraí;MG;1461;Alto
+3168309;Taquaraçu de Minas;MG;2497;Médio
+3168408;Tarumirim;MG;2787;Médio
+3168507;Teixeiras;MG;3926;Alto
+3168606;Teófilo Otoni;MG;2894;Alto
+3168705;Timóteo;MG;8610;Alto
+3168804;Tiradentes;MG;6532;Alto
+3168903;Tiros;MG;8790;Médio
+3169000;Tocantins;MG;7781;Baixo
+3169059;Tocos do Moji;MG;3954;Alto
+3169109;Toledo;MG;6448;Médio
+3169208;Tombos;MG;2238;Alto
+3169307;Três Corações;MG;7946;Baixo
+3169356;Três Marias;MG;6102;Médio
+3169406;Três Pontas;MG;5264;Médio
+3169505;Tumiritinga;MG;4602;Baixo
+3169604;Tupaciguara;MG;8836;Baixo
+3169703;Turmalina;MG;5640;Baixo
+3169802;Turvolândia;MG;8225;Baixo
+3170057;Ubaporanga;MG;2957;Alto
+3170008;Ubaí;MG;2460;Baixo
+3170107;Uberaba;MG;9559;Baixo
+3170206;Uberlândia;MG;1997;Baixo
+3169901;Ubá;MG;1258;Médio
+3170305;Umburatiba;MG;750;Alto
+3170404;Unaí;MG;890;Alto
+3170438;União de Minas;MG;5930;Médio
+3170479;Uruana de Minas;MG;4415;Alto
+3170529;Urucuia;MG;8047;Baixo
+3170503;Urucânia;MG;9525;Médio
+3170578;Vargem Alegre;MG;6935;Alto
+3170602;Vargem Bonita;MG;3349;Baixo
+3170651;Vargem Grande do Rio Pardo;MG;4478;Alto
+3170701;Varginha;MG;9110;Médio
+3170750;Varjão de Minas;MG;162;Alto
+3170909;Varzelândia;MG;3541;Médio
+3171006;Vazante;MG;2966;Baixo
+3171030;Verdelândia;MG;518;Médio
+3171071;Veredinha;MG;407;Médio
+3171154;Vermelho Novo;MG;5056;Baixo
+3171105;Veríssimo;MG;8783;Médio
+3171204;Vespasiano;MG;3809;Médio
+3171402;Vieiras;MG;2866;Alto
+3171600;Virgem da Lapa;MG;4924;Médio
+3171808;Virginópolis;MG;3534;Baixo
+3171907;Virgolândia;MG;2873;Baixo
+3171709;Virgínia;MG;2504;Médio
+3172004;Visconde do Rio Branco;MG;7998;Alto
+3171303;Viçosa;MG;2988;Médio
+3172103;Volta Grande;MG;2970;Médio
+3170800;Várzea da Palma;MG;868;Baixo
+3172202;Wenceslau Braz;MG;1496;Médio
+3100609;Água Boa;MG;7877;Alto
+3100708;Água Comprida;MG;4621;Médio
+3100906;Águas Formosas;MG;7059;Médio
+3101003;Águas Vermelhas;MG;1764;Baixo
+5000252;Alcinópolis;MS;3114;Alto
+5000609;Amambai;MS;2684;Médio
+5000708;Anastácio;MS;8122;Alto
+5000807;Anaurilândia;MS;1055;Alto
+5000856;Angélica;MS;1494;Médio
+5000906;Antônio João;MS;3791;Médio
+5001003;Aparecida do Taboado;MS;2978;Baixo
+5001102;Aquidauana;MS;8300;Médio
+5001243;Aral Moreira;MS;1728;Médio
+5001508;Bandeirantes;MS;5385;Médio
+5001904;Bataguassu;MS;8545;Alto
+5002001;Batayporã;MS;7125;Baixo
+5002100;Bela Vista;MS;8874;Baixo
+5002159;Bodoquena;MS;2551;Alto
+5002209;Bonito;MS;2963;Alto
+5002308;Brasilândia;MS;2747;Baixo
+5002407;Caarapó;MS;3169;Alto
+5002605;Camapuã;MS;4529;Médio
+5002704;Campo Grande;MS;6983;Médio
+5002803;Caracol;MS;151;Médio
+5002902;Cassilândia;MS;4350;Baixo
+5002951;Chapadão do Sul;MS;4402;Médio
+5003108;Corguinho;MS;2535;Médio
+5003157;Coronel Sapucaia;MS;4192;Baixo
+5003207;Corumbá;MS;2921;Baixo
+5003256;Costa Rica;MS;1974;Alto
+5003306;Coxim;MS;5039;Alto
+5003454;Deodápolis;MS;1886;Baixo
+5003488;Dois Irmãos do Buriti;MS;9695;Médio
+5003504;Douradina;MS;3584;Baixo
+5003702;Dourados;MS;1605;Médio
+5003751;Eldorado;MS;4664;Médio
+5003900;Figueirão;MS;6586;Médio
+5003801;Fátima do Sul;MS;3262;Alto
+5004007;Glória de Dourados;MS;3177;Alto
+5004106;Guia Lopes da Laguna;MS;8797;Baixo
+5004304;Iguatemi;MS;3483;Alto
+5004403;Inocência;MS;2742;Alto
+5004502;Itaporã;MS;3692;Médio
+5004601;Itaquiraí;MS;7897;Médio
+5004700;Ivinhema;MS;8316;Médio
+5004809;Japorã;MS;909;Baixo
+5004908;Jaraguari;MS;2963;Baixo
+5005004;Jardim;MS;8327;Baixo
+5005103;Jateí;MS;2392;Baixo
+5005152;Juti;MS;8380;Médio
+5005202;Ladário;MS;9724;Alto
+5005251;Laguna Carapã;MS;977;Médio
+5005400;Maracaju;MS;3558;Baixo
+5005608;Miranda;MS;4271;Médio
+5005681;Mundo Novo;MS;5398;Baixo
+5005707;Naviraí;MS;3820;Alto
+5005806;Nioaque;MS;747;Baixo
+5006002;Nova Alvorada do Sul;MS;5709;Alto
+5006200;Nova Andradina;MS;306;Alto
+5006259;Novo Horizonte do Sul;MS;5688;Médio
+5006309;Paranaíba;MS;4555;Médio
+5006358;Paranhos;MS;9736;Baixo
+5006275;Paraíso das Águas;MS;9042;Médio
+5006408;Pedro Gomes;MS;5942;Médio
+5006606;Ponta Porã;MS;4115;Baixo
+5006903;Porto Murtinho;MS;8920;Alto
+5007109;Ribas do Rio Pardo;MS;3977;Alto
+5007208;Rio Brilhante;MS;9645;Baixo
+5007307;Rio Negro;MS;8421;Médio
+5007406;Rio Verde de Mato Grosso;MS;1727;Médio
+5007505;Rochedo;MS;5219;Médio
+5007554;Santa Rita do Pardo;MS;1252;Alto
+5007802;Selvíria;MS;3597;Baixo
+5007703;Sete Quedas;MS;307;Médio
+5007901;Sidrolândia;MS;7123;Médio
+5007935;Sonora;MS;4163;Médio
+5007695;São Gabriel do Oeste;MS;4314;Médio
+5007950;Tacuru;MS;903;Médio
+5007976;Taquarussu;MS;8752;Alto
+5008008;Terenos;MS;9385;Alto
+5008305;Três Lagoas;MS;6861;Baixo
+5008404;Vicentina;MS;7956;Alto
+5000203;Água Clara;MS;4425;Baixo
+5100102;Acorizal;MT;4454;Baixo
+5100250;Alta Floresta;MT;4743;Médio
+5100300;Alto Araguaia;MT;951;Médio
+5100359;Alto Boa Vista;MT;6151;Médio
+5100409;Alto Garças;MT;2384;Médio
+5100508;Alto Paraguai;MT;8321;Baixo
+5100607;Alto Taquari;MT;8223;Baixo
+5100805;Apiacás;MT;5796;Baixo
+5101001;Araguaiana;MT;1849;Médio
+5101209;Araguainha;MT;1655;Médio
+5101258;Araputanga;MT;5398;Alto
+5101308;Arenápolis;MT;2062;Baixo
+5101407;Aripuanã;MT;5633;Baixo
+5101704;Barra do Bugres;MT;7152;Baixo
+5101803;Barra do Garças;MT;2862;Baixo
+5101605;Barão de Melgaço;MT;3691;Baixo
+5101837;Boa Esperança do Norte;MT;1750;Baixo
+5101852;Bom Jesus do Araguaia;MT;1869;Médio
+5101902;Brasnorte;MT;5867;Médio
+5102603;Campinápolis;MT;5089;Médio
+5102637;Campo Novo do Parecis;MT;9554;Alto
+5102678;Campo Verde;MT;8040;Baixo
+5102686;Campos de Júlio;MT;8929;Baixo
+5102694;Canabrava do Norte;MT;7224;Médio
+5102702;Canarana;MT;7399;Baixo
+5102793;Carlinda;MT;3717;Baixo
+5102850;Castanheira;MT;9128;Médio
+5103007;Chapada dos Guimarães;MT;4251;Baixo
+5103056;Cláudia;MT;2807;Alto
+5103106;Cocalinho;MT;8453;Médio
+5103254;Colniza;MT;4324;Médio
+5103205;Colíder;MT;6324;Médio
+5103304;Comodoro;MT;3977;Médio
+5103353;Confresa;MT;179;Médio
+5103361;Conquista D'Oeste;MT;277;Baixo
+5103379;Cotriguaçu;MT;6369;Baixo
+5103403;Cuiabá;MT;101;Baixo
+5103437;Curvelândia;MT;3463;Alto
+5102504;Cáceres;MT;1865;Médio
+5103452;Denise;MT;1752;Baixo
+5103502;Diamantino;MT;4048;Baixo
+5103601;Dom Aquino;MT;5748;Baixo
+5103700;Feliz Natal;MT;1260;Alto
+5103809;Figueirópolis D'Oeste;MT;7780;Alto
+5103858;Gaúcha do Norte;MT;3998;Alto
+5103908;General Carneiro;MT;2597;Médio
+5103957;Glória D'Oeste;MT;4192;Baixo
+5104104;Guarantã do Norte;MT;6725;Alto
+5104203;Guiratinga;MT;7528;Alto
+5104500;Indiavaí;MT;6540;Alto
+5104526;Ipiranga do Norte;MT;5194;Alto
+5104542;Itanhangá;MT;1050;Médio
+5104559;Itaúba;MT;6645;Alto
+5104609;Itiquira;MT;1333;Baixo
+5104807;Jaciara;MT;5157;Baixo
+5104906;Jangada;MT;478;Médio
+5105002;Jauru;MT;7271;Alto
+5105101;Juara;MT;9569;Médio
+5105176;Juruena;MT;2126;Alto
+5105200;Juscimeira;MT;6273;Médio
+5105150;Juína;MT;5351;Médio
+5105234;Lambari D'Oeste;MT;2226;Alto
+5105259;Lucas do Rio Verde;MT;5803;Médio
+5105309;Luciara;MT;7930;Médio
+5105580;Marcelândia;MT;7253;Alto
+5105606;Matupá;MT;8243;Médio
+5105622;Mirassol d'Oeste;MT;6324;Baixo
+5105903;Nobres;MT;4661;Médio
+5106000;Nortelândia;MT;8393;Alto
+5106109;Nossa Senhora do Livramento;MT;2092;Baixo
+5106158;Nova Bandeirantes;MT;2883;Alto
+5106208;Nova Brasilândia;MT;3436;Alto
+5106216;Nova Canaã do Norte;MT;3705;Médio
+5108808;Nova Guarita;MT;1334;Alto
+5106182;Nova Lacerda;MT;8937;Alto
+5108857;Nova Marilândia;MT;7002;Baixo
+5108907;Nova Maringá;MT;6239;Médio
+5108956;Nova Monte Verde;MT;4770;Médio
+5106224;Nova Mutum;MT;4272;Médio
+5106174;Nova Nazaré;MT;3310;Baixo
+5106232;Nova Olímpia;MT;2955;Alto
+5106190;Nova Santa Helena;MT;4937;Alto
+5106240;Nova Ubiratã;MT;3738;Alto
+5106257;Nova Xavantina;MT;550;Baixo
+5106273;Novo Horizonte do Norte;MT;947;Médio
+5106265;Novo Mundo;MT;9731;Médio
+5106315;Novo Santo Antônio;MT;2069;Médio
+5106281;Novo São Joaquim;MT;4073;Médio
+5106307;Paranatinga;MT;8071;Alto
+5106299;Paranaíta;MT;2723;Baixo
+5106372;Pedra Preta;MT;7838;Baixo
+5106422;Peixoto de Azevedo;MT;561;Baixo
+5106455;Planalto da Serra;MT;3649;Médio
+5106505;Poconé;MT;2894;Médio
+5106653;Pontal do Araguaia;MT;130;Baixo
+5106703;Ponte Branca;MT;724;Alto
+5106752;Pontes e Lacerda;MT;5167;Médio
+5106778;Porto Alegre do Norte;MT;1293;Alto
+5106828;Porto Esperidião;MT;8741;Médio
+5106851;Porto Estrela;MT;6931;Alto
+5106802;Porto dos Gaúchos;MT;5157;Baixo
+5107008;Poxoréu;MT;5230;Médio
+5107040;Primavera do Leste;MT;3342;Alto
+5107065;Querência;MT;6871;Alto
+5107156;Reserva do Cabaçal;MT;3377;Médio
+5107180;Ribeirão Cascalheira;MT;5165;Alto
+5107198;Ribeirãozinho;MT;3123;Médio
+5107206;Rio Branco;MT;4987;Baixo
+5107578;Rondolândia;MT;8649;Alto
+5107602;Rondonópolis;MT;6738;Baixo
+5107701;Rosário Oeste;MT;1843;Alto
+5107750;Salto do Céu;MT;5239;Médio
+5107248;Santa Carmem;MT;7814;Médio
+5107743;Santa Cruz do Xingu;MT;1712;Baixo
+5107768;Santa Rita do Trivelato;MT;8225;Alto
+5107776;Santa Terezinha;MT;5017;Médio
+5107263;Santo Afonso;MT;2595;Baixo
+5107800;Santo Antônio de Leverger;MT;1978;Baixo
+5107792;Santo Antônio do Leste;MT;2708;Baixo
+5107875;Sapezal;MT;8499;Médio
+5107883;Serra Nova Dourada;MT;8912;Alto
+5107909;Sinop;MT;8735;Alto
+5107925;Sorriso;MT;5851;Baixo
+5107859;São Félix do Araguaia;MT;489;Alto
+5107297;São José do Povo;MT;8891;Baixo
+5107305;São José do Rio Claro;MT;9076;Baixo
+5107354;São José do Xingu;MT;2552;Médio
+5107107;São José dos Quatro Marcos;MT;9465;Médio
+5107404;São Pedro da Cipa;MT;9007;Alto
+5107941;Tabaporã;MT;4025;Alto
+5107958;Tangará da Serra;MT;5237;Médio
+5108006;Tapurah;MT;9533;Baixo
+5108055;Terra Nova do Norte;MT;5052;Médio
+5108105;Tesouro;MT;6219;Baixo
+5108204;Torixoréu;MT;5534;Alto
+5108303;União do Sul;MT;3401;Baixo
+5108352;Vale de São Domingos;MT;4217;Baixo
+5108501;Vera;MT;7211;Baixo
+5105507;Vila Bela da Santíssima Trindade;MT;1250;Alto
+5108600;Vila Rica;MT;5111;Alto
+5108402;Várzea Grande;MT;7846;Médio
+5100201;Água Boa;MT;8905;Médio
+1500107;Abaetetuba;PA;2803;Médio
+1500131;Abel Figueiredo;PA;9802;Baixo
+1500206;Acará;PA;5547;Alto
+1500305;Afuá;PA;8647;Alto
+1500404;Alenquer;PA;1424;Alto
+1500503;Almeirim;PA;9261;Baixo
+1500602;Altamira;PA;190;Alto
+1500701;Anajás;PA;6611;Baixo
+1500800;Ananindeua;PA;8136;Alto
+1500859;Anapu;PA;8170;Baixo
+1500909;Augusto Corrêa;PA;1595;Médio
+1500958;Aurora do Pará;PA;2303;Alto
+1501006;Aveiro;PA;5079;Baixo
+1501105;Bagre;PA;6150;Médio
+1501204;Baião;PA;4248;Alto
+1501253;Bannach;PA;3785;Baixo
+1501303;Barcarena;PA;6100;Médio
+1501451;Belterra;PA;5775;Médio
+1501402;Belém;PA;6911;Baixo
+1501501;Benevides;PA;195;Médio
+1501576;Bom Jesus do Tocantins;PA;3447;Baixo
+1501600;Bonito;PA;7341;Médio
+1501709;Bragança;PA;5343;Alto
+1501725;Brasil Novo;PA;2329;Médio
+1501758;Brejo Grande do Araguaia;PA;1006;Baixo
+1501782;Breu Branco;PA;3773;Baixo
+1501808;Breves;PA;5652;Alto
+1501907;Bujaru;PA;3358;Alto
+1502004;Cachoeira do Arari;PA;5547;Baixo
+1501956;Cachoeira do Piriá;PA;5362;Baixo
+1502103;Cametá;PA;4224;Alto
+1502152;Canaã dos Carajás;PA;2311;Alto
+1502202;Capanema;PA;7073;Médio
+1502301;Capitão Poço;PA;6318;Médio
+1502400;Castanhal;PA;2803;Alto
+1502509;Chaves;PA;9153;Alto
+1502608;Colares;PA;5183;Baixo
+1502707;Conceição do Araguaia;PA;9601;Alto
+1502756;Concórdia do Pará;PA;7964;Baixo
+1502764;Cumaru do Norte;PA;4160;Alto
+1502772;Curionópolis;PA;3186;Médio
+1502806;Curralinho;PA;7031;Baixo
+1502855;Curuá;PA;303;Baixo
+1502905;Curuçá;PA;2438;Alto
+1502939;Dom Eliseu;PA;2864;Alto
+1502954;Eldorado do Carajás;PA;661;Baixo
+1503002;Faro;PA;2623;Alto
+1503044;Floresta do Araguaia;PA;8000;Alto
+1503077;Garrafão do Norte;PA;1417;Médio
+1503093;Goianésia do Pará;PA;5004;Médio
+1503101;Gurupá;PA;8692;Médio
+1503200;Igarapé-Açu;PA;992;Alto
+1503309;Igarapé-Miri;PA;4902;Baixo
+1503408;Inhangapi;PA;1584;Baixo
+1503457;Ipixuna do Pará;PA;3216;Médio
+1503507;Irituia;PA;7711;Alto
+1503606;Itaituba;PA;6054;Alto
+1503705;Itupiranga;PA;7850;Baixo
+1503754;Jacareacanga;PA;9779;Alto
+1503804;Jacundá;PA;2448;Alto
+1503903;Juruti;PA;7701;Baixo
+1504000;Limoeiro do Ajuru;PA;496;Baixo
+1504109;Magalhães Barata;PA;1906;Alto
+1504208;Marabá;PA;7491;Baixo
+1504307;Maracanã;PA;5582;Alto
+1504406;Marapanim;PA;4881;Alto
+1504422;Marituba;PA;6791;Alto
+1504455;Medicilândia;PA;3283;Médio
+1504505;Melgaço;PA;846;Médio
+1504604;Mocajuba;PA;305;Alto
+1504703;Moju;PA;6816;Baixo
+1504752;Mojuí dos Campos;PA;8803;Médio
+1504802;Monte Alegre;PA;2469;Médio
+1504901;Muaná;PA;2224;Médio
+1504059;Mãe do Rio;PA;594;Médio
+1504950;Nova Esperança do Piriá;PA;8932;Médio
+1504976;Nova Ipixuna;PA;3982;Alto
+1505007;Nova Timboteua;PA;239;Baixo
+1505031;Novo Progresso;PA;8178;Médio
+1505064;Novo Repartimento;PA;9056;Médio
+1505205;Oeiras do Pará;PA;5563;Baixo
+1505304;Oriximiná;PA;9182;Baixo
+1505437;Ourilândia do Norte;PA;305;Médio
+1505403;Ourém;PA;9508;Alto
+1505486;Pacajá;PA;1417;Baixo
+1505494;Palestina do Pará;PA;4798;Baixo
+1505502;Paragominas;PA;8159;Baixo
+1505536;Parauapebas;PA;4147;Baixo
+1505551;Pau D'Arco;PA;3665;Médio
+1505601;Peixe-Boi;PA;2503;Médio
+1505635;Piçarra;PA;3812;Baixo
+1505650;Placas;PA;8073;Alto
+1505700;Ponta de Pedras;PA;6454;Baixo
+1505809;Portel;PA;3204;Baixo
+1505908;Porto de Moz;PA;9276;Alto
+1506005;Prainha;PA;5876;Médio
+1506104;Primavera;PA;6546;Baixo
+1506112;Quatipuru;PA;3281;Médio
+1506138;Redenção;PA;6120;Médio
+1506161;Rio Maria;PA;8260;Alto
+1506187;Rondon do Pará;PA;9574;Médio
+1506195;Rurópolis;PA;104;Baixo
+1506203;Salinópolis;PA;9009;Médio
+1506302;Salvaterra;PA;2542;Médio
+1506351;Santa Bárbara do Pará;PA;1512;Baixo
+1506401;Santa Cruz do Arari;PA;2548;Médio
+1506500;Santa Izabel do Pará;PA;8412;Baixo
+1506559;Santa Luzia do Pará;PA;5021;Baixo
+1506583;Santa Maria das Barreiras;PA;7699;Alto
+1506609;Santa Maria do Pará;PA;3186;Médio
+1506708;Santana do Araguaia;PA;2252;Médio
+1506807;Santarém;PA;1652;Médio
+1506906;Santarém Novo;PA;4578;Médio
+1507003;Santo Antônio do Tauá;PA;8501;Baixo
+1507755;Sapucaia;PA;7332;Alto
+1507805;Senador José Porfírio;PA;3031;Médio
+1507904;Soure;PA;5973;Médio
+1507102;São Caetano de Odivelas;PA;732;Médio
+1507151;São Domingos do Araguaia;PA;3900;Médio
+1507201;São Domingos do Capim;PA;3467;Médio
+1507409;São Francisco do Pará;PA;4400;Baixo
+1507300;São Félix do Xingu;PA;155;Baixo
+1507458;São Geraldo do Araguaia;PA;5052;Baixo
+1507466;São João da Ponta;PA;9946;Médio
+1507474;São João de Pirabas;PA;4817;Baixo
+1507508;São João do Araguaia;PA;8243;Médio
+1507607;São Miguel do Guamá;PA;1691;Baixo
+1507706;São Sebastião da Boa Vista;PA;3330;Alto
+1507953;Tailândia;PA;8068;Médio
+1507961;Terra Alta;PA;1248;Médio
+1507979;Terra Santa;PA;488;Alto
+1508001;Tomé-Açu;PA;5273;Baixo
+1508035;Tracuateua;PA;2088;Médio
+1508050;Trairão;PA;1320;Médio
+1508084;Tucumã;PA;1754;Alto
+1508100;Tucuruí;PA;7552;Médio
+1508126;Ulianópolis;PA;5577;Alto
+1508159;Uruará;PA;9398;Alto
+1508209;Vigia;PA;701;Baixo
+1508308;Viseu;PA;4374;Médio
+1508357;Vitória do Xingu;PA;9466;Médio
+1508407;Xinguara;PA;2790;Médio
+1500347;Água Azul do Norte;PA;5951;Baixo
+1505106;Óbidos;PA;6756;Alto
+2500205;Aguiar;PB;4341;Baixo
+2500304;Alagoa Grande;PB;6925;Alto
+2500403;Alagoa Nova;PB;3622;Alto
+2500502;Alagoinha;PB;7676;Baixo
+2500536;Alcantil;PB;8868;Baixo
+2500577;Algodão de Jandaíra;PB;9677;Médio
+2500601;Alhandra;PB;5022;Alto
+2500734;Amparo;PB;9014;Baixo
+2500775;Aparecida;PB;9012;Médio
+2500908;Arara;PB;7304;Baixo
+2501005;Araruna;PB;9622;Médio
+2500809;Araçagi;PB;8792;Médio
+2501104;Areia;PB;8203;Alto
+2501153;Areia de Baraúnas;PB;1022;Baixo
+2501203;Areial;PB;7228;Médio
+2501302;Aroeiras;PB;5082;Baixo
+2501351;Assunção;PB;2269;Médio
+2501500;Bananeiras;PB;5554;Alto
+2501534;Baraúna;PB;1749;Médio
+2501609;Barra de Santa Rosa;PB;6089;Médio
+2501575;Barra de Santana;PB;6425;Baixo
+2501708;Barra de São Miguel;PB;4676;Alto
+2501807;Bayeux;PB;9961;Médio
+2501401;Baía da Traição;PB;4250;Baixo
+2501906;Belém;PB;8104;Médio
+2502003;Belém do Brejo do Cruz;PB;5787;Baixo
+2502052;Bernardino Batista;PB;5837;Baixo
+2502102;Boa Ventura;PB;9461;Alto
+2502151;Boa Vista;PB;7873;Alto
+2502201;Bom Jesus;PB;4531;Médio
+2502300;Bom Sucesso;PB;2999;Médio
+2502409;Bonito de Santa Fé;PB;7648;Alto
+2502508;Boqueirão;PB;5785;Alto
+2502706;Borborema;PB;9416;Baixo
+2502805;Brejo do Cruz;PB;2505;Baixo
+2502904;Brejo dos Santos;PB;6978;Alto
+2503001;Caaporã;PB;5821;Baixo
+2503100;Cabaceiras;PB;8948;Baixo
+2503209;Cabedelo;PB;5812;Baixo
+2503308;Cachoeira dos Índios;PB;8692;Médio
+2503407;Cacimba de Areia;PB;7825;Baixo
+2503506;Cacimba de Dentro;PB;3684;Alto
+2503555;Cacimbas;PB;7610;Baixo
+2503605;Caiçara;PB;3203;Alto
+2503704;Cajazeiras;PB;6145;Médio
+2503753;Cajazeirinhas;PB;3819;Médio
+2503803;Caldas Brandão;PB;3672;Baixo
+2503902;Camalaú;PB;2189;Alto
+2504009;Campina Grande;PB;5946;Médio
+2504033;Capim;PB;855;Baixo
+2504074;Caraúbas;PB;2250;Baixo
+2504108;Carrapateira;PB;9462;Médio
+2504157;Casserengue;PB;8265;Alto
+2504207;Catingueira;PB;7385;Alto
+2504306;Catolé do Rocha;PB;7471;Médio
+2504355;Caturité;PB;5729;Médio
+2504405;Conceição;PB;6148;Alto
+2504504;Condado;PB;6116;Médio
+2504603;Conde;PB;7602;Alto
+2504702;Congo;PB;2912;Baixo
+2504801;Coremas;PB;5899;Médio
+2504850;Coxixola;PB;7650;Baixo
+2504900;Cruz do Espírito Santo;PB;1497;Alto
+2505006;Cubati;PB;7390;Alto
+2505204;Cuitegi;PB;8270;Baixo
+2505105;Cuité;PB;1202;Baixo
+2505238;Cuité de Mamanguape;PB;6187;Baixo
+2505303;Curral Velho;PB;2634;Alto
+2505279;Curral de Cima;PB;9751;Baixo
+2505352;Damião;PB;3362;Médio
+2505402;Desterro;PB;1815;Médio
+2505600;Diamante;PB;7988;Médio
+2505709;Dona Inês;PB;8893;Médio
+2505808;Duas Estradas;PB;4771;Médio
+2505907;Emas;PB;6393;Médio
+2506004;Esperança;PB;529;Baixo
+2506103;Fagundes;PB;1465;Alto
+2506202;Frei Martinho;PB;5817;Baixo
+2506251;Gado Bravo;PB;9607;Médio
+2506301;Guarabira;PB;6249;Alto
+2506400;Gurinhém;PB;9240;Baixo
+2506509;Gurjão;PB;1949;Alto
+2506608;Ibiara;PB;1480;Alto
+2502607;Igaracy;PB;1145;Alto
+2506707;Imaculada;PB;3040;Médio
+2506806;Ingá;PB;9835;Alto
+2506905;Itabaiana;PB;3453;Baixo
+2507002;Itaporanga;PB;5670;Baixo
+2507101;Itapororoca;PB;1683;Baixo
+2507200;Itatuba;PB;3613;Baixo
+2507309;Jacaraú;PB;6237;Médio
+2507408;Jericó;PB;1884;Médio
+2513653;Joca Claudino;PB;8845;Médio
+2507507;João Pessoa;PB;6116;Alto
+2507606;Juarez Távora;PB;6612;Baixo
+2507705;Juazeirinho;PB;878;Baixo
+2507804;Junco do Seridó;PB;6433;Médio
+2507903;Juripiranga;PB;3126;Alto
+2508000;Juru;PB;3360;Baixo
+2508109;Lagoa;PB;4732;Médio
+2508307;Lagoa Seca;PB;5667;Baixo
+2508208;Lagoa de Dentro;PB;3148;Alto
+2508406;Lastro;PB;7515;Baixo
+2508505;Livramento;PB;846;Baixo
+2508554;Logradouro;PB;533;Baixo
+2508604;Lucena;PB;4183;Baixo
+2508802;Malta;PB;5528;Médio
+2508901;Mamanguape;PB;877;Alto
+2509008;Manaíra;PB;7479;Médio
+2509057;Marcação;PB;356;Médio
+2509107;Mari;PB;4211;Baixo
+2509156;Marizópolis;PB;7384;Alto
+2509206;Massaranduba;PB;7881;Baixo
+2509305;Mataraca;PB;8541;Baixo
+2509339;Matinhas;PB;9299;Médio
+2509370;Mato Grosso;PB;7509;Baixo
+2509396;Maturéia;PB;3465;Alto
+2509404;Mogeiro;PB;8138;Baixo
+2509503;Montadas;PB;3959;Baixo
+2509602;Monte Horebe;PB;2546;Baixo
+2509701;Monteiro;PB;9851;Médio
+2509800;Mulungu;PB;404;Baixo
+2508703;Mãe d'Água;PB;3278;Médio
+2509909;Natuba;PB;300;Médio
+2510006;Nazarezinho;PB;5924;Médio
+2510105;Nova Floresta;PB;6751;Médio
+2510204;Nova Olinda;PB;7186;Alto
+2510303;Nova Palmeira;PB;8427;Médio
+2510402;Olho d'Água;PB;4497;Alto
+2510501;Olivedos;PB;8246;Baixo
+2510600;Ouro Velho;PB;6357;Médio
+2510659;Parari;PB;7293;Alto
+2510709;Passagem;PB;569;Médio
+2510808;Patos;PB;7598;Médio
+2510907;Paulista;PB;4220;Baixo
+2511004;Pedra Branca;PB;8827;Baixo
+2511103;Pedra Lavrada;PB;871;Baixo
+2511202;Pedras de Fogo;PB;5172;Alto
+2512721;Pedro Régis;PB;9501;Médio
+2511301;Piancó;PB;7152;Alto
+2511400;Picuí;PB;2232;Alto
+2511509;Pilar;PB;6019;Médio
+2511608;Pilões;PB;9881;Baixo
+2511707;Pilõezinhos;PB;5761;Baixo
+2511806;Pirpirituba;PB;7827;Médio
+2511905;Pitimbu;PB;540;Alto
+2512002;Pocinhos;PB;7770;Médio
+2512101;Pombal;PB;7355;Baixo
+2512036;Poço Dantas;PB;2111;Médio
+2512077;Poço de José de Moura;PB;2556;Médio
+2512200;Prata;PB;3425;Alto
+2512309;Princesa Isabel;PB;6867;Alto
+2512408;Puxinanã;PB;6686;Médio
+2512507;Queimadas;PB;4242;Médio
+2512606;Quixaba;PB;3444;Médio
+2512705;Remígio;PB;635;Alto
+2512788;Riacho de Santo Antônio;PB;9172;Médio
+2512804;Riacho dos Cavalos;PB;7989;Baixo
+2512747;Riachão;PB;9184;Baixo
+2512754;Riachão do Bacamarte;PB;753;Médio
+2512762;Riachão do Poço;PB;8048;Baixo
+2512903;Rio Tinto;PB;8574;Baixo
+2513000;Salgadinho;PB;7330;Médio
+2513109;Salgado de São Félix;PB;6863;Alto
+2513158;Santa Cecília;PB;302;Baixo
+2513208;Santa Cruz;PB;9569;Alto
+2513307;Santa Helena;PB;8158;Baixo
+2513356;Santa Inês;PB;4243;Alto
+2513406;Santa Luzia;PB;6342;Baixo
+2513703;Santa Rita;PB;7558;Médio
+2513802;Santa Teresinha;PB;7863;Baixo
+2513505;Santana de Mangueira;PB;7365;Alto
+2513604;Santana dos Garrotes;PB;8643;Alto
+2513851;Santo André;PB;5230;Baixo
+2515302;Sapé;PB;433;Médio
+2515500;Serra Branca;PB;2868;Médio
+2515708;Serra Grande;PB;7889;Baixo
+2515807;Serra Redonda;PB;816;Alto
+2515609;Serra da Raiz;PB;3084;Baixo
+2515906;Serraria;PB;7067;Alto
+2515930;Sertãozinho;PB;4576;Baixo
+2515971;Sobrado;PB;242;Baixo
+2516102;Soledade;PB;5500;Baixo
+2516003;Solânea;PB;8216;Alto
+2516151;Sossêgo;PB;949;Médio
+2516201;Sousa;PB;3409;Médio
+2516300;Sumé;PB;5906;Médio
+2513927;São Bentinho;PB;8320;Baixo
+2513901;São Bento;PB;8526;Baixo
+2513968;São Domingos;PB;356;Alto
+2513943;São Domingos do Cariri;PB;315;Baixo
+2513984;São Francisco;PB;1425;Alto
+2514206;São José da Lagoa Tapada;PB;2451;Médio
+2514305;São José de Caiana;PB;784;Baixo
+2514404;São José de Espinharas;PB;7248;Alto
+2514503;São José de Piranhas;PB;5952;Baixo
+2514552;São José de Princesa;PB;544;Alto
+2514602;São José do Bonfim;PB;2199;Alto
+2514651;São José do Brejo do Cruz;PB;224;Alto
+2514701;São José do Sabugi;PB;8327;Médio
+2514800;São José dos Cordeiros;PB;4941;Baixo
+2514453;São José dos Ramos;PB;2142;Baixo
+2514008;São João do Cariri;PB;6092;Baixo
+2500700;São João do Rio do Peixe;PB;6636;Baixo
+2514107;São João do Tigre;PB;5233;Baixo
+2514909;São Mamede;PB;4046;Baixo
+2515005;São Miguel de Taipu;PB;9164;Baixo
+2515104;São Sebastião de Lagoa de Roça;PB;6653;Alto
+2515203;São Sebastião do Umbuzeiro;PB;9008;Médio
+2515401;São Vicente do Seridó;PB;1052;Médio
+2516409;Tacima;PB;3889;Médio
+2516508;Taperoá;PB;4592;Baixo
+2516607;Tavares;PB;704;Médio
+2516706;Teixeira;PB;1653;Médio
+2516755;Tenório;PB;6988;Médio
+2516805;Triunfo;PB;7745;Alto
+2516904;Uiraúna;PB;6198;Baixo
+2517001;Umbuzeiro;PB;6133;Alto
+2517209;Vieirópolis;PB;699;Médio
+2505501;Vista Serrana;PB;1668;Médio
+2517100;Várzea;PB;6658;Médio
+2517407;Zabelê;PB;1270;Baixo
+2500106;Água Branca;PB;5444;Médio
+2600054;Abreu e Lima;PE;8093;Médio
+2600104;Afogados da Ingazeira;PE;3852;Alto
+2600203;Afrânio;PE;1692;Baixo
+2600302;Agrestina;PE;6053;Médio
+2600609;Alagoinha;PE;1711;Baixo
+2600708;Aliança;PE;6286;Baixo
+2600807;Altinho;PE;4383;Médio
+2600906;Amaraji;PE;5482;Baixo
+2601003;Angelim;PE;3780;Alto
+2601102;Araripina;PE;8090;Alto
+2601052;Araçoiaba;PE;5735;Baixo
+2601201;Arcoverde;PE;2160;Alto
+2601300;Barra de Guabiraba;PE;294;Médio
+2601409;Barreiros;PE;7377;Médio
+2601706;Belo Jardim;PE;7820;Baixo
+2601508;Belém de Maria;PE;9217;Alto
+2601607;Belém do São Francisco;PE;4309;Baixo
+2601805;Betânia;PE;1043;Médio
+2601904;Bezerros;PE;2870;Baixo
+2602001;Bodocó;PE;5614;Baixo
+2602100;Bom Conselho;PE;4225;Médio
+2602209;Bom Jardim;PE;4466;Médio
+2602308;Bonito;PE;1857;Alto
+2602506;Brejinho;PE;1345;Baixo
+2602605;Brejo da Madre de Deus;PE;1303;Baixo
+2602407;Brejão;PE;5888;Alto
+2602704;Buenos Aires;PE;7369;Baixo
+2602803;Buíque;PE;6251;Baixo
+2602902;Cabo de Santo Agostinho;PE;7384;Alto
+2603009;Cabrobó;PE;3391;Médio
+2603108;Cachoeirinha;PE;5019;Baixo
+2603207;Caetés;PE;1561;Baixo
+2603405;Calumbi;PE;234;Alto
+2603306;Calçado;PE;847;Alto
+2603454;Camaragibe;PE;9134;Baixo
+2603504;Camocim de São Félix;PE;3512;Baixo
+2603603;Camutanga;PE;2249;Baixo
+2603702;Canhotinho;PE;1124;Alto
+2603801;Capoeiras;PE;6307;Médio
+2603926;Carnaubeira da Penha;PE;694;Médio
+2603900;Carnaíba;PE;4646;Médio
+2604007;Carpina;PE;803;Baixo
+2604106;Caruaru;PE;8955;Médio
+2604155;Casinhas;PE;8980;Médio
+2604205;Catende;PE;9722;Médio
+2604304;Cedro;PE;460;Baixo
+2604502;Chã Grande;PE;9948;Alto
+2604403;Chã de Alegria;PE;4639;Baixo
+2604601;Condado;PE;453;Alto
+2604700;Correntes;PE;4780;Alto
+2604809;Cortês;PE;3040;Alto
+2604908;Cumaru;PE;3812;Alto
+2605004;Cupira;PE;9108;Alto
+2605103;Custódia;PE;8441;Alto
+2605152;Dormentes;PE;7732;Médio
+2605202;Escada;PE;7618;Médio
+2605301;Exu;PE;3862;Médio
+2605400;Feira Nova;PE;1079;Médio
+2605459;Fernando de Noronha;PE;552;Baixo
+2605509;Ferreiros;PE;6515;Médio
+2605608;Flores;PE;9061;Médio
+2605707;Floresta;PE;2151;Alto
+2605806;Frei Miguelinho;PE;7811;Alto
+2605905;Gameleira;PE;420;Baixo
+2606002;Garanhuns;PE;5968;Alto
+2606101;Glória do Goitá;PE;2436;Médio
+2606200;Goiana;PE;7177;Médio
+2606309;Granito;PE;7481;Baixo
+2606408;Gravatá;PE;8308;Médio
+2606507;Iati;PE;2652;Alto
+2606606;Ibimirim;PE;5506;Alto
+2606705;Ibirajuba;PE;5062;Alto
+2606804;Igarassu;PE;2068;Alto
+2606903;Iguaracy;PE;5550;Baixo
+2607604;Ilha de Itamaracá;PE;7538;Médio
+2607000;Inajá;PE;1197;Alto
+2607109;Ingazeira;PE;4087;Médio
+2607208;Ipojuca;PE;1423;Baixo
+2607307;Ipubi;PE;3064;Baixo
+2607406;Itacuruba;PE;3963;Baixo
+2607653;Itambé;PE;504;Médio
+2607703;Itapetim;PE;2101;Baixo
+2607752;Itapissuma;PE;7173;Médio
+2607802;Itaquitinga;PE;4231;Alto
+2607505;Itaíba;PE;4371;Médio
+2607901;Jaboatão dos Guararapes;PE;2973;Médio
+2607950;Jaqueira;PE;7196;Baixo
+2608008;Jataúba;PE;3426;Alto
+2608057;Jatobá;PE;4765;Alto
+2608206;Joaquim Nabuco;PE;558;Médio
+2608107;João Alfredo;PE;370;Alto
+2608255;Jucati;PE;307;Médio
+2608305;Jupi;PE;1152;Alto
+2608404;Jurema;PE;9519;Baixo
+2608750;Lagoa Grande;PE;2272;Médio
+2608503;Lagoa de Itaenga;PE;8665;Baixo
+2608453;Lagoa do Carro;PE;8235;Médio
+2608602;Lagoa do Ouro;PE;8583;Baixo
+2608701;Lagoa dos Gatos;PE;4231;Médio
+2608800;Lajedo;PE;8555;Baixo
+2608909;Limoeiro;PE;4933;Baixo
+2609006;Macaparana;PE;5822;Alto
+2609105;Machados;PE;6339;Médio
+2609154;Manari;PE;7285;Médio
+2609204;Maraial;PE;9499;Médio
+2609303;Mirandiba;PE;3586;Alto
+2614303;Moreilândia;PE;5713;Baixo
+2609402;Moreno;PE;3521;Médio
+2609501;Nazaré da Mata;PE;1131;Médio
+2609600;Olinda;PE;1816;Alto
+2609709;Orobó;PE;509;Alto
+2609808;Orocó;PE;8527;Alto
+2609907;Ouricuri;PE;5313;Alto
+2610004;Palmares;PE;8401;Médio
+2610103;Palmeirina;PE;8798;Baixo
+2610202;Panelas;PE;1789;Médio
+2610301;Paranatama;PE;8761;Médio
+2610400;Parnamirim;PE;6797;Baixo
+2610509;Passira;PE;5983;Baixo
+2610608;Paudalho;PE;2539;Médio
+2610707;Paulista;PE;2317;Médio
+2610806;Pedra;PE;804;Médio
+2610905;Pesqueira;PE;675;Baixo
+2611101;Petrolina;PE;6779;Alto
+2611002;Petrolândia;PE;4366;Médio
+2611309;Pombos;PE;5509;Médio
+2611200;Poção;PE;1923;Médio
+2611408;Primavera;PE;9574;Médio
+2611507;Quipapá;PE;190;Médio
+2611533;Quixaba;PE;4278;Alto
+2611606;Recife;PE;3629;Baixo
+2611705;Riacho das Almas;PE;4163;Baixo
+2611804;Ribeirão;PE;542;Alto
+2611903;Rio Formoso;PE;3292;Alto
+2612000;Sairé;PE;2664;Alto
+2612109;Salgadinho;PE;3496;Baixo
+2612208;Salgueiro;PE;7251;Alto
+2612307;Saloá;PE;6607;Alto
+2612406;Sanharó;PE;7440;Médio
+2612455;Santa Cruz;PE;7731;Alto
+2612471;Santa Cruz da Baixa Verde;PE;8286;Alto
+2612505;Santa Cruz do Capibaribe;PE;4029;Médio
+2612554;Santa Filomena;PE;9936;Alto
+2612604;Santa Maria da Boa Vista;PE;1931;Baixo
+2612703;Santa Maria do Cambucá;PE;2335;Baixo
+2612802;Santa Terezinha;PE;5969;Baixo
+2613909;Serra Talhada;PE;2121;Médio
+2614006;Serrita;PE;731;Médio
+2614105;Sertânia;PE;5892;Médio
+2614204;Sirinhaém;PE;4318;Médio
+2614402;Solidão;PE;9614;Médio
+2614501;Surubim;PE;9410;Baixo
+2612901;São Benedito do Sul;PE;5484;Alto
+2613008;São Bento do Una;PE;8459;Médio
+2613107;São Caitano;PE;1348;Médio
+2613305;São Joaquim do Monte;PE;9202;Alto
+2613404;São José da Coroa Grande;PE;3625;Médio
+2613503;São José do Belmonte;PE;5640;Médio
+2613602;São José do Egito;PE;7531;Alto
+2613206;São João;PE;2961;Alto
+2613701;São Lourenço da Mata;PE;2159;Médio
+2613800;São Vicente Férrer;PE;7977;Médio
+2614600;Tabira;PE;603;Médio
+2614709;Tacaimbó;PE;1881;Alto
+2614808;Tacaratu;PE;791;Baixo
+2614857;Tamandaré;PE;1972;Baixo
+2615003;Taquaritinga do Norte;PE;1047;Alto
+2615102;Terezinha;PE;3969;Baixo
+2615201;Terra Nova;PE;1909;Médio
+2615300;Timbaúba;PE;694;Médio
+2615409;Toritama;PE;2299;Baixo
+2615508;Tracunhaém;PE;7048;Baixo
+2615607;Trindade;PE;6526;Alto
+2615706;Triunfo;PE;5106;Médio
+2615805;Tupanatinga;PE;7554;Alto
+2615904;Tuparetama;PE;1437;Médio
+2616001;Venturosa;PE;3481;Baixo
+2616100;Verdejante;PE;3949;Alto
+2616183;Vertente do Lério;PE;2596;Médio
+2616209;Vertentes;PE;9510;Médio
+2616308;Vicência;PE;7913;Médio
+2616407;Vitória de Santo Antão;PE;5063;Médio
+2616506;Xexéu;PE;8115;Alto
+2600401;Água Preta;PE;7149;Alto
+2600500;Águas Belas;PE;1093;Alto
+2200053;Acauã;PI;9685;Médio
+2200103;Agricolândia;PI;6668;Baixo
+2200251;Alagoinha do Piauí;PI;9915;Alto
+2200277;Alegrete do Piauí;PI;7722;Baixo
+2200301;Alto Longá;PI;1648;Alto
+2200400;Altos;PI;4932;Baixo
+2200459;Alvorada do Gurguéia;PI;8426;Médio
+2200509;Amarante;PI;1258;Médio
+2200608;Angical do Piauí;PI;838;Alto
+2200806;Antônio Almeida;PI;6900;Baixo
+2200707;Anísio de Abreu;PI;7336;Baixo
+2200905;Aroazes;PI;2049;Médio
+2200954;Aroeiras do Itaim;PI;9619;Médio
+2201002;Arraial;PI;6052;Médio
+2201051;Assunção do Piauí;PI;983;Médio
+2201101;Avelino Lopes;PI;9696;Baixo
+2201150;Baixa Grande do Ribeiro;PI;1752;Alto
+2201176;Barra D'Alcântara;PI;1969;Baixo
+2201200;Barras;PI;5960;Alto
+2201309;Barreiras do Piauí;PI;1244;Alto
+2201408;Barro Duro;PI;3930;Alto
+2201507;Batalha;PI;940;Alto
+2201556;Bela Vista do Piauí;PI;670;Baixo
+2201572;Belém do Piauí;PI;2695;Médio
+2201606;Beneditinos;PI;9031;Baixo
+2201705;Bertolínia;PI;5018;Alto
+2201739;Betânia do Piauí;PI;8582;Médio
+2201770;Boa Hora;PI;1169;Alto
+2201804;Bocaina;PI;252;Alto
+2201903;Bom Jesus;PI;5656;Médio
+2201919;Bom Princípio do Piauí;PI;2744;Alto
+2201929;Bonfim do Piauí;PI;5884;Alto
+2201945;Boqueirão do Piauí;PI;8207;Alto
+2201960;Brasileira;PI;607;Alto
+2201988;Brejo do Piauí;PI;3133;Baixo
+2202000;Buriti dos Lopes;PI;1199;Alto
+2202026;Buriti dos Montes;PI;8240;Alto
+2202059;Cabeceiras do Piauí;PI;4562;Alto
+2202075;Cajazeiras do Piauí;PI;7048;Alto
+2202083;Cajueiro da Praia;PI;3877;Alto
+2202091;Caldeirão Grande do Piauí;PI;5285;Médio
+2202109;Campinas do Piauí;PI;6158;Médio
+2202117;Campo Alegre do Fidalgo;PI;5663;Alto
+2202133;Campo Grande do Piauí;PI;4800;Médio
+2202174;Campo Largo do Piauí;PI;5181;Alto
+2202208;Campo Maior;PI;904;Baixo
+2202251;Canavieira;PI;5479;Médio
+2202307;Canto do Buriti;PI;4665;Alto
+2202455;Capitão Gervásio Oliveira;PI;6902;Alto
+2202406;Capitão de Campos;PI;2256;Alto
+2202505;Caracol;PI;6106;Baixo
+2202539;Caraúbas do Piauí;PI;4915;Médio
+2202554;Caridade do Piauí;PI;8173;Baixo
+2202604;Castelo do Piauí;PI;2793;Baixo
+2202653;Caxingó;PI;4285;Médio
+2202703;Cocal;PI;5684;Alto
+2202711;Cocal de Telha;PI;5752;Baixo
+2202729;Cocal dos Alves;PI;1732;Baixo
+2202737;Coivaras;PI;726;Alto
+2202752;Colônia do Gurguéia;PI;9723;Alto
+2202778;Colônia do Piauí;PI;9917;Alto
+2202802;Conceição do Canindé;PI;8467;Médio
+2202851;Coronel José Dias;PI;1391;Baixo
+2202901;Corrente;PI;1564;Baixo
+2203008;Cristalândia do Piauí;PI;3468;Alto
+2203107;Cristino Castro;PI;1951;Médio
+2203206;Curimatá;PI;2090;Médio
+2203230;Currais;PI;9353;Médio
+2203271;Curral Novo do Piauí;PI;9376;Alto
+2203255;Curralinhos;PI;8693;Alto
+2203305;Demerval Lobão;PI;1777;Baixo
+2203354;Dirceu Arcoverde;PI;8920;Médio
+2203404;Dom Expedito Lopes;PI;9474;Alto
+2203453;Dom Inocêncio;PI;4522;Baixo
+2203420;Domingos Mourão;PI;3258;Médio
+2203503;Elesbão Veloso;PI;730;Baixo
+2203602;Eliseu Martins;PI;6886;Alto
+2203701;Esperantina;PI;4868;Baixo
+2203750;Fartura do Piauí;PI;6094;Baixo
+2203800;Flores do Piauí;PI;1489;Baixo
+2203859;Floresta do Piauí;PI;7004;Alto
+2203909;Floriano;PI;5776;Alto
+2204006;Francinópolis;PI;9079;Baixo
+2204105;Francisco Ayres;PI;5537;Médio
+2204154;Francisco Macedo;PI;114;Alto
+2204204;Francisco Santos;PI;6211;Baixo
+2204303;Fronteiras;PI;2518;Médio
+2204352;Geminiano;PI;9491;Alto
+2204402;Gilbués;PI;2275;Médio
+2204501;Guadalupe;PI;6526;Alto
+2204550;Guaribas;PI;5294;Médio
+2204600;Hugo Napoleão;PI;776;Alto
+2204659;Ilha Grande;PI;5377;Médio
+2204709;Inhuma;PI;4368;Médio
+2204808;Ipiranga do Piauí;PI;6999;Baixo
+2204907;Isaías Coelho;PI;4018;Médio
+2205003;Itainópolis;PI;5890;Alto
+2205102;Itaueira;PI;9127;Alto
+2205151;Jacobina do Piauí;PI;3650;Médio
+2205201;Jaicós;PI;2024;Alto
+2205250;Jardim do Mulato;PI;644;Médio
+2205276;Jatobá do Piauí;PI;5338;Médio
+2205300;Jerumenha;PI;7823;Médio
+2205409;Joaquim Pires;PI;2910;Alto
+2205458;Joca Marques;PI;3785;Alto
+2205508;José de Freitas;PI;3562;Baixo
+2205359;João Costa;PI;5773;Médio
+2205516;Juazeiro do Piauí;PI;7900;Baixo
+2205532;Jurema;PI;1032;Médio
+2205524;Júlio Borges;PI;2560;Baixo
+2205557;Lagoa Alegre;PI;9896;Baixo
+2205573;Lagoa de São Francisco;PI;5866;Baixo
+2205565;Lagoa do Barro do Piauí;PI;8136;Baixo
+2205581;Lagoa do Piauí;PI;7704;Alto
+2205599;Lagoa do Sítio;PI;4423;Baixo
+2205540;Lagoinha do Piauí;PI;8626;Médio
+2205607;Landri Sales;PI;8735;Médio
+2205805;Luzilândia;PI;1765;Alto
+2205706;Luís Correia;PI;4453;Médio
+2205854;Madeiro;PI;8019;Médio
+2205904;Manoel Emídio;PI;6258;Baixo
+2205953;Marcolândia;PI;9842;Médio
+2206001;Marcos Parente;PI;3891;Alto
+2206050;Massapê do Piauí;PI;679;Alto
+2206100;Matias Olímpio;PI;2171;Alto
+2206209;Miguel Alves;PI;2025;Médio
+2206308;Miguel Leão;PI;5835;Baixo
+2206357;Milton Brandão;PI;6948;Alto
+2206407;Monsenhor Gil;PI;6499;Baixo
+2206506;Monsenhor Hipólito;PI;5752;Baixo
+2206605;Monte Alegre do Piauí;PI;9139;Baixo
+2206654;Morro Cabeça no Tempo;PI;1077;Baixo
+2206670;Morro do Chapéu do Piauí;PI;4907;Alto
+2206696;Murici dos Portelas;PI;3664;Médio
+2206704;Nazaré do Piauí;PI;2092;Médio
+2206720;Nazária;PI;4837;Baixo
+2206753;Nossa Senhora de Nazaré;PI;3667;Médio
+2206803;Nossa Senhora dos Remédios;PI;5501;Médio
+2207959;Nova Santa Rita;PI;700;Médio
+2206902;Novo Oriente do Piauí;PI;4244;Baixo
+2206951;Novo Santo Antônio;PI;2620;Alto
+2207009;Oeiras;PI;3578;Médio
+2207108;Olho D'Água do Piauí;PI;8519;Alto
+2207207;Padre Marcos;PI;9671;Baixo
+2207306;Paes Landim;PI;8209;Alto
+2207355;Pajeú do Piauí;PI;5315;Baixo
+2207405;Palmeira do Piauí;PI;2881;Alto
+2207504;Palmeirais;PI;2273;Baixo
+2207553;Paquetá;PI;1823;Baixo
+2207603;Parnaguá;PI;4381;Alto
+2207702;Parnaíba;PI;9430;Alto
+2207751;Passagem Franca do Piauí;PI;7495;Alto
+2207777;Patos do Piauí;PI;9643;Alto
+2207793;Pau D'Arco do Piauí;PI;8719;Baixo
+2207801;Paulistana;PI;5931;Médio
+2207850;Pavussu;PI;4153;Médio
+2207900;Pedro II;PI;5977;Médio
+2207934;Pedro Laurentino;PI;487;Baixo
+2208007;Picos;PI;3648;Médio
+2208106;Pimenteiras;PI;7996;Alto
+2208205;Pio IX;PI;1873;Alto
+2208304;Piracuruca;PI;669;Médio
+2208403;Piripiri;PI;2244;Médio
+2208502;Porto;PI;269;Baixo
+2208551;Porto Alegre do Piauí;PI;1626;Baixo
+2208601;Prata do Piauí;PI;414;Alto
+2208650;Queimada Nova;PI;6931;Baixo
+2208700;Redenção do Gurguéia;PI;1535;Alto
+2208809;Regeneração;PI;7331;Baixo
+2208858;Riacho Frio;PI;2968;Baixo
+2208874;Ribeira do Piauí;PI;3439;Alto
+2208908;Ribeiro Gonçalves;PI;5056;Médio
+2209005;Rio Grande do Piauí;PI;2845;Alto
+2209104;Santa Cruz do Piauí;PI;3867;Médio
+2209153;Santa Cruz dos Milagres;PI;5668;Médio
+2209203;Santa Filomena;PI;499;Médio
+2209302;Santa Luz;PI;2126;Médio
+2209377;Santa Rosa do Piauí;PI;1297;Alto
+2209351;Santana do Piauí;PI;7097;Alto
+2209401;Santo Antônio de Lisboa;PI;1680;Alto
+2209450;Santo Antônio dos Milagres;PI;7283;Baixo
+2209500;Santo Inácio do Piauí;PI;996;Médio
+2210623;Sebastião Barros;PI;9855;Alto
+2210631;Sebastião Leal;PI;7365;Médio
+2210656;Sigefredo Pacheco;PI;5748;Alto
+2210805;Simplício Mendes;PI;5334;Baixo
+2210706;Simões;PI;6402;Baixo
+2210904;Socorro do Piauí;PI;817;Alto
+2210938;Sussuapara;PI;1412;Alto
+2209559;São Braz do Piauí;PI;1629;Alto
+2209658;São Francisco de Assis do Piauí;PI;8124;Baixo
+2209708;São Francisco do Piauí;PI;2407;Baixo
+2209609;São Félix do Piauí;PI;6690;Médio
+2209757;São Gonçalo do Gurguéia;PI;5101;Baixo
+2209807;São Gonçalo do Piauí;PI;4325;Alto
+2210052;São José do Divino;PI;1145;Alto
+2210102;São José do Peixe;PI;3968;Alto
+2210201;São José do Piauí;PI;9382;Alto
+2209856;São João da Canabrava;PI;3591;Médio
+2209872;São João da Fronteira;PI;5949;Médio
+2209906;São João da Serra;PI;7020;Alto
+2209955;São João da Varjota;PI;5012;Baixo
+2209971;São João do Arraial;PI;6307;Médio
+2210003;São João do Piauí;PI;8835;Alto
+2210300;São Julião;PI;2129;Médio
+2210359;São Lourenço do Piauí;PI;3691;Médio
+2210375;São Luis do Piauí;PI;6424;Baixo
+2210383;São Miguel da Baixa Grande;PI;3393;Baixo
+2210391;São Miguel do Fidalgo;PI;9995;Médio
+2210409;São Miguel do Tapuio;PI;3337;Médio
+2210508;São Pedro do Piauí;PI;2670;Médio
+2210607;São Raimundo Nonato;PI;7991;Baixo
+2210953;Tamboril do Piauí;PI;642;Alto
+2210979;Tanque do Piauí;PI;9381;Baixo
+2211001;Teresina;PI;7400;Baixo
+2211100;União;PI;9746;Médio
+2211209;Uruçuí;PI;1600;Médio
+2211308;Valença do Piauí;PI;9190;Baixo
+2211506;Vera Mendes;PI;7370;Médio
+2211605;Vila Nova do Piauí;PI;9727;Alto
+2211357;Várzea Branca;PI;5785;Alto
+2211407;Várzea Grande;PI;8748;Médio
+2211704;Wall Ferraz;PI;976;Médio
+2200202;Água Branca;PI;316;Médio
+4100103;Abatiá;PR;4924;Alto
+4100202;Adrianópolis;PR;1820;Alto
+4100301;Agudos do Sul;PR;5144;Alto
+4100400;Almirante Tamandaré;PR;8920;Baixo
+4100459;Altamira do Paraná;PR;9089;Baixo
+4100608;Alto Paraná;PR;5644;Baixo
+4128625;Alto Paraíso;PR;2169;Médio
+4100707;Alto Piquiri;PR;3056;Alto
+4100509;Altônia;PR;6393;Médio
+4100806;Alvorada do Sul;PR;3637;Médio
+4100905;Amaporã;PR;5846;Alto
+4101002;Ampére;PR;4209;Baixo
+4101051;Anahy;PR;2084;Médio
+4101101;Andirá;PR;1165;Baixo
+4101200;Antonina;PR;9352;Alto
+4101309;Antônio Olinto;PR;5886;Alto
+4101408;Apucarana;PR;2866;Alto
+4101507;Arapongas;PR;5429;Alto
+4101606;Arapoti;PR;1943;Alto
+4101655;Arapuã;PR;4451;Alto
+4101705;Araruna;PR;2468;Médio
+4101804;Araucária;PR;1242;Alto
+4101853;Ariranha do Ivaí;PR;1089;Médio
+4101903;Assaí;PR;9424;Médio
+4102000;Assis Chateaubriand;PR;9706;Alto
+4102109;Astorga;PR;1108;Alto
+4102208;Atalaia;PR;4531;Baixo
+4102307;Balsa Nova;PR;3579;Alto
+4102406;Bandeirantes;PR;7731;Médio
+4102505;Barbosa Ferraz;PR;4332;Alto
+4102703;Barra do Jacaré;PR;3975;Baixo
+4102604;Barracão;PR;8502;Alto
+4102752;Bela Vista da Caroba;PR;3986;Médio
+4102802;Bela Vista do Paraíso;PR;7934;Baixo
+4102901;Bituruna;PR;3166;Baixo
+4103008;Boa Esperança;PR;3328;Médio
+4103024;Boa Esperança do Iguaçu;PR;2502;Médio
+4103040;Boa Ventura de São Roque;PR;4454;Alto
+4103057;Boa Vista da Aparecida;PR;915;Médio
+4103107;Bocaiúva do Sul;PR;3715;Alto
+4103156;Bom Jesus do Sul;PR;7121;Alto
+4103206;Bom Sucesso;PR;6614;Baixo
+4103222;Bom Sucesso do Sul;PR;4553;Alto
+4103305;Borrazópolis;PR;7065;Baixo
+4103354;Braganey;PR;4868;Baixo
+4103370;Brasilândia do Sul;PR;1799;Alto
+4103404;Cafeara;PR;8611;Médio
+4103453;Cafelândia;PR;8190;Baixo
+4103479;Cafezal do Sul;PR;9401;Baixo
+4103503;Califórnia;PR;366;Baixo
+4103602;Cambará;PR;6813;Médio
+4103800;Cambira;PR;2404;Baixo
+4103701;Cambé;PR;8888;Médio
+4104006;Campina Grande do Sul;PR;2802;Baixo
+4103909;Campina da Lagoa;PR;2023;Baixo
+4103958;Campina do Simão;PR;6416;Médio
+4104055;Campo Bonito;PR;6900;Médio
+4104204;Campo Largo;PR;2016;Baixo
+4104253;Campo Magro;PR;8822;Médio
+4104303;Campo Mourão;PR;8430;Baixo
+4104105;Campo do Tenente;PR;9261;Médio
+4104428;Candói;PR;4565;Baixo
+4104451;Cantagalo;PR;4309;Alto
+4104501;Capanema;PR;6086;Baixo
+4104600;Capitão Leônidas Marques;PR;1181;Médio
+4104659;Carambeí;PR;4555;Médio
+4104709;Carlópolis;PR;4844;Alto
+4104808;Cascavel;PR;429;Baixo
+4104907;Castro;PR;383;Alto
+4105003;Catanduvas;PR;468;Alto
+4105102;Centenário do Sul;PR;7127;Baixo
+4105201;Cerro Azul;PR;882;Baixo
+4105409;Chopinzinho;PR;4049;Médio
+4105508;Cianorte;PR;2642;Médio
+4105607;Cidade Gaúcha;PR;2502;Médio
+4105706;Clevelândia;PR;9406;Baixo
+4105805;Colombo;PR;884;Alto
+4105904;Colorado;PR;1386;Baixo
+4106001;Congonhinhas;PR;3135;Médio
+4106100;Conselheiro Mairinck;PR;7442;Médio
+4106209;Contenda;PR;9677;Alto
+4106308;Corbélia;PR;8343;Médio
+4106407;Cornélio Procópio;PR;3113;Alto
+4106456;Coronel Domingos Soares;PR;7855;Médio
+4106506;Coronel Vivida;PR;1517;Médio
+4106555;Corumbataí do Sul;PR;7375;Baixo
+4106803;Cruz Machado;PR;1504;Baixo
+4106571;Cruzeiro do Iguaçu;PR;165;Médio
+4106605;Cruzeiro do Oeste;PR;3540;Alto
+4106704;Cruzeiro do Sul;PR;103;Alto
+4106852;Cruzmaltina;PR;3850;Baixo
+4106902;Curitiba;PR;1589;Alto
+4107009;Curiúva;PR;3752;Baixo
+4104402;Cândido de Abreu;PR;5094;Baixo
+4105300;Céu Azul;PR;7773;Alto
+4107157;Diamante D'Oeste;PR;3899;Baixo
+4107108;Diamante do Norte;PR;7191;Baixo
+4107124;Diamante do Sul;PR;1582;Alto
+4107207;Dois Vizinhos;PR;3628;Alto
+4107256;Douradina;PR;2314;Médio
+4107306;Doutor Camargo;PR;3737;Alto
+4128633;Doutor Ulysses;PR;6173;Alto
+4107504;Engenheiro Beltrão;PR;7881;Médio
+4107538;Entre Rios do Oeste;PR;3666;Baixo
+4107405;Enéas Marques;PR;9196;Médio
+4107520;Esperança Nova;PR;6325;Baixo
+4107546;Espigão Alto do Iguaçu;PR;7830;Alto
+4107553;Farol;PR;7761;Médio
+4107603;Faxinal;PR;7526;Alto
+4107652;Fazenda Rio Grande;PR;6163;Alto
+4107736;Fernandes Pinheiro;PR;455;Médio
+4107751;Figueira;PR;9053;Médio
+4107850;Flor da Serra do Sul;PR;5361;Baixo
+4107801;Floraí;PR;1567;Baixo
+4107900;Floresta;PR;6246;Médio
+4108007;Florestópolis;PR;751;Alto
+4108106;Flórida;PR;192;Médio
+4108205;Formosa do Oeste;PR;2201;Alto
+4108304;Foz do Iguaçu;PR;5313;Médio
+4108452;Foz do Jordão;PR;3254;Médio
+4108320;Francisco Alves;PR;5821;Baixo
+4108403;Francisco Beltrão;PR;4599;Alto
+4107702;Fênix;PR;5920;Alto
+4108502;General Carneiro;PR;2381;Baixo
+4108551;Godoy Moreira;PR;2898;Alto
+4108601;Goioerê;PR;6864;Alto
+4108650;Goioxim;PR;2280;Alto
+4108700;Grandes Rios;PR;6451;Alto
+4108908;Guairaçá;PR;3204;Médio
+4108957;Guamiranga;PR;1371;Alto
+4109005;Guapirama;PR;9979;Alto
+4109104;Guaporema;PR;6604;Baixo
+4109203;Guaraci;PR;2501;Baixo
+4109302;Guaraniaçu;PR;9590;Baixo
+4109401;Guarapuava;PR;3907;Baixo
+4109500;Guaraqueçaba;PR;2386;Médio
+4109609;Guaratuba;PR;1072;Baixo
+4108809;Guaíra;PR;2332;Médio
+4109658;Honório Serpa;PR;637;Alto
+4109708;Ibaiti;PR;7713;Baixo
+4109757;Ibema;PR;7140;Baixo
+4109807;Ibiporã;PR;4002;Médio
+4109906;Icaraíma;PR;9648;Alto
+4110003;Iguaraçu;PR;2673;Alto
+4110052;Iguatu;PR;8512;Alto
+4110078;Imbaú;PR;9656;Baixo
+4110102;Imbituva;PR;7326;Baixo
+4110300;Inajá;PR;4197;Médio
+4110409;Indianópolis;PR;2709;Médio
+4110201;Inácio Martins;PR;2950;Baixo
+4110508;Ipiranga;PR;959;Alto
+4110607;Iporã;PR;3515;Médio
+4110656;Iracema do Oeste;PR;942;Baixo
+4110706;Irati;PR;4634;Alto
+4110805;Iretama;PR;742;Baixo
+4110904;Itaguajé;PR;1837;Baixo
+4110953;Itaipulândia;PR;8784;Baixo
+4111001;Itambaracá;PR;2443;Médio
+4111100;Itambé;PR;9963;Médio
+4111209;Itapejara d'Oeste;PR;7334;Médio
+4111258;Itaperuçu;PR;6033;Médio
+4111308;Itaúna do Sul;PR;7058;Médio
+4111506;Ivaiporã;PR;8510;Médio
+4111605;Ivatuba;PR;4645;Baixo
+4111555;Ivaté;PR;8251;Médio
+4111407;Ivaí;PR;1094;Médio
+4111704;Jaboti;PR;1025;Baixo
+4111803;Jacarezinho;PR;8686;Médio
+4111902;Jaguapitã;PR;3835;Baixo
+4112009;Jaguariaíva;PR;6634;Médio
+4112108;Jandaia do Sul;PR;3800;Baixo
+4112207;Janiópolis;PR;702;Alto
+4112306;Japira;PR;6721;Médio
+4112405;Japurá;PR;9056;Médio
+4112504;Jardim Alegre;PR;4248;Alto
+4112603;Jardim Olinda;PR;1009;Baixo
+4112702;Jataizinho;PR;392;Alto
+4112751;Jesuítas;PR;5026;Baixo
+4112801;Joaquim Távora;PR;8650;Médio
+4112900;Jundiaí do Sul;PR;2158;Baixo
+4112959;Juranda;PR;5424;Baixo
+4113007;Jussara;PR;3388;Alto
+4113106;Kaloré;PR;8649;Baixo
+4113205;Lapa;PR;7125;Baixo
+4113254;Laranjal;PR;545;Baixo
+4113304;Laranjeiras do Sul;PR;4940;Médio
+4113403;Leópolis;PR;1251;Baixo
+4113429;Lidianópolis;PR;2210;Alto
+4113452;Lindoeste;PR;533;Médio
+4113502;Loanda;PR;542;Médio
+4113601;Lobato;PR;4490;Médio
+4113700;Londrina;PR;2339;Baixo
+4113734;Luiziana;PR;9600;Médio
+4113759;Lunardelli;PR;9005;Baixo
+4113809;Lupionópolis;PR;9034;Médio
+4113908;Mallet;PR;4616;Baixo
+4114005;Mamborê;PR;4362;Médio
+4114203;Mandaguari;PR;4016;Alto
+4114104;Mandaguaçu;PR;5470;Alto
+4114302;Mandirituba;PR;3311;Médio
+4114351;Manfrinópolis;PR;339;Baixo
+4114401;Mangueirinha;PR;2075;Alto
+4114500;Manoel Ribas;PR;6851;Médio
+4114609;Marechal Cândido Rondon;PR;4190;Baixo
+4114708;Maria Helena;PR;9738;Médio
+4114807;Marialva;PR;9569;Alto
+4115002;Marilena;PR;5392;Médio
+4115101;Mariluz;PR;5857;Médio
+4114906;Marilândia do Sul;PR;4872;Alto
+4115200;Maringá;PR;646;Médio
+4115358;Maripá;PR;8371;Baixo
+4115309;Mariópolis;PR;8055;Alto
+4115408;Marmeleiro;PR;5423;Médio
+4115457;Marquinho;PR;4141;Baixo
+4115507;Marumbi;PR;901;Médio
+4115606;Matelândia;PR;3776;Alto
+4115705;Matinhos;PR;1919;Alto
+4115739;Mato Rico;PR;1539;Baixo
+4115754;Mauá da Serra;PR;4685;Médio
+4115804;Medianeira;PR;7445;Médio
+4115853;Mercedes;PR;5786;Médio
+4115903;Mirador;PR;418;Médio
+4116000;Miraselva;PR;5932;Médio
+4116059;Missal;PR;1736;Alto
+4116109;Moreira Sales;PR;3066;Baixo
+4116208;Morretes;PR;1228;Baixo
+4116307;Munhoz de Melo;PR;7363;Médio
+4116406;Nossa Senhora das Graças;PR;3901;Médio
+4116505;Nova Aliança do Ivaí;PR;4778;Médio
+4116604;Nova América da Colina;PR;2101;Médio
+4116703;Nova Aurora;PR;6577;Baixo
+4116802;Nova Cantu;PR;8321;Alto
+4116901;Nova Esperança;PR;462;Alto
+4116950;Nova Esperança do Sudoeste;PR;1184;Baixo
+4117008;Nova Fátima;PR;5307;Baixo
+4117057;Nova Laranjeiras;PR;1293;Médio
+4117107;Nova Londrina;PR;2685;Alto
+4117206;Nova Olímpia;PR;4142;Médio
+4117255;Nova Prata do Iguaçu;PR;1466;Médio
+4117214;Nova Santa Bárbara;PR;7997;Médio
+4117222;Nova Santa Rosa;PR;9724;Alto
+4117271;Nova Tebas;PR;6792;Alto
+4117297;Novo Itacolomi;PR;9343;Baixo
+4117305;Ortigueira;PR;3296;Médio
+4117404;Ourizona;PR;5727;Alto
+4117453;Ouro Verde do Oeste;PR;632;Médio
+4117503;Paiçandu;PR;2071;Baixo
+4117602;Palmas;PR;3076;Baixo
+4117701;Palmeira;PR;7393;Médio
+4117800;Palmital;PR;4814;Baixo
+4117909;Palotina;PR;7449;Baixo
+4118105;Paranacity;PR;8758;Baixo
+4118204;Paranaguá;PR;1148;Médio
+4118303;Paranapoema;PR;4396;Médio
+4118402;Paranavaí;PR;2211;Alto
+4118006;Paraíso do Norte;PR;3677;Médio
+4118451;Pato Bragado;PR;4932;Médio
+4118501;Pato Branco;PR;7651;Médio
+4118600;Paula Freitas;PR;6177;Baixo
+4118709;Paulo Frontin;PR;9890;Médio
+4118808;Peabiru;PR;3044;Alto
+4118857;Perobal;PR;3493;Médio
+4119152;Pinhais;PR;3275;Alto
+4119251;Pinhal de São Bento;PR;688;Médio
+4119202;Pinhalão;PR;8711;Alto
+4119301;Pinhão;PR;3052;Alto
+4119509;Piraquara;PR;6301;Alto
+4119400;Piraí do Sul;PR;6458;Médio
+4119608;Pitanga;PR;6693;Baixo
+4119657;Pitangueiras;PR;7143;Alto
+4119103;Piên;PR;4506;Médio
+4119707;Planaltina do Paraná;PR;9688;Alto
+4119806;Planalto;PR;636;Médio
+4119905;Ponta Grossa;PR;697;Médio
+4119954;Pontal do Paraná;PR;8881;Médio
+4120002;Porecatu;PR;4855;Baixo
+4120101;Porto Amazonas;PR;8701;Baixo
+4120150;Porto Barreiro;PR;6118;Baixo
+4120200;Porto Rico;PR;8558;Baixo
+4120309;Porto Vitória;PR;9334;Alto
+4120333;Prado Ferreira;PR;8088;Alto
+4120358;Pranchita;PR;930;Baixo
+4120408;Presidente Castelo Branco;PR;6887;Baixo
+4120507;Primeiro de Maio;PR;7701;Alto
+4120606;Prudentópolis;PR;2866;Médio
+4118907;Pérola;PR;5053;Alto
+4119004;Pérola d'Oeste;PR;5996;Baixo
+4120655;Quarto Centenário;PR;4997;Alto
+4120705;Quatiguá;PR;8448;Médio
+4120804;Quatro Barras;PR;5947;Médio
+4120853;Quatro Pontes;PR;890;Alto
+4120903;Quedas do Iguaçu;PR;6885;Médio
+4121000;Querência do Norte;PR;5903;Alto
+4121109;Quinta do Sol;PR;340;Baixo
+4121208;Quitandinha;PR;8737;Médio
+4121257;Ramilândia;PR;2475;Médio
+4121307;Rancho Alegre;PR;8698;Médio
+4121356;Rancho Alegre D'Oeste;PR;9803;Médio
+4121406;Realeza;PR;5086;Baixo
+4121505;Rebouças;PR;3675;Baixo
+4121604;Renascença;PR;5486;Baixo
+4121703;Reserva;PR;3145;Médio
+4121752;Reserva do Iguaçu;PR;8750;Baixo
+4121802;Ribeirão Claro;PR;2502;Baixo
+4121901;Ribeirão do Pinhal;PR;5610;Alto
+4122008;Rio Azul;PR;2103;Alto
+4122107;Rio Bom;PR;7657;Médio
+4122156;Rio Bonito do Iguaçu;PR;6190;Baixo
+4122172;Rio Branco do Ivaí;PR;3045;Baixo
+4122206;Rio Branco do Sul;PR;442;Médio
+4122305;Rio Negro;PR;5981;Baixo
+4122404;Rolândia;PR;6511;Baixo
+4122503;Roncador;PR;273;Alto
+4122602;Rondon;PR;3342;Baixo
+4122651;Rosário do Ivaí;PR;4916;Baixo
+4122701;Sabáudia;PR;2488;Médio
+4122800;Salgado Filho;PR;7379;Baixo
+4122909;Salto do Itararé;PR;354;Médio
+4123006;Salto do Lontra;PR;3218;Médio
+4123105;Santa Amélia;PR;7409;Médio
+4123204;Santa Cecília do Pavão;PR;2054;Médio
+4123303;Santa Cruz de Monte Castelo;PR;6255;Médio
+4123402;Santa Fé;PR;2826;Médio
+4123501;Santa Helena;PR;8690;Médio
+4123600;Santa Inês;PR;3645;Baixo
+4123709;Santa Isabel do Ivaí;PR;294;Baixo
+4123808;Santa Izabel do Oeste;PR;2339;Baixo
+4123824;Santa Lúcia;PR;8299;Médio
+4123857;Santa Maria do Oeste;PR;4359;Médio
+4123907;Santa Mariana;PR;892;Baixo
+4123956;Santa Mônica;PR;7590;Alto
+4124020;Santa Tereza do Oeste;PR;3172;Baixo
+4124053;Santa Terezinha de Itaipu;PR;9587;Alto
+4124004;Santana do Itararé;PR;6255;Baixo
+4124103;Santo Antônio da Platina;PR;8154;Alto
+4124202;Santo Antônio do Caiuá;PR;4238;Baixo
+4124301;Santo Antônio do Paraíso;PR;7398;Médio
+4124400;Santo Antônio do Sudoeste;PR;6901;Baixo
+4124509;Santo Inácio;PR;5727;Baixo
+4126207;Sapopema;PR;6689;Alto
+4126256;Sarandi;PR;5759;Baixo
+4126272;Saudade do Iguaçu;PR;1856;Baixo
+4126306;Sengés;PR;5778;Baixo
+4126355;Serranópolis do Iguaçu;PR;9069;Alto
+4126405;Sertaneja;PR;3037;Médio
+4126504;Sertanópolis;PR;1862;Alto
+4126603;Siqueira Campos;PR;8882;Alto
+4126652;Sulina;PR;306;Alto
+4124608;São Carlos do Ivaí;PR;6939;Médio
+4124707;São Jerônimo da Serra;PR;3305;Alto
+4125209;São Jorge d'Oeste;PR;8246;Baixo
+4125308;São Jorge do Ivaí;PR;5971;Médio
+4125357;São Jorge do Patrocínio;PR;2164;Alto
+4125407;São José da Boa Vista;PR;3863;Médio
+4125456;São José das Palmeiras;PR;3548;Alto
+4125506;São José dos Pinhais;PR;2632;Médio
+4124806;São João;PR;696;Baixo
+4124905;São João do Caiuá;PR;8163;Médio
+4125001;São João do Ivaí;PR;6126;Médio
+4125100;São João do Triunfo;PR;2488;Alto
+4125555;São Manoel do Paraná;PR;3718;Baixo
+4125605;São Mateus do Sul;PR;6014;Médio
+4125704;São Miguel do Iguaçu;PR;2553;Médio
+4125753;São Pedro do Iguaçu;PR;5908;Baixo
+4125803;São Pedro do Ivaí;PR;4392;Baixo
+4125902;São Pedro do Paraná;PR;9075;Alto
+4126009;São Sebastião da Amoreira;PR;5876;Alto
+4126108;São Tomé;PR;9562;Médio
+4126678;Tamarana;PR;5575;Alto
+4126702;Tamboara;PR;7580;Médio
+4126801;Tapejara;PR;9956;Baixo
+4126900;Tapira;PR;3878;Alto
+4127007;Teixeira Soares;PR;1256;Baixo
+4127106;Telêmaco Borba;PR;9779;Alto
+4127205;Terra Boa;PR;7306;Alto
+4127304;Terra Rica;PR;4482;Baixo
+4127403;Terra Roxa;PR;4463;Baixo
+4127502;Tibagi;PR;5458;Médio
+4127601;Tijucas do Sul;PR;9107;Médio
+4127700;Toledo;PR;3769;Alto
+4127809;Tomazina;PR;7582;Alto
+4127858;Três Barras do Paraná;PR;5139;Baixo
+4127882;Tunas do Paraná;PR;7416;Baixo
+4127908;Tuneiras do Oeste;PR;8643;Alto
+4127957;Tupãssi;PR;577;Alto
+4127965;Turvo;PR;1114;Médio
+4128005;Ubiratã;PR;2960;Baixo
+4128104;Umuarama;PR;6102;Médio
+4128302;Uniflor;PR;4144;Médio
+4128203;União da Vitória;PR;8928;Médio
+4128401;Uraí;PR;4072;Alto
+4128534;Ventania;PR;4494;Alto
+4128559;Vera Cruz do Oeste;PR;6959;Baixo
+4128609;Verê;PR;5106;Alto
+4128658;Virmond;PR;3913;Alto
+4128708;Vitorino;PR;8980;Médio
+4128500;Wenceslau Braz;PR;2806;Médio
+4128807;Xambrê;PR;6065;Baixo
+4101150;Ângulo;PR;3894;Médio
+3300100;Angra dos Reis;RJ;1716;Baixo
+3300159;Aperibé;RJ;8982;Alto
+3300209;Araruama;RJ;6596;Alto
+3300225;Areal;RJ;4524;Alto
+3300233;Armação dos Búzios;RJ;6167;Médio
+3300258;Arraial do Cabo;RJ;3338;Baixo
+3300407;Barra Mansa;RJ;8528;Médio
+3300308;Barra do Piraí;RJ;4702;Alto
+3300456;Belford Roxo;RJ;113;Baixo
+3300506;Bom Jardim;RJ;6999;Baixo
+3300605;Bom Jesus do Itabapoana;RJ;9932;Baixo
+3300704;Cabo Frio;RJ;5465;Médio
+3300803;Cachoeiras de Macacu;RJ;2011;Baixo
+3300902;Cambuci;RJ;8259;Médio
+3301009;Campos dos Goytacazes;RJ;7932;Médio
+3301108;Cantagalo;RJ;2199;Alto
+3300936;Carapebus;RJ;7355;Baixo
+3301157;Cardoso Moreira;RJ;6214;Médio
+3301207;Carmo;RJ;5740;Alto
+3301306;Casimiro de Abreu;RJ;6036;Alto
+3300951;Comendador Levy Gasparian;RJ;7001;Médio
+3301405;Conceição de Macabu;RJ;6286;Baixo
+3301504;Cordeiro;RJ;5568;Baixo
+3301603;Duas Barras;RJ;3450;Alto
+3301702;Duque de Caxias;RJ;1167;Médio
+3301801;Engenheiro Paulo de Frontin;RJ;4487;Baixo
+3301850;Guapimirim;RJ;1180;Alto
+3301876;Iguaba Grande;RJ;2063;Alto
+3301900;Itaboraí;RJ;1229;Baixo
+3302007;Itaguaí;RJ;2578;Médio
+3302056;Italva;RJ;2513;Alto
+3302106;Itaocara;RJ;9341;Médio
+3302205;Itaperuna;RJ;9994;Alto
+3302254;Itatiaia;RJ;3439;Alto
+3302270;Japeri;RJ;1615;Médio
+3302304;Laje do Muriaé;RJ;1918;Baixo
+3302403;Macaé;RJ;8335;Médio
+3302452;Macuco;RJ;1978;Alto
+3302502;Magé;RJ;4686;Alto
+3302601;Mangaratiba;RJ;3145;Médio
+3302700;Maricá;RJ;9099;Médio
+3302809;Mendes;RJ;7039;Baixo
+3302858;Mesquita;RJ;8482;Médio
+3302908;Miguel Pereira;RJ;1756;Baixo
+3303005;Miracema;RJ;3436;Médio
+3303104;Natividade;RJ;6036;Baixo
+3303203;Nilópolis;RJ;7928;Médio
+3303302;Niterói;RJ;7490;Alto
+3303401;Nova Friburgo;RJ;4899;Baixo
+3303500;Nova Iguaçu;RJ;7851;Alto
+3303609;Paracambi;RJ;3113;Baixo
+3303807;Paraty;RJ;2849;Baixo
+3303708;Paraíba do Sul;RJ;3809;Alto
+3303856;Paty do Alferes;RJ;9484;Baixo
+3303906;Petrópolis;RJ;3899;Alto
+3303955;Pinheiral;RJ;2690;Baixo
+3304003;Piraí;RJ;2783;Alto
+3304102;Porciúncula;RJ;1096;Baixo
+3304110;Porto Real;RJ;9264;Baixo
+3304128;Quatis;RJ;7217;Baixo
+3304144;Queimados;RJ;7718;Baixo
+3304151;Quissamã;RJ;9428;Alto
+3304201;Resende;RJ;2658;Baixo
+3304300;Rio Bonito;RJ;7089;Baixo
+3304409;Rio Claro;RJ;8528;Médio
+3304508;Rio das Flores;RJ;7304;Baixo
+3304524;Rio das Ostras;RJ;2565;Médio
+3304557;Rio de Janeiro;RJ;1570;Alto
+3304607;Santa Maria Madalena;RJ;3609;Baixo
+3304706;Santo Antônio de Pádua;RJ;2563;Baixo
+3305406;Sapucaia;RJ;4572;Baixo
+3305505;Saquarema;RJ;8599;Baixo
+3305554;Seropédica;RJ;3885;Baixo
+3305604;Silva Jardim;RJ;5980;Alto
+3305703;Sumidouro;RJ;1490;Médio
+3304805;São Fidélis;RJ;2979;Médio
+3304755;São Francisco de Itabapoana;RJ;1074;Alto
+3304904;São Gonçalo;RJ;4978;Alto
+3305133;São José de Ubá;RJ;3266;Baixo
+3305158;São José do Vale do Rio Preto;RJ;3655;Médio
+3305000;São João da Barra;RJ;529;Médio
+3305109;São João de Meriti;RJ;6381;Médio
+3305208;São Pedro da Aldeia;RJ;469;Médio
+3305307;São Sebastião do Alto;RJ;247;Médio
+3305752;Tanguá;RJ;6600;Alto
+3305802;Teresópolis;RJ;7058;Médio
+3305901;Trajano de Moraes;RJ;8571;Médio
+3306008;Três Rios;RJ;3396;Alto
+3306107;Valença;RJ;597;Médio
+3306156;Varre-Sai;RJ;2261;Alto
+3306206;Vassouras;RJ;1371;Alto
+3306305;Volta Redonda;RJ;1435;Alto
+2400109;Acari;RN;8481;Médio
+2400307;Afonso Bezerra;RN;9500;Alto
+2400505;Alexandria;RN;1443;Médio
+2400604;Almino Afonso;RN;1678;Baixo
+2400703;Alto do Rodrigues;RN;9586;Alto
+2400802;Angicos;RN;8626;Médio
+2400901;Antônio Martins;RN;4745;Médio
+2401008;Apodi;RN;8673;Alto
+2401107;Areia Branca;RN;4771;Baixo
+2401206;Arez;RN;1628;Alto
+2400208;Assú;RN;4546;Baixo
+2401453;Baraúna;RN;7458;Alto
+2401503;Barcelona;RN;3846;Médio
+2401404;Baía Formosa;RN;2618;Médio
+2401602;Bento Fernandes;RN;9417;Alto
+2401651;Bodó;RN;5692;Médio
+2401701;Bom Jesus;RN;1010;Médio
+2401800;Brejinho;RN;2085;Baixo
+2402006;Caicó;RN;4439;Alto
+2401859;Caiçara do Norte;RN;5752;Baixo
+2401909;Caiçara do Rio do Vento;RN;4378;Alto
+2401305;Campo Grande;RN;4252;Baixo
+2402105;Campo Redondo;RN;2940;Médio
+2402204;Canguaretama;RN;6183;Alto
+2402303;Caraúbas;RN;9799;Médio
+2402501;Carnaubais;RN;5397;Alto
+2402402;Carnaúba dos Dantas;RN;8709;Alto
+2402600;Ceará-Mirim;RN;4940;Médio
+2402709;Cerro Corá;RN;5036;Médio
+2402808;Coronel Ezequiel;RN;7870;Alto
+2402907;Coronel João Pessoa;RN;2589;Médio
+2403004;Cruzeta;RN;4108;Médio
+2403103;Currais Novos;RN;7394;Alto
+2403202;Doutor Severiano;RN;3529;Médio
+2403301;Encanto;RN;2150;Médio
+2403400;Equador;RN;5153;Alto
+2403509;Espírito Santo;RN;5378;Baixo
+2403608;Extremoz;RN;1421;Alto
+2403707;Felipe Guerra;RN;8151;Alto
+2403756;Fernando Pedroza;RN;6403;Baixo
+2403806;Florânia;RN;4816;Baixo
+2403905;Francisco Dantas;RN;421;Médio
+2404002;Frutuoso Gomes;RN;6903;Baixo
+2404101;Galinhos;RN;7625;Baixo
+2404200;Goianinha;RN;2951;Médio
+2404309;Governador Dix-Sept Rosado;RN;4789;Baixo
+2404408;Grossos;RN;9506;Médio
+2404507;Guamaré;RN;2675;Baixo
+2404606;Ielmo Marinho;RN;2177;Médio
+2404705;Ipanguaçu;RN;9891;Médio
+2404804;Ipueira;RN;2096;Baixo
+2404853;Itajá;RN;6660;Médio
+2404903;Itaú;RN;721;Baixo
+2405108;Jandaíra;RN;6319;Alto
+2405207;Janduís;RN;4552;Alto
+2405306;Januário Cicco;RN;1843;Médio
+2405405;Japi;RN;2577;Baixo
+2405504;Jardim de Angicos;RN;5679;Médio
+2405603;Jardim de Piranhas;RN;7030;Médio
+2405702;Jardim do Seridó;RN;8085;Alto
+2405009;Jaçanã;RN;7063;Alto
+2406007;José da Penha;RN;6220;Baixo
+2405801;João Câmara;RN;3478;Alto
+2405900;João Dias;RN;8899;Alto
+2406106;Jucurutu;RN;680;Médio
+2406155;Jundiá;RN;5185;Alto
+2406502;Lagoa Nova;RN;1233;Alto
+2406601;Lagoa Salgada;RN;2144;Baixo
+2406205;Lagoa d'Anta;RN;3606;Médio
+2406304;Lagoa de Pedras;RN;6677;Médio
+2406403;Lagoa de Velhos;RN;3959;Baixo
+2406700;Lajes;RN;6851;Médio
+2406809;Lajes Pintadas;RN;7827;Médio
+2406908;Lucrécia;RN;3891;Alto
+2407005;Luís Gomes;RN;1624;Alto
+2407203;Macau;RN;2425;Baixo
+2407104;Macaíba;RN;2050;Baixo
+2407252;Major Sales;RN;1202;Alto
+2407302;Marcelino Vieira;RN;2930;Alto
+2407401;Martins;RN;591;Médio
+2407500;Maxaranguape;RN;504;Médio
+2407609;Messias Targino;RN;9729;Baixo
+2407708;Montanhas;RN;1635;Alto
+2407807;Monte Alegre;RN;3872;Médio
+2407906;Monte das Gameleiras;RN;4427;Médio
+2408003;Mossoró;RN;9075;Alto
+2408102;Natal;RN;1037;Baixo
+2408300;Nova Cruz;RN;4477;Baixo
+2408201;Nísia Floresta;RN;6806;Baixo
+2408409;Olho d'Água do Borges;RN;8425;Médio
+2408508;Ouro Branco;RN;8449;Médio
+2408607;Paraná;RN;9157;Baixo
+2408805;Parazinho;RN;9610;Alto
+2408706;Paraú;RN;1221;Médio
+2408904;Parelhas;RN;9377;Médio
+2403251;Parnamirim;RN;7660;Baixo
+2409100;Passa e Fica;RN;2169;Baixo
+2409209;Passagem;RN;4717;Médio
+2409308;Patu;RN;2746;Baixo
+2409407;Pau dos Ferros;RN;951;Baixo
+2409506;Pedra Grande;RN;4851;Baixo
+2409605;Pedra Preta;RN;2699;Alto
+2409704;Pedro Avelino;RN;4825;Médio
+2409803;Pedro Velho;RN;2756;Baixo
+2409902;Pendências;RN;5774;Baixo
+2410009;Pilões;RN;6155;Médio
+2410207;Portalegre;RN;2684;Alto
+2410256;Porto do Mangue;RN;5688;Baixo
+2410108;Poço Branco;RN;6628;Médio
+2410405;Pureza;RN;1667;Médio
+2410504;Rafael Fernandes;RN;3533;Médio
+2410603;Rafael Godeiro;RN;5983;Baixo
+2410702;Riacho da Cruz;RN;5576;Médio
+2410801;Riacho de Santana;RN;6833;Baixo
+2410900;Riachuelo;RN;2035;Alto
+2408953;Rio do Fogo;RN;4602;Médio
+2411007;Rodolfo Fernandes;RN;1881;Baixo
+2411106;Ruy Barbosa;RN;1686;Médio
+2411205;Santa Cruz;RN;8777;Alto
+2409332;Santa Maria;RN;3544;Baixo
+2411403;Santana do Matos;RN;2801;Médio
+2411429;Santana do Seridó;RN;2686;Alto
+2411502;Santo Antônio;RN;8631;Alto
+2413102;Senador Elói de Souza;RN;8016;Alto
+2413201;Senador Georgino Avelino;RN;1180;Médio
+2410306;Serra Caiada;RN;1754;Médio
+2413409;Serra Negra do Norte;RN;8729;Baixo
+2413300;Serra de São Bento;RN;1888;Alto
+2413359;Serra do Mel;RN;4881;Alto
+2413508;Serrinha;RN;6909;Baixo
+2413557;Serrinha dos Pintos;RN;3268;Médio
+2413607;Severiano Melo;RN;6672;Alto
+2411601;São Bento do Norte;RN;1121;Médio
+2411700;São Bento do Trairí;RN;5778;Baixo
+2411809;São Fernando;RN;2428;Baixo
+2411908;São Francisco do Oeste;RN;9933;Baixo
+2412005;São Gonçalo do Amarante;RN;7416;Alto
+2412203;São José de Mipibu;RN;4186;Médio
+2412302;São José do Campestre;RN;1758;Alto
+2412401;São José do Seridó;RN;8063;Médio
+2412104;São João do Sabugi;RN;1467;Alto
+2412500;São Miguel;RN;1083;Baixo
+2412559;São Miguel do Gostoso;RN;2283;Alto
+2412609;São Paulo do Potengi;RN;8972;Médio
+2412708;São Pedro;RN;8305;Médio
+2412807;São Rafael;RN;610;Baixo
+2412906;São Tomé;RN;4458;Médio
+2413003;São Vicente;RN;1645;Baixo
+2413706;Sítio Novo;RN;5075;Médio
+2413805;Taboleiro Grande;RN;7155;Baixo
+2413904;Taipu;RN;6317;Médio
+2414001;Tangará;RN;8856;Baixo
+2414100;Tenente Ananias;RN;1560;Baixo
+2414159;Tenente Laurentino Cruz;RN;191;Baixo
+2411056;Tibau;RN;1328;Alto
+2414209;Tibau do Sul;RN;4428;Alto
+2414308;Timbaúba dos Batistas;RN;4452;Médio
+2414407;Touros;RN;5195;Baixo
+2414456;Triunfo Potiguar;RN;1514;Baixo
+2414506;Umarizal;RN;4636;Médio
+2414605;Upanema;RN;3816;Baixo
+2414753;Venha-Ver;RN;2185;Médio
+2414803;Vera Cruz;RN;7653;Alto
+2415008;Vila Flor;RN;7950;Alto
+2414902;Viçosa;RN;6646;Alto
+2414704;Várzea;RN;9313;Baixo
+2400406;Água Nova;RN;202;Baixo
+1100015;Alta Floresta D'Oeste;RO;6954;Médio
+1100379;Alto Alegre dos Parecis;RO;104;Baixo
+1100403;Alto Paraíso;RO;8851;Baixo
+1100346;Alvorada D'Oeste;RO;6715;Alto
+1100023;Ariquemes;RO;1184;Baixo
+1100452;Buritis;RO;8945;Baixo
+1100031;Cabixi;RO;6521;Médio
+1100601;Cacaulândia;RO;8364;Médio
+1100049;Cacoal;RO;7028;Baixo
+1100700;Campo Novo de Rondônia;RO;6433;Baixo
+1100809;Candeias do Jamari;RO;5855;Baixo
+1100908;Castanheiras;RO;1728;Baixo
+1100056;Cerejeiras;RO;3164;Alto
+1100924;Chupinguaia;RO;4918;Alto
+1100064;Colorado do Oeste;RO;9627;Baixo
+1100072;Corumbiara;RO;1016;Alto
+1100080;Costa Marques;RO;7026;Médio
+1100940;Cujubim;RO;5489;Médio
+1100098;Espigão D'Oeste;RO;1204;Baixo
+1101005;Governador Jorge Teixeira;RO;1463;Alto
+1100106;Guajará-Mirim;RO;5365;Médio
+1101104;Itapuã do Oeste;RO;8590;Alto
+1100114;Jaru;RO;9578;Médio
+1100122;Ji-Paraná;RO;2721;Médio
+1100130;Machadinho D'Oeste;RO;3767;Baixo
+1101203;Ministro Andreazza;RO;1963;Alto
+1101302;Mirante da Serra;RO;5193;Baixo
+1101401;Monte Negro;RO;2595;Alto
+1100148;Nova Brasilândia D'Oeste;RO;5893;Baixo
+1100338;Nova Mamoré;RO;6266;Alto
+1101435;Nova União;RO;3888;Alto
+1100502;Novo Horizonte do Oeste;RO;8217;Baixo
+1100155;Ouro Preto do Oeste;RO;2397;Médio
+1101450;Parecis;RO;5718;Baixo
+1100189;Pimenta Bueno;RO;5166;Baixo
+1101468;Pimenteiras do Oeste;RO;3663;Alto
+1100205;Porto Velho;RO;9652;Médio
+1100254;Presidente Médici;RO;1503;Baixo
+1101476;Primavera de Rondônia;RO;3684;Baixo
+1100262;Rio Crespo;RO;7231;Médio
+1100288;Rolim de Moura;RO;4113;Baixo
+1100296;Santa Luzia D'Oeste;RO;9667;Alto
+1101500;Seringueiras;RO;4949;Médio
+1101484;São Felipe D'Oeste;RO;5873;Baixo
+1101492;São Francisco do Guaporé;RO;112;Alto
+1100320;São Miguel do Guaporé;RO;5895;Baixo
+1101559;Teixeirópolis;RO;9565;Médio
+1101609;Theobroma;RO;7539;Alto
+1101708;Urupá;RO;2566;Alto
+1101757;Vale do Anari;RO;106;Médio
+1101807;Vale do Paraíso;RO;2233;Baixo
+1100304;Vilhena;RO;3831;Baixo
+1400050;Alto Alegre;RR;2862;Alto
+1400027;Amajari;RR;9111;Alto
+1400100;Boa Vista;RR;8740;Médio
+1400159;Bonfim;RR;8818;Baixo
+1400175;Cantá;RR;5580;Baixo
+1400209;Caracaraí;RR;588;Médio
+1400233;Caroebe;RR;870;Alto
+1400282;Iracema;RR;2781;Baixo
+1400308;Mucajaí;RR;5621;Alto
+1400407;Normandia;RR;5944;Baixo
+1400456;Pacaraima;RR;7966;Médio
+1400472;Rorainópolis;RR;8162;Médio
+1400506;São João da Baliza;RR;4116;Médio
+1400605;São Luiz do Anauá;RR;8142;Médio
+1400704;Uiramutã;RR;6848;Médio
+4300034;Aceguá;RS;4419;Alto
+4300109;Agudo;RS;1186;Médio
+4300208;Ajuricaba;RS;563;Baixo
+4300307;Alecrim;RS;8846;Alto
+4300406;Alegrete;RS;4886;Baixo
+4300455;Alegria;RS;3000;Alto
+4300471;Almirante Tamandaré do Sul;RS;5876;Baixo
+4300505;Alpestre;RS;3093;Médio
+4300554;Alto Alegre;RS;9985;Médio
+4300570;Alto Feliz;RS;3501;Baixo
+4300604;Alvorada;RS;971;Baixo
+4300638;Amaral Ferrador;RS;2843;Alto
+4300646;Ametista do Sul;RS;6473;Médio
+4300661;André da Rocha;RS;2885;Baixo
+4300703;Anta Gorda;RS;1265;Alto
+4300802;Antônio Prado;RS;4980;Alto
+4300851;Arambaré;RS;5939;Alto
+4300877;Araricá;RS;7352;Médio
+4300901;Aratiba;RS;1219;Baixo
+4301305;Arroio Grande;RS;5263;Alto
+4301008;Arroio do Meio;RS;4207;Médio
+4301073;Arroio do Padre;RS;6217;Baixo
+4301057;Arroio do Sal;RS;8208;Médio
+4301206;Arroio do Tigre;RS;6376;Alto
+4301107;Arroio dos Ratos;RS;7941;Alto
+4301404;Arvorezinha;RS;8196;Alto
+4301503;Augusto Pestana;RS;1631;Médio
+4301602;Bagé;RS;8959;Médio
+4301636;Balneário Pinhal;RS;5307;Médio
+4301958;Barra Funda;RS;5591;Alto
+4301859;Barra do Guarita;RS;5854;Baixo
+4301875;Barra do Quaraí;RS;6491;Baixo
+4301909;Barra do Ribeiro;RS;4348;Médio
+4301925;Barra do Rio Azul;RS;8123;Alto
+4301800;Barracão;RS;3075;Alto
+4302006;Barros Cassal;RS;236;Alto
+4301651;Barão;RS;6748;Médio
+4301701;Barão de Cotegipe;RS;2508;Alto
+4301750;Barão do Triunfo;RS;9042;Baixo
+4302055;Benjamin Constant do Sul;RS;4099;Baixo
+4302105;Bento Gonçalves;RS;4838;Baixo
+4302154;Boa Vista das Missões;RS;615;Médio
+4302204;Boa Vista do Buricá;RS;1813;Baixo
+4302220;Boa Vista do Cadeado;RS;6094;Baixo
+4302238;Boa Vista do Incra;RS;5105;Baixo
+4302253;Boa Vista do Sul;RS;5040;Médio
+4302303;Bom Jesus;RS;8470;Alto
+4302352;Bom Princípio;RS;569;Alto
+4302378;Bom Progresso;RS;5128;Baixo
+4302402;Bom Retiro do Sul;RS;6127;Baixo
+4302451;Boqueirão do Leão;RS;1855;Alto
+4302501;Bossoroca;RS;5994;Médio
+4302584;Bozano;RS;2430;Baixo
+4302600;Braga;RS;8148;Médio
+4302659;Brochier;RS;5228;Baixo
+4302709;Butiá;RS;5731;Alto
+4302907;Cacequi;RS;8313;Alto
+4303004;Cachoeira do Sul;RS;6304;Baixo
+4303103;Cachoeirinha;RS;6885;Médio
+4303202;Cacique Doble;RS;5841;Baixo
+4303301;Caibaté;RS;4532;Baixo
+4303400;Caiçara;RS;1155;Alto
+4303509;Camaquã;RS;1398;Alto
+4303558;Camargo;RS;3623;Baixo
+4303608;Cambará do Sul;RS;6498;Baixo
+4303673;Campestre da Serra;RS;6571;Alto
+4303707;Campina das Missões;RS;2517;Médio
+4303806;Campinas do Sul;RS;2463;Alto
+4303905;Campo Bom;RS;1437;Baixo
+4304002;Campo Novo;RS;5179;Médio
+4304101;Campos Borges;RS;6060;Baixo
+4304200;Candelária;RS;9870;Médio
+4304358;Candiota;RS;9856;Médio
+4304408;Canela;RS;5687;Médio
+4304507;Canguçu;RS;3337;Baixo
+4304606;Canoas;RS;1151;Médio
+4304614;Canudos do Vale;RS;3557;Médio
+4304689;Capela de Santana;RS;4316;Médio
+4304697;Capitão;RS;3716;Baixo
+4304671;Capivari do Sul;RS;4433;Baixo
+4304622;Capão Bonito do Sul;RS;5233;Médio
+4304630;Capão da Canoa;RS;595;Alto
+4304655;Capão do Cipó;RS;7763;Alto
+4304663;Capão do Leão;RS;2375;Médio
+4304705;Carazinho;RS;6909;Alto
+4304713;Caraá;RS;797;Baixo
+4304804;Carlos Barbosa;RS;3454;Alto
+4304853;Carlos Gomes;RS;2036;Alto
+4304903;Casca;RS;7628;Baixo
+4304952;Caseiros;RS;1628;Alto
+4305009;Catuípe;RS;6573;Alto
+4305108;Caxias do Sul;RS;2685;Alto
+4302808;Caçapava do Sul;RS;9390;Médio
+4305116;Centenário;RS;3931;Alto
+4305124;Cerrito;RS;3018;Médio
+4305132;Cerro Branco;RS;2287;Alto
+4305157;Cerro Grande;RS;7705;Baixo
+4305173;Cerro Grande do Sul;RS;5925;Alto
+4305207;Cerro Largo;RS;2373;Baixo
+4305306;Chapada;RS;6410;Baixo
+4305355;Charqueadas;RS;2772;Alto
+4305371;Charrua;RS;6499;Alto
+4305405;Chiapetta;RS;8046;Médio
+4305447;Chuvisca;RS;9681;Alto
+4305439;Chuí;RS;8817;Baixo
+4305454;Cidreira;RS;1535;Médio
+4305504;Ciríaco;RS;8877;Médio
+4305587;Colinas;RS;9771;Baixo
+4305603;Colorado;RS;3507;Médio
+4305702;Condor;RS;7892;Médio
+4305801;Constantina;RS;9861;Alto
+4305835;Coqueiro Baixo;RS;1056;Baixo
+4305850;Coqueiros do Sul;RS;7407;Baixo
+4305871;Coronel Barros;RS;6092;Médio
+4305900;Coronel Bicaco;RS;2939;Baixo
+4305934;Coronel Pilar;RS;2813;Baixo
+4305959;Cotiporã;RS;8919;Baixo
+4305975;Coxilha;RS;179;Médio
+4306007;Crissiumal;RS;1729;Médio
+4306056;Cristal;RS;4243;Alto
+4306072;Cristal do Sul;RS;663;Alto
+4306106;Cruz Alta;RS;723;Baixo
+4306130;Cruzaltense;RS;9900;Baixo
+4306205;Cruzeiro do Sul;RS;1107;Médio
+4304309;Cândido Godói;RS;122;Baixo
+4306304;David Canabarro;RS;6731;Médio
+4306320;Derrubadas;RS;2601;Alto
+4306353;Dezesseis de Novembro;RS;9387;Alto
+4306379;Dilermando de Aguiar;RS;2783;Alto
+4306403;Dois Irmãos;RS;4157;Baixo
+4306429;Dois Irmãos das Missões;RS;6989;Médio
+4306452;Dois Lajeados;RS;8682;Médio
+4306502;Dom Feliciano;RS;8789;Alto
+4306601;Dom Pedrito;RS;3794;Alto
+4306551;Dom Pedro de Alcântara;RS;1862;Baixo
+4306700;Dona Francisca;RS;3520;Alto
+4306734;Doutor Maurício Cardoso;RS;2246;Alto
+4306759;Doutor Ricardo;RS;9803;Médio
+4306767;Eldorado do Sul;RS;7063;Alto
+4306809;Encantado;RS;5517;Baixo
+4306908;Encruzilhada do Sul;RS;7962;Médio
+4306924;Engenho Velho;RS;6401;Alto
+4306957;Entre Rios do Sul;RS;5088;Baixo
+4306932;Entre-Ijuís;RS;2587;Médio
+4306973;Erebango;RS;7152;Alto
+4307005;Erechim;RS;2829;Baixo
+4307054;Ernestina;RS;712;Médio
+4307203;Erval Grande;RS;3089;Baixo
+4307302;Erval Seco;RS;8826;Médio
+4307401;Esmeralda;RS;5339;Baixo
+4307450;Esperança do Sul;RS;5683;Médio
+4307500;Espumoso;RS;3939;Baixo
+4307559;Estação;RS;6513;Baixo
+4307708;Esteio;RS;4870;Alto
+4307807;Estrela;RS;8939;Alto
+4307815;Estrela Velha;RS;4864;Baixo
+4307609;Estância Velha;RS;5483;Médio
+4307831;Eugênio de Castro;RS;4519;Alto
+4307864;Fagundes Varela;RS;2012;Alto
+4307906;Farroupilha;RS;9475;Médio
+4308003;Faxinal do Soturno;RS;3191;Médio
+4308052;Faxinalzinho;RS;5997;Médio
+4308078;Fazenda Vilanova;RS;7280;Baixo
+4308102;Feliz;RS;2178;Médio
+4308201;Flores da Cunha;RS;1149;Médio
+4308250;Floriano Peixoto;RS;9348;Médio
+4308300;Fontoura Xavier;RS;2902;Médio
+4308409;Formigueiro;RS;9500;Alto
+4308433;Forquetinha;RS;6389;Médio
+4308458;Fortaleza dos Valos;RS;6820;Médio
+4308508;Frederico Westphalen;RS;1576;Baixo
+4308607;Garibaldi;RS;4931;Alto
+4308656;Garruchos;RS;9652;Médio
+4308706;Gaurama;RS;4079;Médio
+4308805;General Câmara;RS;8216;Baixo
+4308854;Gentil;RS;5817;Médio
+4308904;Getúlio Vargas;RS;8864;Alto
+4309001;Giruá;RS;7193;Baixo
+4309050;Glorinha;RS;9912;Baixo
+4309100;Gramado;RS;5825;Alto
+4309159;Gramado Xavier;RS;7940;Alto
+4309126;Gramado dos Loureiros;RS;8525;Alto
+4309209;Gravataí;RS;4651;Baixo
+4309258;Guabiju;RS;1802;Alto
+4309407;Guaporé;RS;7762;Alto
+4309506;Guarani das Missões;RS;335;Baixo
+4309308;Guaíba;RS;4572;Médio
+4309555;Harmonia;RS;2817;Alto
+4307104;Herval;RS;3539;Baixo
+4309571;Herveiras;RS;6362;Baixo
+4309605;Horizontina;RS;7871;Alto
+4309654;Hulha Negra;RS;4285;Alto
+4309704;Humaitá;RS;4478;Alto
+4309753;Ibarama;RS;7310;Médio
+4309803;Ibiaçá;RS;1360;Médio
+4309902;Ibiraiaras;RS;1205;Baixo
+4309951;Ibirapuitã;RS;201;Médio
+4310009;Ibirubá;RS;7145;Baixo
+4310108;Igrejinha;RS;766;Médio
+4310207;Ijuí;RS;8686;Médio
+4310306;Ilópolis;RS;4980;Médio
+4310330;Imbé;RS;661;Baixo
+4310363;Imigrante;RS;8933;Baixo
+4310405;Independência;RS;5184;Alto
+4310413;Inhacorá;RS;5750;Alto
+4310462;Ipiranga do Sul;RS;9817;Alto
+4310439;Ipê;RS;5803;Médio
+4310504;Iraí;RS;5940;Alto
+4310538;Itaara;RS;7653;Médio
+4310553;Itacurubi;RS;3026;Alto
+4310579;Itapuca;RS;313;Baixo
+4310603;Itaqui;RS;2590;Alto
+4310652;Itati;RS;7955;Baixo
+4310702;Itatiba do Sul;RS;5417;Médio
+4310751;Ivorá;RS;8046;Médio
+4310801;Ivoti;RS;9753;Baixo
+4310850;Jaboticaba;RS;9429;Médio
+4310876;Jacuizinho;RS;3251;Alto
+4310900;Jacutinga;RS;4264;Baixo
+4311106;Jaguari;RS;3021;Médio
+4311007;Jaguarão;RS;9937;Baixo
+4311122;Jaquirana;RS;3949;Alto
+4311130;Jari;RS;1915;Alto
+4311155;Jóia;RS;9688;Baixo
+4311205;Júlio de Castilhos;RS;6499;Médio
+4311239;Lagoa Bonita do Sul;RS;7484;Alto
+4311304;Lagoa Vermelha;RS;742;Baixo
+4311270;Lagoa dos Três Cantos;RS;3320;Médio
+4311254;Lagoão;RS;1860;Baixo
+4311403;Lajeado;RS;3319;Médio
+4311429;Lajeado do Bugre;RS;7106;Médio
+4311502;Lavras do Sul;RS;9020;Alto
+4311601;Liberato Salzano;RS;3665;Baixo
+4311627;Lindolfo Collor;RS;5251;Médio
+4311643;Linha Nova;RS;1577;Alto
+4311700;Machadinho;RS;3780;Médio
+4311734;Mampituba;RS;5997;Médio
+4311759;Manoel Viana;RS;9390;Alto
+4311775;Maquiné;RS;7435;Baixo
+4311791;Maratá;RS;3677;Médio
+4311809;Marau;RS;3632;Baixo
+4311908;Marcelino Ramos;RS;7840;Baixo
+4311981;Mariana Pimentel;RS;9339;Baixo
+4312005;Mariano Moro;RS;5027;Baixo
+4312054;Marques de Souza;RS;849;Baixo
+4312104;Mata;RS;3066;Baixo
+4312138;Mato Castelhano;RS;2061;Médio
+4312153;Mato Leitão;RS;1283;Médio
+4312179;Mato Queimado;RS;3674;Baixo
+4312203;Maximiliano de Almeida;RS;1857;Médio
+4311718;Maçambará;RS;4753;Médio
+4312252;Minas do Leão;RS;5324;Baixo
+4312302;Miraguaí;RS;5496;Médio
+4312351;Montauri;RS;5893;Baixo
+4312377;Monte Alegre dos Campos;RS;769;Baixo
+4312385;Monte Belo do Sul;RS;4980;Alto
+4312401;Montenegro;RS;7864;Alto
+4312427;Mormaço;RS;2654;Alto
+4312443;Morrinhos do Sul;RS;7079;Alto
+4312450;Morro Redondo;RS;8984;Médio
+4312476;Morro Reuter;RS;2720;Médio
+4312500;Mostardas;RS;6339;Alto
+4312617;Muitos Capões;RS;6031;Baixo
+4312625;Muliterno;RS;7470;Alto
+4312609;Muçum;RS;9007;Baixo
+4312674;Nicolau Vergueiro;RS;4146;Baixo
+4312708;Nonoai;RS;9457;Baixo
+4312757;Nova Alvorada;RS;681;Baixo
+4312807;Nova Araçá;RS;4446;Baixo
+4312906;Nova Bassano;RS;5706;Baixo
+4312955;Nova Boa Vista;RS;4971;Médio
+4313003;Nova Bréscia;RS;5794;Alto
+4313011;Nova Candelária;RS;9682;Alto
+4313037;Nova Esperança do Sul;RS;1428;Baixo
+4313060;Nova Hartz;RS;7267;Alto
+4313102;Nova Palma;RS;9818;Baixo
+4313201;Nova Petrópolis;RS;9558;Baixo
+4313300;Nova Prata;RS;9427;Médio
+4313086;Nova Pádua;RS;8841;Alto
+4313334;Nova Ramada;RS;6968;Baixo
+4313359;Nova Roma do Sul;RS;5572;Baixo
+4313375;Nova Santa Rita;RS;9783;Baixo
+4313490;Novo Barreiro;RS;6830;Médio
+4313391;Novo Cabrais;RS;1388;Baixo
+4313409;Novo Hamburgo;RS;1964;Médio
+4313425;Novo Machado;RS;9716;Médio
+4313441;Novo Tiradentes;RS;4771;Alto
+4313466;Novo Xingu;RS;7584;Médio
+4312658;Não-Me-Toque;RS;5360;Baixo
+4313508;Osório;RS;516;Alto
+4313607;Paim Filho;RS;5315;Médio
+4313656;Palmares do Sul;RS;8299;Baixo
+4313706;Palmeira das Missões;RS;1976;Baixo
+4313805;Palmitinho;RS;2300;Alto
+4313904;Panambi;RS;3599;Alto
+4313953;Pantano Grande;RS;2141;Médio
+4314001;Paraí;RS;109;Baixo
+4314027;Paraíso do Sul;RS;2490;Médio
+4314035;Pareci Novo;RS;5223;Alto
+4314050;Parobé;RS;5772;Médio
+4314068;Passa Sete;RS;2998;Baixo
+4314100;Passo Fundo;RS;9586;Alto
+4314076;Passo do Sobrado;RS;8185;Médio
+4314134;Paulo Bento;RS;5895;Médio
+4314159;Paverama;RS;4457;Médio
+4314175;Pedras Altas;RS;6776;Alto
+4314209;Pedro Osório;RS;846;Baixo
+4314308;Pejuçara;RS;5024;Baixo
+4314407;Pelotas;RS;914;Baixo
+4314423;Picada Café;RS;3949;Alto
+4314456;Pinhal;RS;3221;Médio
+4314472;Pinhal Grande;RS;3010;Baixo
+4314464;Pinhal da Serra;RS;4362;Médio
+4314498;Pinheirinho do Vale;RS;8176;Baixo
+4314506;Pinheiro Machado;RS;2582;Baixo
+4314548;Pinto Bandeira;RS;7417;Alto
+4314555;Pirapó;RS;7348;Baixo
+4314605;Piratini;RS;483;Médio
+4314704;Planalto;RS;4034;Baixo
+4314787;Ponte Preta;RS;7203;Baixo
+4314779;Pontão;RS;2960;Alto
+4314902;Porto Alegre;RS;6672;Médio
+4315008;Porto Lucena;RS;6159;Baixo
+4315057;Porto Mauá;RS;4744;Baixo
+4315073;Porto Vera Cruz;RS;6336;Médio
+4315107;Porto Xavier;RS;194;Médio
+4314803;Portão;RS;6574;Alto
+4315131;Pouso Novo;RS;3896;Baixo
+4314753;Poço das Antas;RS;1745;Alto
+4315149;Presidente Lucena;RS;2534;Médio
+4315156;Progresso;RS;4574;Baixo
+4315172;Protásio Alves;RS;7194;Médio
+4315206;Putinga;RS;3674;Alto
+4315305;Quaraí;RS;8555;Médio
+4315313;Quatro Irmãos;RS;6935;Alto
+4315321;Quevedos;RS;6340;Alto
+4315354;Quinze de Novembro;RS;9160;Alto
+4315404;Redentora;RS;5094;Médio
+4315453;Relvado;RS;7746;Baixo
+4315503;Restinga Sêca;RS;2985;Baixo
+4315602;Rio Grande;RS;1167;Baixo
+4315701;Rio Pardo;RS;7228;Alto
+4315552;Rio dos Índios;RS;9227;Alto
+4315750;Riozinho;RS;332;Médio
+4315800;Roca Sales;RS;3950;Baixo
+4315909;Rodeio Bonito;RS;5362;Médio
+4315958;Rolador;RS;7668;Baixo
+4316006;Rolante;RS;1604;Baixo
+4316105;Ronda Alta;RS;4552;Baixo
+4316204;Rondinha;RS;7752;Alto
+4316303;Roque Gonzales;RS;8605;Alto
+4316402;Rosário do Sul;RS;1109;Médio
+4316428;Sagrada Família;RS;6156;Médio
+4316436;Saldanha Marinho;RS;7546;Alto
+4316451;Salto do Jacuí;RS;8399;Médio
+4316477;Salvador das Missões;RS;8133;Médio
+4316501;Salvador do Sul;RS;4742;Médio
+4316600;Sananduva;RS;9979;Baixo
+4317103;Sant'Ana do Livramento;RS;9536;Médio
+4316709;Santa Bárbara do Sul;RS;5907;Médio
+4316733;Santa Cecília do Sul;RS;7507;Alto
+4316758;Santa Clara do Sul;RS;1245;Alto
+4316808;Santa Cruz do Sul;RS;784;Baixo
+4316972;Santa Margarida do Sul;RS;5533;Alto
+4316907;Santa Maria;RS;4784;Médio
+4316956;Santa Maria do Herval;RS;2743;Alto
+4317202;Santa Rosa;RS;679;Médio
+4317251;Santa Tereza;RS;4642;Alto
+4317301;Santa Vitória do Palmar;RS;8016;Baixo
+4317004;Santana da Boa Vista;RS;4056;Médio
+4317400;Santiago;RS;8481;Baixo
+4317608;Santo Antônio da Patrulha;RS;1855;Médio
+4317707;Santo Antônio das Missões;RS;1145;Alto
+4317558;Santo Antônio do Palma;RS;3367;Médio
+4317756;Santo Antônio do Planalto;RS;4999;Médio
+4317806;Santo Augusto;RS;2134;Baixo
+4317905;Santo Cristo;RS;9495;Alto
+4317954;Santo Expedito do Sul;RS;2923;Baixo
+4317509;Santo Ângelo;RS;2788;Médio
+4319901;Sapiranga;RS;7061;Alto
+4320008;Sapucaia do Sul;RS;6830;Baixo
+4320107;Sarandi;RS;8465;Baixo
+4320206;Seberi;RS;9090;Médio
+4320230;Sede Nova;RS;5184;Médio
+4320263;Segredo;RS;8831;Baixo
+4320305;Selbach;RS;7629;Baixo
+4320321;Senador Salgado Filho;RS;6286;Alto
+4320354;Sentinela do Sul;RS;9707;Baixo
+4320404;Serafina Corrêa;RS;9337;Médio
+4320503;Sertão;RS;4009;Alto
+4320552;Sertão Santana;RS;6920;Baixo
+4320578;Sete de Setembro;RS;3317;Médio
+4320602;Severiano de Almeida;RS;6864;Alto
+4320651;Silveira Martins;RS;9019;Alto
+4320677;Sinimbu;RS;1590;Baixo
+4320701;Sobradinho;RS;4657;Médio
+4320800;Soledade;RS;3828;Alto
+4318002;São Borja;RS;6910;Alto
+4318051;São Domingos do Sul;RS;9965;Médio
+4318101;São Francisco de Assis;RS;8974;Médio
+4318200;São Francisco de Paula;RS;4142;Alto
+4318309;São Gabriel;RS;6556;Alto
+4318408;São Jerônimo;RS;3361;Médio
+4318440;São Jorge;RS;7931;Médio
+4318457;São José das Missões;RS;3380;Médio
+4318465;São José do Herval;RS;7470;Baixo
+4318481;São José do Hortêncio;RS;2537;Alto
+4318499;São José do Inhacorá;RS;4083;Médio
+4318507;São José do Norte;RS;883;Alto
+4318606;São José do Ouro;RS;1139;Baixo
+4318614;São José do Sul;RS;5756;Alto
+4318622;São José dos Ausentes;RS;7863;Médio
+4318424;São João da Urtiga;RS;9238;Baixo
+4318432;São João do Polêsine;RS;9249;Alto
+4318705;São Leopoldo;RS;9215;Baixo
+4318804;São Lourenço do Sul;RS;1200;Alto
+4318903;São Luiz Gonzaga;RS;8928;Médio
+4319000;São Marcos;RS;345;Baixo
+4319109;São Martinho;RS;8462;Médio
+4319125;São Martinho da Serra;RS;8400;Alto
+4319158;São Miguel das Missões;RS;9078;Baixo
+4319208;São Nicolau;RS;1555;Médio
+4319307;São Paulo das Missões;RS;9573;Alto
+4319356;São Pedro da Serra;RS;796;Médio
+4319364;São Pedro das Missões;RS;9296;Baixo
+4319372;São Pedro do Butiá;RS;516;Médio
+4319406;São Pedro do Sul;RS;4638;Alto
+4319505;São Sebastião do Caí;RS;477;Alto
+4319604;São Sepé;RS;7154;Alto
+4319703;São Valentim;RS;7889;Alto
+4319711;São Valentim do Sul;RS;436;Alto
+4319737;São Valério do Sul;RS;6596;Baixo
+4319752;São Vendelino;RS;6114;Médio
+4319802;São Vicente do Sul;RS;9089;Alto
+4320453;Sério;RS;2216;Alto
+4320859;Tabaí;RS;210;Alto
+4320909;Tapejara;RS;1942;Alto
+4321006;Tapera;RS;2864;Baixo
+4321105;Tapes;RS;2654;Baixo
+4321204;Taquara;RS;2825;Alto
+4321303;Taquari;RS;205;Baixo
+4321329;Taquaruçu do Sul;RS;7781;Baixo
+4321352;Tavares;RS;407;Médio
+4321402;Tenente Portela;RS;6278;Médio
+4321436;Terra de Areia;RS;8338;Baixo
+4321451;Teutônia;RS;2901;Médio
+4321469;Tio Hugo;RS;136;Médio
+4321477;Tiradentes do Sul;RS;8201;Médio
+4321493;Toropi;RS;2519;Médio
+4321501;Torres;RS;8217;Médio
+4321600;Tramandaí;RS;857;Alto
+4321626;Travesseiro;RS;6024;Médio
+4321956;Trindade do Sul;RS;6380;Médio
+4322004;Triunfo;RS;9816;Médio
+4321634;Três Arroios;RS;6595;Alto
+4321667;Três Cachoeiras;RS;7531;Médio
+4321709;Três Coroas;RS;3903;Baixo
+4321832;Três Forquilhas;RS;2052;Médio
+4321857;Três Palmeiras;RS;7900;Baixo
+4321907;Três Passos;RS;3569;Baixo
+4321808;Três de Maio;RS;5293;Alto
+4322103;Tucunduva;RS;3000;Alto
+4322152;Tunas;RS;8208;Médio
+4322186;Tupanci do Sul;RS;804;Baixo
+4322202;Tupanciretã;RS;9053;Alto
+4322251;Tupandi;RS;1973;Médio
+4322301;Tuparendi;RS;550;Alto
+4322327;Turuçu;RS;8887;Alto
+4322343;Ubiretama;RS;6395;Alto
+4322376;Unistalda;RS;729;Alto
+4322350;União da Serra;RS;3295;Alto
+4322400;Uruguaiana;RS;9028;Médio
+4322509;Vacaria;RS;2936;Baixo
+4322541;Vale Real;RS;4268;Baixo
+4322525;Vale Verde;RS;855;Baixo
+4322533;Vale do Sol;RS;9817;Baixo
+4322558;Vanini;RS;4153;Médio
+4322608;Venâncio Aires;RS;6183;Médio
+4322707;Vera Cruz;RS;3679;Baixo
+4322806;Veranópolis;RS;9092;Médio
+4322855;Vespasiano Corrêa;RS;9521;Alto
+4322905;Viadutos;RS;1409;Médio
+4323002;Viamão;RS;6046;Alto
+4323101;Vicente Dutra;RS;8797;Alto
+4323200;Victor Graeff;RS;6926;Baixo
+4323309;Vila Flores;RS;1715;Alto
+4323358;Vila Lângaro;RS;1392;Médio
+4323408;Vila Maria;RS;1250;Médio
+4323457;Vila Nova do Sul;RS;9378;Baixo
+4323507;Vista Alegre;RS;9594;Alto
+4323606;Vista Alegre do Prata;RS;5010;Médio
+4323705;Vista Gaúcha;RS;163;Médio
+4323754;Vitória das Missões;RS;2442;Baixo
+4323770;Westfália;RS;5972;Médio
+4323804;Xangri-lá;RS;6292;Baixo
+4300059;Água Santa;RS;3803;Médio
+4301552;Áurea;RS;9783;Alto
+4200051;Abdon Batista;SC;1976;Médio
+4200101;Abelardo Luz;SC;2450;Médio
+4200200;Agrolândia;SC;399;Alto
+4200309;Agronômica;SC;6344;Médio
+4200705;Alfredo Wagner;SC;7246;Médio
+4200754;Alto Bela Vista;SC;3475;Médio
+4200804;Anchieta;SC;1230;Médio
+4200903;Angelina;SC;3912;Médio
+4201000;Anita Garibaldi;SC;874;Baixo
+4201109;Anitápolis;SC;334;Alto
+4201208;Antônio Carlos;SC;6103;Médio
+4201257;Apiúna;SC;1658;Médio
+4201273;Arabutã;SC;2927;Médio
+4201307;Araquari;SC;290;Baixo
+4201406;Araranguá;SC;8041;Médio
+4201505;Armazém;SC;6292;Médio
+4201604;Arroio Trinta;SC;3532;Baixo
+4201653;Arvoredo;SC;6370;Alto
+4201703;Ascurra;SC;292;Baixo
+4201802;Atalanta;SC;9241;Alto
+4201901;Aurora;SC;7277;Baixo
+4201950;Balneário Arroio do Silva;SC;3568;Alto
+4202057;Balneário Barra do Sul;SC;5589;Médio
+4202008;Balneário Camboriú;SC;191;Alto
+4202073;Balneário Gaivota;SC;8655;Alto
+4212809;Balneário Piçarras;SC;1335;Alto
+4220000;Balneário Rincão;SC;1515;Médio
+4202081;Bandeirante;SC;9059;Alto
+4202099;Barra Bonita;SC;1180;Alto
+4202107;Barra Velha;SC;1196;Médio
+4202131;Bela Vista do Toldo;SC;6743;Baixo
+4202156;Belmonte;SC;5514;Médio
+4202206;Benedito Novo;SC;5663;Baixo
+4202305;Biguaçu;SC;4426;Baixo
+4202404;Blumenau;SC;9774;Baixo
+4202438;Bocaina do Sul;SC;5013;Médio
+4202503;Bom Jardim da Serra;SC;7111;Médio
+4202537;Bom Jesus;SC;2826;Médio
+4202578;Bom Jesus do Oeste;SC;284;Baixo
+4202602;Bom Retiro;SC;5043;Médio
+4202453;Bombinhas;SC;8513;Baixo
+4202701;Botuverá;SC;7483;Médio
+4202800;Braço do Norte;SC;3771;Alto
+4202859;Braço do Trombudo;SC;2146;Baixo
+4202875;Brunópolis;SC;4075;Alto
+4202909;Brusque;SC;3661;Alto
+4203105;Caibi;SC;4641;Médio
+4203154;Calmon;SC;1297;Alto
+4203204;Camboriú;SC;4927;Alto
+4203303;Campo Alegre;SC;4246;Baixo
+4203402;Campo Belo do Sul;SC;5555;Alto
+4203501;Campo Erê;SC;8791;Alto
+4203600;Campos Novos;SC;8452;Baixo
+4203709;Canelinha;SC;6338;Médio
+4203808;Canoinhas;SC;6300;Alto
+4203907;Capinzal;SC;476;Baixo
+4203956;Capivari de Baixo;SC;2047;Baixo
+4203253;Capão Alto;SC;3605;Baixo
+4204004;Catanduvas;SC;7581;Alto
+4204103;Caxambu do Sul;SC;9459;Médio
+4203006;Caçador;SC;5961;Médio
+4204152;Celso Ramos;SC;8781;Médio
+4204178;Cerro Negro;SC;5492;Alto
+4204194;Chapadão do Lageado;SC;3753;Alto
+4204202;Chapecó;SC;6431;Baixo
+4204251;Cocal do Sul;SC;2802;Médio
+4204301;Concórdia;SC;7748;Baixo
+4204350;Cordilheira Alta;SC;8728;Alto
+4204400;Coronel Freitas;SC;5935;Baixo
+4204459;Coronel Martins;SC;6679;Baixo
+4204558;Correia Pinto;SC;6361;Alto
+4204509;Corupá;SC;8638;Alto
+4204608;Criciúma;SC;4689;Médio
+4204707;Cunha Porã;SC;5222;Médio
+4204756;Cunhataí;SC;1859;Médio
+4204806;Curitibanos;SC;7806;Alto
+4204905;Descanso;SC;4197;Alto
+4205001;Dionísio Cerqueira;SC;5008;Baixo
+4205100;Dona Emma;SC;8161;Alto
+4205159;Doutor Pedrinho;SC;1477;Baixo
+4205175;Entre Rios;SC;7987;Médio
+4205191;Ermo;SC;5289;Médio
+4205209;Erval Velho;SC;638;Médio
+4205308;Faxinal dos Guedes;SC;9409;Alto
+4205357;Flor do Sertão;SC;1359;Médio
+4205407;Florianópolis;SC;4006;Baixo
+4205431;Formosa do Sul;SC;6929;Baixo
+4205456;Forquilhinha;SC;1789;Baixo
+4205506;Fraiburgo;SC;1502;Alto
+4205555;Frei Rogério;SC;5727;Baixo
+4205605;Galvão;SC;1494;Alto
+4205704;Garopaba;SC;3320;Baixo
+4205803;Garuva;SC;8795;Alto
+4205902;Gaspar;SC;748;Alto
+4206009;Governador Celso Ramos;SC;5671;Alto
+4206207;Gravatal;SC;5151;Baixo
+4206108;Grão-Pará;SC;775;Médio
+4206306;Guabiruba;SC;9404;Médio
+4206405;Guaraciaba;SC;6421;Médio
+4206504;Guaramirim;SC;4283;Médio
+4206603;Guarujá do Sul;SC;5929;Alto
+4206652;Guatambú;SC;4819;Alto
+4206702;Herval d'Oeste;SC;6820;Baixo
+4206751;Ibiam;SC;7323;Alto
+4206801;Ibicaré;SC;3457;Alto
+4206900;Ibirama;SC;6142;Alto
+4207106;Ilhota;SC;2285;Médio
+4207205;Imaruí;SC;5669;Baixo
+4207304;Imbituba;SC;6420;Alto
+4207403;Imbuia;SC;3886;Médio
+4207502;Indaial;SC;4546;Médio
+4207577;Iomerê;SC;6411;Baixo
+4207601;Ipira;SC;1866;Baixo
+4207650;Iporã do Oeste;SC;1024;Alto
+4207684;Ipuaçu;SC;9876;Alto
+4207700;Ipumirim;SC;2206;Médio
+4207759;Iraceminha;SC;3206;Médio
+4207809;Irani;SC;2605;Alto
+4207858;Irati;SC;7030;Baixo
+4207908;Irineópolis;SC;4494;Médio
+4208104;Itaiópolis;SC;7231;Baixo
+4208203;Itajaí;SC;9715;Baixo
+4208302;Itapema;SC;2464;Baixo
+4208401;Itapiranga;SC;7894;Médio
+4208450;Itapoá;SC;3457;Médio
+4208500;Ituporanga;SC;4355;Alto
+4208005;Itá;SC;416;Médio
+4207007;Içara;SC;1798;Alto
+4208609;Jaborá;SC;8758;Médio
+4208708;Jacinto Machado;SC;1075;Baixo
+4208807;Jaguaruna;SC;9963;Alto
+4208906;Jaraguá do Sul;SC;2017;Médio
+4208955;Jardinópolis;SC;1508;Médio
+4209003;Joaçaba;SC;802;Médio
+4209102;Joinville;SC;107;Médio
+4209151;José Boiteux;SC;2418;Médio
+4209177;Jupiá;SC;3607;Médio
+4209201;Lacerdópolis;SC;3797;Baixo
+4209300;Lages;SC;3009;Alto
+4209409;Laguna;SC;6271;Médio
+4209458;Lajeado Grande;SC;8776;Baixo
+4209508;Laurentino;SC;5381;Alto
+4209607;Lauro Müller;SC;6501;Baixo
+4209706;Lebon Régis;SC;3996;Baixo
+4209805;Leoberto Leal;SC;6086;Baixo
+4209854;Lindóia do Sul;SC;9327;Baixo
+4209904;Lontras;SC;4266;Baixo
+4210001;Luiz Alves;SC;4655;Baixo
+4210035;Luzerna;SC;482;Alto
+4210050;Macieira;SC;7146;Alto
+4210100;Mafra;SC;1924;Alto
+4210209;Major Gercino;SC;4052;Alto
+4210308;Major Vieira;SC;9573;Alto
+4210407;Maracajá;SC;8103;Alto
+4210506;Maravilha;SC;9845;Médio
+4210555;Marema;SC;7712;Alto
+4210605;Massaranduba;SC;7207;Médio
+4210704;Matos Costa;SC;641;Baixo
+4210803;Meleiro;SC;6683;Alto
+4210852;Mirim Doce;SC;6851;Alto
+4210902;Modelo;SC;2382;Baixo
+4211009;Mondaí;SC;9307;Médio
+4211058;Monte Carlo;SC;5362;Baixo
+4211108;Monte Castelo;SC;2884;Alto
+4211256;Morro Grande;SC;3645;Baixo
+4211207;Morro da Fumaça;SC;1141;Alto
+4211306;Navegantes;SC;8112;Médio
+4211405;Nova Erechim;SC;2978;Médio
+4211454;Nova Itaberaba;SC;1052;Médio
+4211504;Nova Trento;SC;833;Médio
+4211603;Nova Veneza;SC;7556;Médio
+4211652;Novo Horizonte;SC;3265;Baixo
+4211702;Orleans;SC;7514;Baixo
+4211751;Otacílio Costa;SC;1072;Médio
+4211801;Ouro;SC;6905;Médio
+4211850;Ouro Verde;SC;100;Baixo
+4211876;Paial;SC;5920;Médio
+4211892;Painel;SC;5146;Baixo
+4211900;Palhoça;SC;5035;Baixo
+4212007;Palma Sola;SC;4450;Alto
+4212056;Palmeira;SC;2540;Médio
+4212106;Palmitos;SC;9657;Médio
+4212205;Papanduva;SC;4917;Médio
+4212239;Paraíso;SC;4299;Baixo
+4212254;Passo de Torres;SC;9758;Baixo
+4212270;Passos Maia;SC;6975;Alto
+4212304;Paulo Lopes;SC;6029;Alto
+4212403;Pedras Grandes;SC;9455;Alto
+4212502;Penha;SC;3062;Alto
+4212601;Peritiba;SC;1029;Baixo
+4212650;Pescaria Brava;SC;4939;Médio
+4212700;Petrolândia;SC;2231;Médio
+4212908;Pinhalzinho;SC;7311;Alto
+4213005;Pinheiro Preto;SC;6649;Alto
+4213104;Piratuba;SC;6499;Médio
+4213153;Planalto Alegre;SC;2077;Médio
+4213203;Pomerode;SC;7062;Alto
+4213302;Ponte Alta;SC;6733;Alto
+4213351;Ponte Alta do Norte;SC;4267;Médio
+4213401;Ponte Serrada;SC;5797;Médio
+4213500;Porto Belo;SC;9382;Alto
+4213609;Porto União;SC;1151;Baixo
+4213708;Pouso Redondo;SC;7873;Alto
+4213807;Praia Grande;SC;6774;Baixo
+4213906;Presidente Castello Branco;SC;2013;Alto
+4214003;Presidente Getúlio;SC;4012;Alto
+4214102;Presidente Nereu;SC;3131;Alto
+4214151;Princesa;SC;7775;Médio
+4214201;Quilombo;SC;2981;Baixo
+4214300;Rancho Queimado;SC;4690;Alto
+4214904;Rio Fortuna;SC;9603;Baixo
+4215000;Rio Negrinho;SC;6106;Médio
+4215059;Rio Rufino;SC;1860;Baixo
+4214409;Rio das Antas;SC;9016;Médio
+4214508;Rio do Campo;SC;335;Médio
+4214607;Rio do Oeste;SC;1441;Médio
+4214805;Rio do Sul;SC;7415;Baixo
+4214706;Rio dos Cedros;SC;1218;Alto
+4215075;Riqueza;SC;3275;Médio
+4215109;Rodeio;SC;6567;Médio
+4215208;Romelândia;SC;8397;Médio
+4215307;Salete;SC;9031;Baixo
+4215356;Saltinho;SC;229;Médio
+4215406;Salto Veloso;SC;735;Médio
+4215455;Sangão;SC;6909;Baixo
+4215505;Santa Cecília;SC;5720;Alto
+4215554;Santa Helena;SC;7118;Médio
+4215604;Santa Rosa de Lima;SC;2415;Médio
+4215653;Santa Rosa do Sul;SC;7749;Baixo
+4215679;Santa Terezinha;SC;7970;Médio
+4215687;Santa Terezinha do Progresso;SC;6317;Médio
+4215695;Santiago do Sul;SC;7516;Médio
+4215703;Santo Amaro da Imperatriz;SC;720;Médio
+4217303;Saudades;SC;4826;Alto
+4217402;Schroeder;SC;7999;Médio
+4217501;Seara;SC;8121;Alto
+4217550;Serra Alta;SC;7583;Médio
+4217600;Siderópolis;SC;795;Baixo
+4217709;Sombrio;SC;2453;Alto
+4217758;Sul Brasil;SC;7912;Médio
+4215802;São Bento do Sul;SC;7679;Baixo
+4215752;São Bernardino;SC;283;Baixo
+4215901;São Bonifácio;SC;1612;Alto
+4216008;São Carlos;SC;6015;Alto
+4216057;São Cristóvão do Sul;SC;9335;Médio
+4216107;São Domingos;SC;6890;Alto
+4216206;São Francisco do Sul;SC;6004;Alto
+4216503;São Joaquim;SC;2445;Baixo
+4216602;São José;SC;4283;Alto
+4216701;São José do Cedro;SC;5975;Médio
+4216800;São José do Cerrito;SC;6773;Médio
+4216305;São João Batista;SC;9936;Médio
+4216354;São João do Itaperiú;SC;3934;Alto
+4216255;São João do Oeste;SC;3693;Baixo
+4216404;São João do Sul;SC;2143;Baixo
+4216909;São Lourenço do Oeste;SC;1432;Médio
+4217006;São Ludgero;SC;4771;Médio
+4217105;São Martinho;SC;877;Alto
+4217154;São Miguel da Boa Vista;SC;2805;Médio
+4217204;São Miguel do Oeste;SC;436;Médio
+4217253;São Pedro de Alcântara;SC;931;Alto
+4217808;Taió;SC;9914;Alto
+4217907;Tangará;SC;2969;Baixo
+4217956;Tigrinhos;SC;1659;Baixo
+4218004;Tijucas;SC;1625;Alto
+4218103;Timbé do Sul;SC;1285;Baixo
+4218202;Timbó;SC;9060;Médio
+4218251;Timbó Grande;SC;7141;Alto
+4218350;Treviso;SC;7389;Baixo
+4218509;Treze Tílias;SC;6186;Baixo
+4218400;Treze de Maio;SC;6266;Médio
+4218608;Trombudo Central;SC;2572;Baixo
+4218301;Três Barras;SC;2170;Baixo
+4218707;Tubarão;SC;8232;Médio
+4218756;Tunápolis;SC;818;Baixo
+4218806;Turvo;SC;944;Alto
+4218855;União do Oeste;SC;7850;Baixo
+4218905;Urubici;SC;3574;Baixo
+4218954;Urupema;SC;9119;Alto
+4219002;Urussanga;SC;5996;Alto
+4219150;Vargem;SC;6523;Alto
+4219176;Vargem Bonita;SC;4451;Médio
+4219101;Vargeão;SC;1316;Baixo
+4219200;Vidal Ramos;SC;7094;Médio
+4219309;Videira;SC;7282;Alto
+4219358;Vitor Meireles;SC;6430;Baixo
+4219408;Witmarsum;SC;1416;Baixo
+4219507;Xanxerê;SC;4164;Baixo
+4219606;Xavantina;SC;2915;Alto
+4219705;Xaxim;SC;3771;Baixo
+4219853;Zortéa;SC;1178;Alto
+4200408;Água Doce;SC;7576;Alto
+4200556;Águas Frias;SC;3497;Alto
+4200606;Águas Mornas;SC;9838;Médio
+4200507;Águas de Chapecó;SC;8224;Baixo
+2800100;Amparo do São Francisco;SE;3208;Alto
+2800209;Aquidabã;SE;6025;Médio
+2800308;Aracaju;SE;8734;Médio
+2800407;Arauá;SE;8929;Médio
+2800506;Areia Branca;SE;3504;Baixo
+2800605;Barra dos Coqueiros;SE;4027;Médio
+2800670;Boquim;SE;2428;Alto
+2800704;Brejo Grande;SE;1054;Médio
+2801009;Campo do Brito;SE;3027;Alto
+2801108;Canhoba;SE;1845;Médio
+2801207;Canindé de São Francisco;SE;463;Baixo
+2801306;Capela;SE;6574;Médio
+2801405;Carira;SE;5729;Alto
+2801504;Carmópolis;SE;3112;Alto
+2801603;Cedro de São João;SE;3360;Médio
+2801702;Cristinápolis;SE;3991;Baixo
+2801900;Cumbe;SE;3321;Médio
+2802007;Divina Pastora;SE;316;Médio
+2802106;Estância;SE;5294;Médio
+2802205;Feira Nova;SE;1524;Alto
+2802304;Frei Paulo;SE;6782;Baixo
+2802403;Gararu;SE;3296;Alto
+2802502;General Maynard;SE;8933;Baixo
+2802601;Graccho Cardoso;SE;2899;Médio
+2802700;Ilha das Flores;SE;6859;Médio
+2802809;Indiaroba;SE;4623;Alto
+2802908;Itabaiana;SE;4421;Médio
+2803005;Itabaianinha;SE;4074;Médio
+2803104;Itabi;SE;4696;Baixo
+2803203;Itaporanga d'Ajuda;SE;2659;Baixo
+2803302;Japaratuba;SE;1833;Médio
+2803401;Japoatã;SE;4752;Médio
+2803500;Lagarto;SE;2051;Baixo
+2803609;Laranjeiras;SE;5934;Médio
+2803708;Macambira;SE;6647;Baixo
+2803807;Malhada dos Bois;SE;6628;Alto
+2803906;Malhador;SE;701;Baixo
+2804003;Maruim;SE;8000;Alto
+2804102;Moita Bonita;SE;4883;Baixo
+2804201;Monte Alegre de Sergipe;SE;4322;Médio
+2804300;Muribeca;SE;468;Alto
+2804409;Neópolis;SE;1578;Alto
+2804458;Nossa Senhora Aparecida;SE;7381;Médio
+2804508;Nossa Senhora da Glória;SE;5009;Médio
+2804607;Nossa Senhora das Dores;SE;5628;Médio
+2804706;Nossa Senhora de Lourdes;SE;5235;Baixo
+2804805;Nossa Senhora do Socorro;SE;9077;Baixo
+2804904;Pacatuba;SE;3251;Baixo
+2805000;Pedra Mole;SE;7710;Médio
+2805109;Pedrinhas;SE;6830;Alto
+2805208;Pinhão;SE;6466;Alto
+2805307;Pirambu;SE;883;Médio
+2805604;Porto da Folha;SE;5754;Alto
+2805406;Poço Redondo;SE;4188;Alto
+2805505;Poço Verde;SE;6048;Alto
+2805703;Propriá;SE;3306;Alto
+2805901;Riachuelo;SE;8149;Médio
+2805802;Riachão do Dantas;SE;3608;Alto
+2806008;Ribeirópolis;SE;4490;Alto
+2806107;Rosário do Catete;SE;5305;Médio
+2806206;Salgado;SE;3775;Médio
+2806305;Santa Luzia do Itanhy;SE;889;Médio
+2806503;Santa Rosa de Lima;SE;4574;Médio
+2806404;Santana do São Francisco;SE;3965;Alto
+2806602;Santo Amaro das Brotas;SE;3057;Médio
+2807105;Simão Dias;SE;8266;Médio
+2807204;Siriri;SE;7417;Baixo
+2806701;São Cristóvão;SE;2112;Médio
+2806800;São Domingos;SE;1829;Médio
+2806909;São Francisco;SE;2431;Baixo
+2807006;São Miguel do Aleixo;SE;8886;Alto
+2807303;Telha;SE;8293;Médio
+2807402;Tobias Barreto;SE;3859;Alto
+2807501;Tomar do Geru;SE;1450;Alto
+2807600;Umbaúba;SE;5371;Alto
+3500105;Adamantina;SP;8693;Médio
+3500204;Adolfo;SP;3513;Alto
+3500303;Aguaí;SP;9253;Baixo
+3500709;Agudos;SP;1994;Médio
+3500758;Alambari;SP;5120;Baixo
+3500808;Alfredo Marcondes;SP;6031;Baixo
+3500907;Altair;SP;7349;Alto
+3501004;Altinópolis;SP;4598;Médio
+3501103;Alto Alegre;SP;1570;Médio
+3501152;Alumínio;SP;5713;Alto
+3501509;Alvinlândia;SP;2035;Baixo
+3501608;Americana;SP;2263;Alto
+3501905;Amparo;SP;2227;Médio
+3501707;Américo Brasiliense;SP;1302;Alto
+3501806;Américo de Campos;SP;5496;Baixo
+3502002;Analândia;SP;9599;Alto
+3502101;Andradina;SP;7047;Médio
+3502200;Angatuba;SP;5379;Baixo
+3502309;Anhembi;SP;2825;Baixo
+3502408;Anhumas;SP;7707;Alto
+3502507;Aparecida;SP;720;Baixo
+3502606;Aparecida d'Oeste;SP;1138;Médio
+3502705;Apiaí;SP;4468;Baixo
+3503000;Aramina;SP;4020;Médio
+3503109;Arandu;SP;7069;Baixo
+3503158;Arapeí;SP;3955;Baixo
+3503208;Araraquara;SP;6488;Médio
+3503307;Araras;SP;9254;Alto
+3502754;Araçariguama;SP;8548;Médio
+3502804;Araçatuba;SP;7215;Alto
+3502903;Araçoiaba da Serra;SP;7260;Médio
+3503356;Arco-Íris;SP;6017;Médio
+3503406;Arealva;SP;7361;Médio
+3503505;Areias;SP;9424;Baixo
+3503604;Areiópolis;SP;4352;Alto
+3503703;Ariranha;SP;6166;Alto
+3503802;Artur Nogueira;SP;7650;Alto
+3503901;Arujá;SP;5898;Baixo
+3503950;Aspásia;SP;7345;Baixo
+3504008;Assis;SP;6349;Médio
+3504107;Atibaia;SP;801;Médio
+3504206;Auriflama;SP;8869;Baixo
+3504404;Avanhandava;SP;6936;Alto
+3504503;Avaré;SP;855;Médio
+3504305;Avaí;SP;1171;Alto
+3504602;Bady Bassitt;SP;547;Médio
+3504701;Balbinos;SP;7418;Alto
+3504909;Bananal;SP;264;Alto
+3505104;Barbosa;SP;3437;Alto
+3505203;Bariri;SP;3739;Baixo
+3505302;Barra Bonita;SP;4331;Médio
+3505351;Barra do Chapéu;SP;7537;Baixo
+3505401;Barra do Turvo;SP;9043;Alto
+3505500;Barretos;SP;6339;Médio
+3505609;Barrinha;SP;5330;Baixo
+3505708;Barueri;SP;6987;Alto
+3505005;Barão de Antonina;SP;991;Baixo
+3505807;Bastos;SP;1286;Alto
+3505906;Batatais;SP;1262;Alto
+3506003;Bauru;SP;4247;Baixo
+3506102;Bebedouro;SP;9364;Baixo
+3506201;Bento de Abreu;SP;905;Médio
+3506300;Bernardino de Campos;SP;2897;Alto
+3506359;Bertioga;SP;7846;Baixo
+3506409;Bilac;SP;732;Alto
+3506508;Birigui;SP;5733;Baixo
+3506607;Biritiba Mirim;SP;7687;Médio
+3506706;Boa Esperança do Sul;SP;1740;Médio
+3506805;Bocaina;SP;7523;Médio
+3506904;Bofete;SP;679;Baixo
+3507001;Boituva;SP;1945;Médio
+3507100;Bom Jesus dos Perdões;SP;3157;Baixo
+3507159;Bom Sucesso de Itararé;SP;3753;Médio
+3507308;Boracéia;SP;1040;Médio
+3507407;Borborema;SP;4098;Baixo
+3507456;Borebi;SP;6937;Médio
+3507209;Borá;SP;1609;Médio
+3507506;Botucatu;SP;5303;Alto
+3507605;Bragança Paulista;SP;9221;Médio
+3507704;Braúna;SP;6462;Médio
+3507753;Brejo Alegre;SP;3527;Médio
+3507803;Brodowski;SP;1636;Médio
+3507902;Brotas;SP;6089;Médio
+3508009;Buri;SP;7582;Médio
+3508108;Buritama;SP;1748;Baixo
+3508207;Buritizal;SP;2718;Alto
+3504800;Bálsamo;SP;8229;Baixo
+3508405;Cabreúva;SP;6852;Baixo
+3508306;Cabrália Paulista;SP;2668;Médio
+3508603;Cachoeira Paulista;SP;6822;Alto
+3508702;Caconde;SP;6163;Alto
+3508801;Cafelândia;SP;3678;Baixo
+3508900;Caiabu;SP;8450;Médio
+3509007;Caieiras;SP;3146;Médio
+3509106;Caiuá;SP;7631;Baixo
+3509205;Cajamar;SP;6965;Alto
+3509254;Cajati;SP;9717;Alto
+3509304;Cajobi;SP;8106;Alto
+3509403;Cajuru;SP;1708;Baixo
+3509452;Campina do Monte Alegre;SP;4732;Baixo
+3509502;Campinas;SP;9430;Alto
+3509601;Campo Limpo Paulista;SP;2263;Médio
+3509809;Campos Novos Paulista;SP;1164;Baixo
+3509700;Campos do Jordão;SP;9440;Baixo
+3509908;Cananéia;SP;3329;Médio
+3509957;Canas;SP;8680;Baixo
+3510153;Canitar;SP;8987;Alto
+3510302;Capela do Alto;SP;608;Médio
+3510401;Capivari;SP;9903;Médio
+3510203;Capão Bonito;SP;2091;Alto
+3510500;Caraguatatuba;SP;5639;Baixo
+3510609;Carapicuíba;SP;5644;Médio
+3510708;Cardoso;SP;8117;Médio
+3510807;Casa Branca;SP;4222;Baixo
+3511003;Castilho;SP;8250;Baixo
+3511102;Catanduva;SP;2591;Baixo
+3511201;Catiguá;SP;3874;Médio
+3508504;Caçapava;SP;5105;Baixo
+3511300;Cedral;SP;7577;Alto
+3511409;Cerqueira César;SP;6571;Alto
+3511508;Cerquilho;SP;9286;Alto
+3511607;Cesário Lange;SP;3292;Médio
+3511706;Charqueada;SP;1970;Alto
+3557204;Chavantes;SP;3692;Médio
+3511904;Clementina;SP;2287;Alto
+3512001;Colina;SP;7384;Médio
+3512100;Colômbia;SP;9886;Baixo
+3512209;Conchal;SP;1130;Baixo
+3512308;Conchas;SP;4576;Médio
+3512407;Cordeirópolis;SP;3135;Alto
+3512506;Coroados;SP;8961;Médio
+3512605;Coronel Macedo;SP;1550;Baixo
+3512704;Corumbataí;SP;7734;Médio
+3512902;Cosmorama;SP;4687;Médio
+3512803;Cosmópolis;SP;8157;Alto
+3513009;Cotia;SP;6247;Baixo
+3513108;Cravinhos;SP;2662;Médio
+3513207;Cristais Paulista;SP;6721;Alto
+3513405;Cruzeiro;SP;4759;Baixo
+3513306;Cruzália;SP;1183;Médio
+3513504;Cubatão;SP;6740;Alto
+3513603;Cunha;SP;706;Alto
+3510906;Cássia dos Coqueiros;SP;6176;Alto
+3510005;Cândido Mota;SP;8882;Médio
+3510104;Cândido Rodrigues;SP;4391;Alto
+3513702;Descalvado;SP;4720;Baixo
+3513801;Diadema;SP;7100;Alto
+3513850;Dirce Reis;SP;1844;Baixo
+3513900;Divinolândia;SP;8981;Alto
+3514007;Dobrada;SP;3845;Médio
+3514106;Dois Córregos;SP;2873;Alto
+3514205;Dolcinópolis;SP;1067;Médio
+3514304;Dourado;SP;6673;Alto
+3514403;Dracena;SP;8675;Alto
+3514502;Duartina;SP;8603;Alto
+3514601;Dumont;SP;7072;Baixo
+3514700;Echaporã;SP;6896;Médio
+3514809;Eldorado;SP;9800;Baixo
+3514908;Elias Fausto;SP;3011;Médio
+3514924;Elisiário;SP;4817;Médio
+3514957;Embaúba;SP;4217;Alto
+3515004;Embu das Artes;SP;391;Alto
+3515103;Embu-Guaçu;SP;4799;Alto
+3515129;Emilianópolis;SP;3258;Baixo
+3515152;Engenheiro Coelho;SP;4095;Médio
+3515186;Espírito Santo do Pinhal;SP;2191;Médio
+3515194;Espírito Santo do Turvo;SP;6579;Médio
+3557303;Estiva Gerbi;SP;5465;Baixo
+3515202;Estrela d'Oeste;SP;4737;Baixo
+3515301;Estrela do Norte;SP;2839;Alto
+3515350;Euclides da Cunha Paulista;SP;6383;Médio
+3515400;Fartura;SP;1360;Alto
+3515608;Fernando Prestes;SP;5205;Alto
+3515509;Fernandópolis;SP;8439;Alto
+3515657;Fernão;SP;8354;Médio
+3515707;Ferraz de Vasconcelos;SP;2060;Baixo
+3515806;Flora Rica;SP;8770;Baixo
+3515905;Floreal;SP;1341;Baixo
+3516101;Florínea;SP;8969;Médio
+3516002;Flórida Paulista;SP;9936;Alto
+3516200;Franca;SP;2753;Baixo
+3516309;Francisco Morato;SP;5867;Alto
+3516408;Franco da Rocha;SP;9395;Alto
+3516507;Gabriel Monteiro;SP;2409;Alto
+3516705;Garça;SP;9219;Alto
+3516804;Gastão Vidigal;SP;2824;Baixo
+3516853;Gavião Peixoto;SP;1819;Alto
+3516903;General Salgado;SP;3395;Médio
+3517000;Getulina;SP;7586;Médio
+3517109;Glicério;SP;6001;Baixo
+3517307;Guaimbê;SP;8436;Alto
+3517208;Guaiçara;SP;2605;Alto
+3517604;Guapiara;SP;6081;Alto
+3517505;Guapiaçu;SP;1203;Médio
+3517901;Guaraci;SP;8081;Baixo
+3518008;Guarani d'Oeste;SP;2665;Alto
+3518107;Guarantã;SP;7730;Baixo
+3518206;Guararapes;SP;2642;Baixo
+3518305;Guararema;SP;7244;Médio
+3518404;Guaratinguetá;SP;5304;Alto
+3517802;Guaraçaí;SP;652;Alto
+3518503;Guareí;SP;3993;Médio
+3518602;Guariba;SP;8778;Baixo
+3518701;Guarujá;SP;6213;Médio
+3518800;Guarulhos;SP;3162;Médio
+3517703;Guará;SP;9254;Alto
+3518859;Guatapará;SP;9665;Alto
+3517406;Guaíra;SP;1834;Alto
+3518909;Guzolândia;SP;6013;Alto
+3516606;Gália;SP;7579;Alto
+3519006;Herculândia;SP;7282;Baixo
+3519055;Holambra;SP;8492;Médio
+3519071;Hortolândia;SP;2824;Baixo
+3519105;Iacanga;SP;7946;Médio
+3519204;Iacri;SP;2067;Alto
+3519253;Iaras;SP;4276;Médio
+3519303;Ibaté;SP;7413;Médio
+3519501;Ibirarema;SP;3710;Médio
+3519402;Ibirá;SP;9381;Baixo
+3519600;Ibitinga;SP;804;Médio
+3519709;Ibiúna;SP;8808;Médio
+3519808;Icém;SP;2470;Baixo
+3519907;Iepê;SP;3469;Baixo
+3520103;Igarapava;SP;917;Médio
+3520202;Igaratá;SP;2767;Baixo
+3520004;Igaraçu do Tietê;SP;8147;Médio
+3520301;Iguape;SP;8952;Baixo
+3520426;Ilha Comprida;SP;4849;Baixo
+3520442;Ilha Solteira;SP;616;Baixo
+3520400;Ilhabela;SP;3567;Médio
+3520509;Indaiatuba;SP;7627;Médio
+3520608;Indiana;SP;5771;Baixo
+3520707;Indiaporã;SP;1084;Baixo
+3520806;Inúbia Paulista;SP;2358;Alto
+3520905;Ipaussu;SP;5104;Médio
+3521002;Iperó;SP;8293;Médio
+3521101;Ipeúna;SP;5564;Baixo
+3521150;Ipiguá;SP;7400;Alto
+3521200;Iporanga;SP;1035;Baixo
+3521309;Ipuã;SP;8030;Baixo
+3521408;Iracemápolis;SP;1567;Alto
+3521606;Irapuru;SP;8205;Baixo
+3521507;Irapuã;SP;3295;Médio
+3521705;Itaberá;SP;7100;Alto
+3521903;Itajobi;SP;2577;Alto
+3522000;Itaju;SP;9974;Médio
+3522109;Itanhaém;SP;4693;Baixo
+3522158;Itaoca;SP;491;Médio
+3522208;Itapecerica da Serra;SP;7647;Baixo
+3522307;Itapetininga;SP;1346;Baixo
+3522406;Itapeva;SP;9383;Baixo
+3522505;Itapevi;SP;8785;Alto
+3522604;Itapira;SP;9502;Médio
+3522653;Itapirapuã Paulista;SP;3534;Baixo
+3522802;Itaporanga;SP;5272;Médio
+3523008;Itapura;SP;2983;Alto
+3522901;Itapuí;SP;2032;Alto
+3523107;Itaquaquecetuba;SP;4146;Alto
+3523206;Itararé;SP;7651;Alto
+3523305;Itariri;SP;4503;Baixo
+3523404;Itatiba;SP;5627;Alto
+3523503;Itatinga;SP;4545;Médio
+3521804;Itaí;SP;4776;Médio
+3523602;Itirapina;SP;2677;Médio
+3523701;Itirapuã;SP;7693;Alto
+3523800;Itobi;SP;434;Médio
+3523909;Itu;SP;1090;Alto
+3524006;Itupeva;SP;4343;Baixo
+3524105;Ituverava;SP;8378;Alto
+3522703;Itápolis;SP;3617;Alto
+3524204;Jaborandi;SP;3265;Baixo
+3524303;Jaboticabal;SP;8845;Médio
+3524402;Jacareí;SP;8897;Baixo
+3524501;Jaci;SP;5727;Baixo
+3524600;Jacupiranga;SP;9873;Médio
+3524709;Jaguariúna;SP;110;Médio
+3524808;Jales;SP;6062;Baixo
+3524907;Jambeiro;SP;2663;Alto
+3525003;Jandira;SP;2869;Médio
+3525102;Jardinópolis;SP;3799;Alto
+3525201;Jarinu;SP;4491;Alto
+3525300;Jaú;SP;5274;Médio
+3525409;Jeriquara;SP;2068;Médio
+3525508;Joanópolis;SP;9183;Médio
+3525706;José Bonifácio;SP;2177;Alto
+3525607;João Ramalho;SP;6880;Alto
+3525854;Jumirim;SP;5115;Baixo
+3525904;Jundiaí;SP;5033;Alto
+3526001;Junqueirópolis;SP;8637;Médio
+3526209;Juquitiba;SP;5612;Médio
+3526100;Juquiá;SP;7334;Baixo
+3525805;Júlio Mesquita;SP;280;Alto
+3526308;Lagoinha;SP;7790;Médio
+3526407;Laranjal Paulista;SP;6826;Alto
+3526605;Lavrinhas;SP;6597;Médio
+3526506;Lavínia;SP;801;Médio
+3526704;Leme;SP;8830;Baixo
+3526803;Lençóis Paulista;SP;7102;Alto
+3526902;Limeira;SP;759;Baixo
+3527009;Lindóia;SP;7151;Alto
+3527108;Lins;SP;6703;Baixo
+3527207;Lorena;SP;652;Baixo
+3527256;Lourdes;SP;3342;Médio
+3527306;Louveira;SP;3652;Médio
+3527504;Lucianópolis;SP;5001;Médio
+3527405;Lucélia;SP;5663;Médio
+3527702;Luiziânia;SP;8096;Baixo
+3527801;Lupércio;SP;6807;Alto
+3527900;Lutécia;SP;9281;Alto
+3527603;Luís Antônio;SP;9115;Alto
+3528007;Macatuba;SP;1383;Médio
+3528106;Macaubal;SP;1041;Baixo
+3528205;Macedônia;SP;7183;Médio
+3528304;Magda;SP;1521;Baixo
+3528403;Mairinque;SP;3842;Alto
+3528502;Mairiporã;SP;3390;Alto
+3528601;Manduri;SP;1992;Baixo
+3528700;Marabá Paulista;SP;6458;Médio
+3528809;Maracaí;SP;3935;Baixo
+3528858;Marapoama;SP;3787;Baixo
+3529104;Marinópolis;SP;9899;Baixo
+3528908;Mariápolis;SP;9032;Médio
+3529203;Martinópolis;SP;596;Médio
+3529005;Marília;SP;9233;Baixo
+3529302;Matão;SP;8185;Baixo
+3529401;Mauá;SP;9582;Baixo
+3529500;Mendonça;SP;7790;Médio
+3529609;Meridiano;SP;9862;Médio
+3529658;Mesópolis;SP;4417;Baixo
+3529708;Miguelópolis;SP;9666;Alto
+3529807;Mineiros do Tietê;SP;5889;Alto
+3530003;Mira Estrela;SP;3901;Baixo
+3529906;Miracatu;SP;385;Médio
+3530102;Mirandópolis;SP;4943;Médio
+3530201;Mirante do Paranapanema;SP;3036;Médio
+3530300;Mirassol;SP;910;Médio
+3530409;Mirassolândia;SP;2198;Médio
+3530508;Mococa;SP;5867;Alto
+3530706;Mogi Guaçu;SP;2698;Baixo
+3530805;Mogi Mirim;SP;9938;Baixo
+3530607;Mogi das Cruzes;SP;1387;Baixo
+3530904;Mombuca;SP;1004;Médio
+3531100;Mongaguá;SP;6643;Médio
+3531209;Monte Alegre do Sul;SP;8960;Médio
+3531308;Monte Alto;SP;1524;Baixo
+3531407;Monte Aprazível;SP;9382;Baixo
+3531506;Monte Azul Paulista;SP;4889;Médio
+3531605;Monte Castelo;SP;6482;Alto
+3531803;Monte Mor;SP;1336;Baixo
+3531704;Monteiro Lobato;SP;2123;Médio
+3531001;Monções;SP;382;Baixo
+3531902;Morro Agudo;SP;1224;Alto
+3532009;Morungaba;SP;4176;Baixo
+3532058;Motuca;SP;3272;Baixo
+3532108;Murutinga do Sul;SP;5395;Médio
+3532157;Nantes;SP;3521;Baixo
+3532207;Narandiba;SP;8718;Baixo
+3532306;Natividade da Serra;SP;6216;Baixo
+3532405;Nazaré Paulista;SP;742;Baixo
+3532504;Neves Paulista;SP;277;Baixo
+3532603;Nhandeara;SP;8482;Baixo
+3532702;Nipoã;SP;1615;Alto
+3532801;Nova Aliança;SP;4086;Alto
+3532827;Nova Campina;SP;4709;Alto
+3532843;Nova Canaã Paulista;SP;569;Médio
+3532868;Nova Castilho;SP;5655;Baixo
+3532900;Nova Europa;SP;4655;Alto
+3533007;Nova Granada;SP;1657;Alto
+3533106;Nova Guataporanga;SP;9060;Baixo
+3533205;Nova Independência;SP;744;Médio
+3533304;Nova Luzitânia;SP;907;Baixo
+3533403;Nova Odessa;SP;7066;Médio
+3533254;Novais;SP;3158;Alto
+3533502;Novo Horizonte;SP;9921;Baixo
+3533601;Nuporanga;SP;8846;Médio
+3533700;Ocauçu;SP;4592;Baixo
+3533908;Olímpia;SP;4105;Médio
+3534005;Onda Verde;SP;8227;Médio
+3534104;Oriente;SP;7954;Alto
+3534203;Orindiúva;SP;6263;Médio
+3534302;Orlândia;SP;1509;Baixo
+3534401;Osasco;SP;8075;Alto
+3534500;Oscar Bressane;SP;9570;Alto
+3534609;Osvaldo Cruz;SP;9063;Baixo
+3534708;Ourinhos;SP;2262;Alto
+3534807;Ouro Verde;SP;7213;Baixo
+3534757;Ouroeste;SP;7873;Médio
+3534906;Pacaembu;SP;1189;Baixo
+3535002;Palestina;SP;584;Médio
+3535101;Palmares Paulista;SP;3502;Médio
+3535200;Palmeira d'Oeste;SP;9274;Alto
+3535309;Palmital;SP;248;Alto
+3535408;Panorama;SP;7958;Baixo
+3535507;Paraguaçu Paulista;SP;5137;Médio
+3535606;Paraibuna;SP;3208;Baixo
+3535804;Paranapanema;SP;1856;Alto
+3535903;Paranapuã;SP;975;Médio
+3536000;Parapuã;SP;6185;Alto
+3535705;Paraíso;SP;4349;Baixo
+3536109;Pardinho;SP;4601;Alto
+3536208;Pariquera-Açu;SP;1247;Alto
+3536257;Parisi;SP;3791;Baixo
+3536307;Patrocínio Paulista;SP;7118;Médio
+3536406;Paulicéia;SP;1920;Médio
+3536570;Paulistânia;SP;115;Baixo
+3536604;Paulo de Faria;SP;1894;Médio
+3536505;Paulínia;SP;7767;Médio
+3536703;Pederneiras;SP;9180;Médio
+3536802;Pedra Bela;SP;8993;Alto
+3536901;Pedranópolis;SP;224;Médio
+3537008;Pedregulho;SP;6882;Alto
+3537107;Pedreira;SP;4226;Médio
+3537156;Pedrinhas Paulista;SP;8464;Médio
+3537206;Pedro de Toledo;SP;1893;Médio
+3537305;Penápolis;SP;2799;Alto
+3537404;Pereira Barreto;SP;4770;Baixo
+3537503;Pereiras;SP;9283;Médio
+3537602;Peruíbe;SP;4998;Médio
+3537701;Piacatu;SP;5040;Alto
+3537800;Piedade;SP;3241;Alto
+3537909;Pilar do Sul;SP;1401;Alto
+3538006;Pindamonhangaba;SP;5954;Alto
+3538105;Pindorama;SP;400;Alto
+3538204;Pinhalzinho;SP;9697;Médio
+3538303;Piquerobi;SP;8016;Alto
+3538501;Piquete;SP;4230;Médio
+3538600;Piracaia;SP;8221;Baixo
+3538709;Piracicaba;SP;4624;Alto
+3538808;Piraju;SP;2603;Alto
+3538907;Pirajuí;SP;3445;Alto
+3539004;Pirangi;SP;8253;Alto
+3539103;Pirapora do Bom Jesus;SP;2978;Médio
+3539202;Pirapozinho;SP;1517;Alto
+3539301;Pirassununga;SP;7974;Baixo
+3539400;Piratininga;SP;2444;Médio
+3539509;Pitangueiras;SP;4167;Baixo
+3539608;Planalto;SP;9091;Baixo
+3539707;Platina;SP;6615;Médio
+3539905;Poloni;SP;9872;Baixo
+3540002;Pompéia;SP;7952;Alto
+3540101;Pongaí;SP;8345;Alto
+3540200;Pontal;SP;993;Baixo
+3540259;Pontalinda;SP;1969;Alto
+3540309;Pontes Gestal;SP;4361;Alto
+3540408;Populina;SP;4814;Médio
+3540507;Porangaba;SP;9101;Alto
+3540606;Porto Feliz;SP;1740;Baixo
+3540705;Porto Ferreira;SP;9091;Baixo
+3540754;Potim;SP;3695;Médio
+3540804;Potirendaba;SP;785;Médio
+3539806;Poá;SP;4303;Médio
+3540853;Pracinha;SP;726;Médio
+3540903;Pradópolis;SP;7961;Baixo
+3541000;Praia Grande;SP;8591;Baixo
+3541059;Pratânia;SP;1058;Médio
+3541109;Presidente Alves;SP;5069;Alto
+3541208;Presidente Bernardes;SP;4599;Baixo
+3541307;Presidente Epitácio;SP;2583;Baixo
+3541406;Presidente Prudente;SP;4351;Alto
+3541505;Presidente Venceslau;SP;657;Baixo
+3541604;Promissão;SP;1177;Alto
+3541653;Quadra;SP;3118;Alto
+3541703;Quatá;SP;8640;Médio
+3541802;Queiroz;SP;6793;Baixo
+3541901;Queluz;SP;7759;Alto
+3542008;Quintana;SP;4236;Médio
+3542107;Rafard;SP;1812;Médio
+3542206;Rancharia;SP;9968;Médio
+3542305;Redenção da Serra;SP;5484;Alto
+3542404;Regente Feijó;SP;9348;Alto
+3542503;Reginópolis;SP;4089;Médio
+3542602;Registro;SP;1141;Baixo
+3542701;Restinga;SP;6642;Baixo
+3542800;Ribeira;SP;9133;Médio
+3542909;Ribeirão Bonito;SP;2304;Baixo
+3543006;Ribeirão Branco;SP;4024;Baixo
+3543105;Ribeirão Corrente;SP;3506;Alto
+3543253;Ribeirão Grande;SP;9901;Médio
+3543303;Ribeirão Pires;SP;5275;Baixo
+3543402;Ribeirão Preto;SP;1293;Médio
+3543204;Ribeirão do Sul;SP;4070;Alto
+3543238;Ribeirão dos Índios;SP;9660;Baixo
+3543600;Rifaina;SP;7516;Baixo
+3543709;Rincão;SP;1475;Médio
+3543808;Rinópolis;SP;8407;Alto
+3543907;Rio Claro;SP;3522;Baixo
+3544103;Rio Grande da Serra;SP;6967;Alto
+3544004;Rio das Pedras;SP;973;Alto
+3544202;Riolândia;SP;2130;Médio
+3543501;Riversul;SP;2524;Baixo
+3544251;Rosana;SP;5391;Médio
+3544301;Roseira;SP;2053;Médio
+3544509;Rubinéia;SP;4074;Alto
+3544400;Rubiácea;SP;6611;Médio
+3544608;Sabino;SP;8536;Baixo
+3544707;Sagres;SP;2971;Médio
+3544806;Sales;SP;4061;Baixo
+3544905;Sales Oliveira;SP;7465;Médio
+3545001;Salesópolis;SP;7628;Baixo
+3545100;Salmourão;SP;9106;Alto
+3545159;Saltinho;SP;2916;Médio
+3545209;Salto;SP;5960;Baixo
+3545407;Salto Grande;SP;822;Médio
+3545308;Salto de Pirapora;SP;7729;Médio
+3545506;Sandovalina;SP;6667;Baixo
+3545605;Santa Adélia;SP;8364;Alto
+3545704;Santa Albertina;SP;3439;Médio
+3546009;Santa Branca;SP;3338;Médio
+3545803;Santa Bárbara d'Oeste;SP;7664;Alto
+3546108;Santa Clara d'Oeste;SP;581;Alto
+3546207;Santa Cruz da Conceição;SP;5256;Alto
+3546256;Santa Cruz da Esperança;SP;8156;Baixo
+3546306;Santa Cruz das Palmeiras;SP;9206;Médio
+3546405;Santa Cruz do Rio Pardo;SP;1944;Alto
+3546504;Santa Ernestina;SP;3908;Baixo
+3546603;Santa Fé do Sul;SP;8775;Médio
+3546702;Santa Gertrudes;SP;4906;Baixo
+3546801;Santa Isabel;SP;2189;Alto
+3546900;Santa Lúcia;SP;6326;Alto
+3547007;Santa Maria da Serra;SP;5521;Alto
+3547106;Santa Mercedes;SP;533;Alto
+3547403;Santa Rita d'Oeste;SP;5773;Baixo
+3547502;Santa Rita do Passa Quatro;SP;7795;Médio
+3547601;Santa Rosa de Viterbo;SP;3067;Médio
+3547650;Santa Salete;SP;6922;Baixo
+3547205;Santana da Ponte Pensa;SP;7630;Baixo
+3547304;Santana de Parnaíba;SP;5026;Médio
+3547700;Santo Anastácio;SP;8821;Alto
+3547809;Santo André;SP;690;Alto
+3547908;Santo Antônio da Alegria;SP;5606;Alto
+3548005;Santo Antônio de Posse;SP;1304;Médio
+3548054;Santo Antônio do Aracanguá;SP;5164;Médio
+3548104;Santo Antônio do Jardim;SP;9372;Médio
+3548203;Santo Antônio do Pinhal;SP;219;Baixo
+3548302;Santo Expedito;SP;493;Baixo
+3548500;Santos;SP;2463;Médio
+3548401;Santópolis do Aguapeí;SP;8655;Baixo
+3551108;Sarapuí;SP;1346;Alto
+3551207;Sarutaiá;SP;5489;Baixo
+3551306;Sebastianópolis do Sul;SP;5657;Alto
+3551405;Serra Azul;SP;8977;Baixo
+3551603;Serra Negra;SP;5761;Alto
+3551504;Serrana;SP;2474;Baixo
+3551702;Sertãozinho;SP;9701;Médio
+3551801;Sete Barras;SP;5517;Baixo
+3551900;Severínia;SP;9257;Baixo
+3552007;Silveiras;SP;3065;Baixo
+3552106;Socorro;SP;6878;Baixo
+3552205;Sorocaba;SP;1452;Baixo
+3552304;Sud Mennucci;SP;6162;Alto
+3552403;Sumaré;SP;2550;Baixo
+3552502;Suzano;SP;1146;Alto
+3552551;Suzanápolis;SP;7580;Baixo
+3548609;São Bento do Sapucaí;SP;5555;Alto
+3548708;São Bernardo do Campo;SP;3326;Médio
+3548807;São Caetano do Sul;SP;2486;Baixo
+3548906;São Carlos;SP;4038;Alto
+3549003;São Francisco;SP;7935;Médio
+3549409;São Joaquim da Barra;SP;2620;Médio
+3549508;São José da Bela Vista;SP;3133;Alto
+3549607;São José do Barreiro;SP;656;Baixo
+3549706;São José do Rio Pardo;SP;1772;Baixo
+3549805;São José do Rio Preto;SP;6478;Alto
+3549904;São José dos Campos;SP;1008;Alto
+3549102;São João da Boa Vista;SP;7727;Médio
+3549201;São João das Duas Pontes;SP;766;Baixo
+3549250;São João de Iracema;SP;3958;Alto
+3549300;São João do Pau d'Alho;SP;4346;Baixo
+3549953;São Lourenço da Serra;SP;1322;Médio
+3550001;São Luiz do Paraitinga;SP;7938;Baixo
+3550100;São Manuel;SP;6536;Médio
+3550209;São Miguel Arcanjo;SP;688;Alto
+3550308;São Paulo;SP;9380;Médio
+3550407;São Pedro;SP;1908;Baixo
+3550506;São Pedro do Turvo;SP;5516;Baixo
+3550605;São Roque;SP;6211;Médio
+3550704;São Sebastião;SP;3126;Médio
+3550803;São Sebastião da Grama;SP;2792;Alto
+3550902;São Simão;SP;8989;Baixo
+3551009;São Vicente;SP;4236;Baixo
+3552601;Tabapuã;SP;3406;Baixo
+3552700;Tabatinga;SP;8039;Alto
+3552809;Taboão da Serra;SP;9709;Médio
+3552908;Taciba;SP;4083;Médio
+3553005;Taguaí;SP;2518;Médio
+3553104;Taiaçu;SP;284;Alto
+3553203;Taiúva;SP;1868;Médio
+3553302;Tambaú;SP;2714;Médio
+3553401;Tanabi;SP;5759;Médio
+3553609;Tapiratiba;SP;6941;Alto
+3553500;Tapiraí;SP;3452;Alto
+3553658;Taquaral;SP;6461;Alto
+3553708;Taquaritinga;SP;7328;Baixo
+3553807;Taquarituba;SP;9004;Alto
+3553856;Taquarivaí;SP;4187;Baixo
+3553906;Tarabai;SP;4467;Baixo
+3553955;Tarumã;SP;8901;Baixo
+3554003;Tatuí;SP;3364;Baixo
+3554102;Taubaté;SP;3864;Médio
+3554201;Tejupá;SP;6807;Médio
+3554300;Teodoro Sampaio;SP;2749;Médio
+3554409;Terra Roxa;SP;7018;Baixo
+3554508;Tietê;SP;2558;Baixo
+3554607;Timburi;SP;4807;Médio
+3554656;Torre de Pedra;SP;322;Baixo
+3554706;Torrinha;SP;6026;Alto
+3554755;Trabiju;SP;3207;Baixo
+3554805;Tremembé;SP;2951;Médio
+3554904;Três Fronteiras;SP;549;Médio
+3554953;Tuiuti;SP;6922;Baixo
+3555109;Tupi Paulista;SP;2690;Baixo
+3555000;Tupã;SP;6446;Alto
+3555208;Turiúba;SP;3503;Médio
+3555307;Turmalina;SP;6296;Alto
+3555356;Ubarana;SP;487;Alto
+3555406;Ubatuba;SP;1033;Médio
+3555505;Ubirajara;SP;5784;Médio
+3555604;Uchoa;SP;977;Baixo
+3555703;União Paulista;SP;2563;Baixo
+3555901;Uru;SP;3358;Alto
+3556008;Urupês;SP;5310;Baixo
+3555802;Urânia;SP;5143;Baixo
+3556107;Valentim Gentil;SP;1877;Alto
+3556206;Valinhos;SP;6918;Médio
+3556305;Valparaíso;SP;8057;Baixo
+3556354;Vargem;SP;4770;Médio
+3556453;Vargem Grande Paulista;SP;7949;Alto
+3556404;Vargem Grande do Sul;SP;4079;Alto
+3556602;Vera Cruz;SP;9966;Médio
+3556701;Vinhedo;SP;1544;Médio
+3556800;Viradouro;SP;4025;Alto
+3556909;Vista Alegre do Alto;SP;8141;Alto
+3556958;Vitória Brasil;SP;8974;Médio
+3557006;Votorantim;SP;6071;Baixo
+3557105;Votuporanga;SP;6137;Médio
+3556503;Várzea Paulista;SP;1882;Baixo
+3557154;Zacarias;SP;199;Baixo
+3500402;Águas da Prata;SP;5841;Médio
+3500501;Águas de Lindóia;SP;2570;Alto
+3500550;Águas de Santa Bárbara;SP;1366;Médio
+3500600;Águas de São Pedro;SP;4911;Alto
+3501202;Álvares Florence;SP;3873;Médio
+3501301;Álvares Machado;SP;1245;Médio
+3501400;Álvaro de Carvalho;SP;835;Alto
+3533809;Óleo;SP;6681;Alto
+1700251;Abreulândia;TO;5695;Médio
+1700301;Aguiarnópolis;TO;3752;Médio
+1700350;Aliança do Tocantins;TO;991;Médio
+1700400;Almas;TO;5181;Baixo
+1700707;Alvorada;TO;1921;Alto
+1701002;Ananás;TO;7725;Alto
+1701051;Angico;TO;589;Baixo
+1701101;Aparecida do Rio Negro;TO;4698;Médio
+1701309;Aragominas;TO;247;Alto
+1701903;Araguacema;TO;1060;Baixo
+1702158;Araguanã;TO;9738;Médio
+1702208;Araguatins;TO;736;Baixo
+1702000;Araguaçu;TO;5166;Baixo
+1702109;Araguaína;TO;1693;Alto
+1702307;Arapoema;TO;1121;Baixo
+1702406;Arraias;TO;792;Baixo
+1702554;Augustinópolis;TO;483;Médio
+1702703;Aurora do Tocantins;TO;1377;Médio
+1702901;Axixá do Tocantins;TO;8760;Médio
+1703008;Babaçulândia;TO;3189;Médio
+1703057;Bandeirantes do Tocantins;TO;3794;Baixo
+1703073;Barra do Ouro;TO;1431;Médio
+1703107;Barrolândia;TO;1773;Alto
+1703206;Bernardo Sayão;TO;7030;Alto
+1703305;Bom Jesus do Tocantins;TO;4006;Médio
+1703602;Brasilândia do Tocantins;TO;1371;Médio
+1703701;Brejinho de Nazaré;TO;9668;Médio
+1703800;Buriti do Tocantins;TO;1226;Baixo
+1703826;Cachoeirinha;TO;4105;Alto
+1703842;Campos Lindos;TO;343;Alto
+1703867;Cariri do Tocantins;TO;5083;Alto
+1703883;Carmolândia;TO;2311;Alto
+1703891;Carrasco Bonito;TO;1474;Médio
+1703909;Caseara;TO;4407;Baixo
+1704105;Centenário;TO;3589;Médio
+1705102;Chapada da Natividade;TO;511;Baixo
+1704600;Chapada de Areia;TO;3462;Baixo
+1705508;Colinas do Tocantins;TO;2706;Baixo
+1716703;Colméia;TO;2048;Alto
+1705557;Combinado;TO;6093;Médio
+1705607;Conceição do Tocantins;TO;4265;Baixo
+1706001;Couto Magalhães;TO;2515;Alto
+1706100;Cristalândia;TO;2897;Baixo
+1706258;Crixás do Tocantins;TO;3703;Médio
+1706506;Darcinópolis;TO;2636;Baixo
+1707009;Dianópolis;TO;9251;Médio
+1707108;Divinópolis do Tocantins;TO;8938;Alto
+1707207;Dois Irmãos do Tocantins;TO;9982;Médio
+1707306;Dueré;TO;7993;Médio
+1707405;Esperantina;TO;7176;Alto
+1707652;Figueirópolis;TO;7628;Baixo
+1707702;Filadélfia;TO;4337;Médio
+1708205;Formoso do Araguaia;TO;701;Baixo
+1707553;Fátima;TO;6691;Médio
+1708304;Goianorte;TO;4988;Alto
+1709005;Goiatins;TO;8410;Baixo
+1709302;Guaraí;TO;9431;Baixo
+1709500;Gurupi;TO;7870;Médio
+1709807;Ipueiras;TO;6932;Médio
+1710508;Itacajá;TO;5565;Médio
+1710706;Itaguatins;TO;1432;Médio
+1710904;Itapiratins;TO;1485;Baixo
+1711100;Itaporã do Tocantins;TO;845;Baixo
+1711506;Jaú do Tocantins;TO;7476;Baixo
+1711803;Juarina;TO;7595;Médio
+1711902;Lagoa da Confusão;TO;4597;Baixo
+1711951;Lagoa do Tocantins;TO;281;Médio
+1712009;Lajeado;TO;1705;Médio
+1712157;Lavandeira;TO;4501;Baixo
+1712405;Lizarda;TO;1302;Baixo
+1712454;Luzinópolis;TO;2610;Médio
+1712504;Marianópolis do Tocantins;TO;1909;Baixo
+1712702;Mateiros;TO;8018;Médio
+1712801;Maurilândia do Tocantins;TO;4505;Alto
+1713205;Miracema do Tocantins;TO;1411;Baixo
+1713304;Miranorte;TO;1586;Baixo
+1713700;Monte Santo do Tocantins;TO;7355;Médio
+1713601;Monte do Carmo;TO;8822;Alto
+1713957;Muricilândia;TO;3653;Baixo
+1714203;Natividade;TO;4479;Médio
+1714302;Nazaré;TO;7673;Alto
+1714880;Nova Olinda;TO;4899;Alto
+1715002;Nova Rosalândia;TO;5291;Médio
+1715101;Novo Acordo;TO;4475;Baixo
+1715150;Novo Alegre;TO;6520;Baixo
+1715259;Novo Jardim;TO;8704;Alto
+1715507;Oliveira de Fátima;TO;7615;Baixo
+1721000;Palmas;TO;9404;Médio
+1715705;Palmeirante;TO;1605;Médio
+1713809;Palmeiras do Tocantins;TO;3893;Alto
+1715754;Palmeirópolis;TO;2976;Médio
+1716208;Paranã;TO;7079;Baixo
+1716109;Paraíso do Tocantins;TO;717;Médio
+1716307;Pau D'Arco;TO;7659;Médio
+1716505;Pedro Afonso;TO;3785;Alto
+1716604;Peixe;TO;3114;Baixo
+1716653;Pequizeiro;TO;5579;Alto
+1717008;Pindorama do Tocantins;TO;2385;Baixo
+1717206;Piraquê;TO;8977;Médio
+1717503;Pium;TO;1652;Médio
+1717800;Ponte Alta do Bom Jesus;TO;306;Baixo
+1717909;Ponte Alta do Tocantins;TO;4213;Alto
+1718006;Porto Alegre do Tocantins;TO;7238;Baixo
+1718204;Porto Nacional;TO;8921;Alto
+1718303;Praia Norte;TO;271;Alto
+1718402;Presidente Kennedy;TO;8513;Baixo
+1718451;Pugmil;TO;565;Alto
+1718501;Recursolândia;TO;3570;Baixo
+1718550;Riachinho;TO;7441;Alto
+1718758;Rio Sono;TO;8201;Alto
+1718659;Rio da Conceição;TO;8651;Médio
+1718709;Rio dos Bois;TO;2379;Baixo
+1718808;Sampaio;TO;2026;Baixo
+1718840;Sandolândia;TO;5494;Baixo
+1718865;Santa Fé do Araguaia;TO;3033;Baixo
+1718881;Santa Maria do Tocantins;TO;7899;Médio
+1718899;Santa Rita do Tocantins;TO;1098;Médio
+1718907;Santa Rosa do Tocantins;TO;4582;Médio
+1719004;Santa Tereza do Tocantins;TO;8773;Médio
+1720002;Santa Terezinha do Tocantins;TO;4538;Alto
+1720655;Silvanópolis;TO;7608;Alto
+1720853;Sucupira;TO;329;Baixo
+1720101;São Bento do Tocantins;TO;5086;Alto
+1720150;São Félix do Tocantins;TO;6495;Baixo
+1720200;São Miguel do Tocantins;TO;4606;Baixo
+1720259;São Salvador do Tocantins;TO;2191;Baixo
+1720309;São Sebastião do Tocantins;TO;7549;Médio
+1720499;São Valério;TO;1978;Médio
+1720804;Sítio Novo do Tocantins;TO;5190;Alto
+1708254;Tabocão;TO;475;Baixo
+1720903;Taguatinga;TO;4031;Baixo
+1720937;Taipas do Tocantins;TO;6019;Alto
+1720978;Talismã;TO;6087;Médio
+1721208;Tocantinópolis;TO;3743;Alto
+1721109;Tocantínia;TO;6649;Médio
+1721257;Tupirama;TO;9054;Alto
+1721307;Tupiratins;TO;9464;Alto
+1722081;Wanderlândia;TO;8487;Alto
+1722107;Xambioá;TO;2143;Médio

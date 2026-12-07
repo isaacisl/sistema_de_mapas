@@ -1,28 +1,28 @@
 ﻿uf;estado;regiao;valor_exemplo;faixa_exemplo
-AC;Acre;Norte;1585;Médio
-AL;Alagoas;Nordeste;9696;Alto
-AM;Amazonas;Norte;8266;Baixo
-AP;Amapá;Norte;7070;Alto
-BA;Bahia;Nordeste;9933;Médio
-CE;Ceará;Nordeste;6623;Alto
-DF;Distrito Federal;Centro-Oeste;4337;Médio
-ES;Espírito Santo;Sudeste;9340;Médio
-GO;Goiás;Centro-Oeste;8504;Alto
-MA;Maranhão;Nordeste;515;Alto
-MG;Minas Gerais;Sudeste;3778;Baixo
-MS;Mato Grosso do Sul;Centro-Oeste;900;Alto
-MT;Mato Grosso;Centro-Oeste;8672;Alto
-PA;Pará;Norte;1780;Alto
-PB;Paraíba;Nordeste;7135;Médio
-PE;Pernambuco;Nordeste;2433;Médio
-PI;Piauí;Nordeste;3850;Baixo
-PR;Paraná;Sul;7584;Alto
-RJ;Rio de Janeiro;Sudeste;7790;Alto
-RN;Rio Grande do Norte;Nordeste;9039;Médio
-RO;Rondônia;Norte;9271;Médio
-RR;Roraima;Norte;5140;Alto
-RS;Rio Grande do Sul;Sul;8323;Alto
-SC;Santa Catarina;Sul;7946;Médio
-SE;Sergipe;Nordeste;7195;Baixo
-SP;São Paulo;Sudeste;4923;Médio
-TO;Tocantins;Norte;251;Baixo
+AC;Acre;Norte;3544;Baixo
+AL;Alagoas;Nordeste;3508;Médio
+AM;Amazonas;Norte;4775;Alto
+AP;Amapá;Norte;7837;Baixo
+BA;Bahia;Nordeste;8591;Alto
+CE;Ceará;Nordeste;7499;Médio
+DF;Distrito Federal;Centro-Oeste;6221;Baixo
+ES;Espírito Santo;Sudeste;6497;Alto
+GO;Goiás;Centro-Oeste;6801;Médio
+MA;Maranhão;Nordeste;2750;Médio
+MG;Minas Gerais;Sudeste;7027;Alto
+MS;Mato Grosso do Sul;Centro-Oeste;6923;Baixo
+MT;Mato Grosso;Centro-Oeste;1500;Baixo
+PA;Pará;Norte;8678;Baixo
+PB;Paraíba;Nordeste;3022;Baixo
+PE;Pernambuco;Nordeste;887;Alto
+PI;Piauí;Nordeste;8932;Alto
+PR;Paraná;Sul;779;Alto
+RJ;Rio de Janeiro;Sudeste;2380;Alto
+RN;Rio Grande do Norte;Nordeste;6582;Médio
+RO;Rondônia;Norte;4524;Alto
+RR;Roraima;Norte;8782;Médio
+RS;Rio Grande do Sul;Sul;9685;Baixo
+SC;Santa Catarina;Sul;7555;Médio
+SE;Sergipe;Nordeste;2057;Alto
+SP;São Paulo;Sudeste;5973;Médio
+TO;Tocantins;Norte;9419;Alto

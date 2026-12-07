@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Rotulo } from './Basicos';
 
-export default function EtapaPlanilha({ arquivo, analise, aba, inputRef, arrastando, aoEscolher, aoRemover, aoMudarAba, abrirModal }) {
+export default function EtapaPlanilha({ arquivo, analise, aba, inputRef, arrastando, aoEscolher, aoRemover, aoMudarAba, abrirModal, aoVerExemplos }) {
   const [sobre, setSobre] = useState(false);
   const abas = analise?.abas || [];
 
@@ -35,6 +35,12 @@ export default function EtapaPlanilha({ arquivo, analise, aba, inputRef, arrasta
           </div>
           <div className="zn">{arquivo?.name}</div>
         </div>
+
+        {!arquivo && (
+          <button type="button" className="link-exemplos" onClick={aoVerExemplos}>
+            <i className="bi bi-file-earmark-spreadsheet"></i>Não tem planilha? Baixe um modelo
+          </button>
+        )}
 
         {arquivo && (
           <button type="button" className="btn btn-sm btn-outline-secondary mt-1 w-100" onClick={aoRemover}>

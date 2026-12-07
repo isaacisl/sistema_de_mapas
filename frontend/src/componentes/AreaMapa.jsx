@@ -44,7 +44,7 @@ const ROTULO_BAIXAR = {
   svg: <><i className="bi bi-filetype-svg"></i> Baixar SVG</>,
 };
 
-export default function AreaMapa({ resultado, tipoMapa, temArquivo, carregando, exportando, aoBaixar, aoBaixarHtml, aoEscolherArquivo }) {
+export default function AreaMapa({ resultado, tipoMapa, temArquivo, carregando, exportando, aoBaixar, aoBaixarHtml, aoEditarLayout, aoEscolherArquivo }) {
   const [zoom, setZoom] = useState(false);
   const temFigura = resultado?.tipo === 'figura';
   const temHtml = resultado?.tipo === 'html';
@@ -76,7 +76,13 @@ export default function AreaMapa({ resultado, tipoMapa, temArquivo, carregando, 
             </button>
           </div>
         ) : (
-          <div id="bloco-export-img">{botaoBaixar('png')}{botaoBaixar('svg')}</div>
+          <div id="bloco-export-img">
+            <button id="btn-layout" type="button" disabled={!temFigura || !!exportando} onClick={aoEditarLayout}
+              title="Arrastar e redimensionar o mapa e a legenda">
+              <i className="bi bi-aspect-ratio"></i> Editar layout
+            </button>
+            {botaoBaixar('png')}{botaoBaixar('svg')}
+          </div>
         )}
       </div>
 
