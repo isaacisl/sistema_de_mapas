@@ -23,12 +23,10 @@ let _idToast = 0;
 let _idResultado = 0;
 
 export default function App() {
-  const [modo, setModo] = useState('chat'); // 'chat' | 'manual' | 'mapas' | 'guia'
+  const [modo, setModo] = useState('chat'); // 'chat' | 'manual' | 'mapas' | 'guia' | 'exemplos'
   const [versaoMapas, setVersaoMapas] = useState(0); // muda quando um mapa novo vai para "Meus mapas"
-  const [exemplosAbertos, setExemplosAbertos] = useState(false);
   const [feedback, setFeedback] = useState(null);    // contexto do modal de feedback (null = fechado)
   const mapaSalvo = useCallback(() => setVersaoMapas(v => v + 1), []);
-  const fecharExemplos = useCallback(() => setExemplosAbertos(false), []);
   const fecharFeedback = useCallback(() => setFeedback(null), []);
   // O convite do tutorial só aparece quando a pessoa escolhe "Criar manualmente",
   // não quando chega pelo "Ajustar manualmente" de um mapa do chat (está no meio da tarefa)
@@ -277,7 +275,8 @@ export default function App() {
           </button>
 
           <div className="nav-sep" role="separator"></div>
-          <button type="button" onClick={() => setExemplosAbertos(true)} title="Modelos de planilha para baixar">
+          <button type="button" className={modo === 'exemplos' ? 'ativo' : ''} aria-current={modo === 'exemplos' ? 'page' : undefined}
+            onClick={() => setModo('exemplos')} title="Modelos de planilha para ver e baixar">
             <i className="bi bi-file-earmark-spreadsheet"></i><span>Planilhas de exemplo</span>
           </button>
         </nav>
@@ -289,6 +288,8 @@ export default function App() {
 
         <Guia ativo={modo === 'guia'}
           aoExperimentar={(planilha, pedido) => { setModo('chat'); chatRef.current?.experimentar(planilha, pedido); }} />
+
+        <PlanilhasExemplo ativo={modo === 'exemplos'} />
 
         <div id="manual" hidden={modo !== 'manual'}>
         <aside id="sb">
@@ -307,7 +308,7 @@ export default function App() {
                 arquivo={arquivo} analise={analise} aba={aba} inputRef={inputRef} arrastando={arrastando}
                 aoEscolher={f => carregarArquivo(f)} aoRemover={removerArquivo}
                 aoMudarAba={a => carregarArquivo(arquivo, a)} abrirModal={setModal}
-                aoVerExemplos={() => setExemplosAbertos(true)}
+                aoVerExemplos={() => setModo('exemplos')}
               />
               <EtapaDados analise={analise} config={config} mudar={mudar} abrirModal={setModal} />
             </div>
@@ -340,7 +341,6 @@ export default function App() {
 
       <ModalAjuda qual={modal} aoFechar={() => setModal(null)} />
       <EditorLayout alvo={editorLayout} aoFechar={fecharEditor} aoAplicar={aplicarLayout} />
-      <PlanilhasExemplo aberto={exemplosAbertos} aoFechar={fecharExemplos} />
       <ModalFeedback contexto={feedback} aoFechar={fecharFeedback} toast={toast} />
       <Tutorial
         ref={tutorialRef}

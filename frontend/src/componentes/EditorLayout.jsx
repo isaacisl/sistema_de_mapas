@@ -112,11 +112,11 @@ export default function EditorLayout({ alvo, aoFechar, aoAplicar }) {
         <>
           <p className="modal-intro editor-dica">
             Arraste o mapa ou a legenda para mudar de lugar. Puxe o canto <i className="bi bi-arrow-down-right"></i> para mudar o tamanho.
-            O quadro branco é a imagem final.
+            O quadro é a imagem final.
           </p>
           <div className="editor-palco">
             <div
-              className="editor-quadro" ref={quadroRef} style={{ '--proporcao': camadas.proporcao }}
+              className="editor-quadro" ref={quadroRef} style={{ '--proporcao': camadas.proporcao, background: camadas.fundo || '#ffffff' }}
               onPointerDown={() => setSel(null)}
             >
               {pecas.map(p => {

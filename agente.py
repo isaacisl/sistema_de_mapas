@@ -106,6 +106,7 @@ def config_para_form(c: dict) -> dict:
         "show_mun": s(c["showMun"]), "esp_mun": s(c["espMun"]), "cor_mun": c["corMun"],
         "show_uf": s(c["showUf"]), "esp_uf": s(c["espUf"]), "cor_uf": c["corUf"],
         "show_reg": s(c["showReg"]), "esp_reg": s(c["espReg"]), "cor_reg": c["corReg"],
+        "cor_fundo": c.get("corFundo") or "#ffffff", "borda_leg": c.get("bordaLeg") or "",
         "sem_dado_hachura": s(c["semDadoHachura"]),
         "cor_sem_dado": c["corSemDado"],
         "cor_hachura": c["corHachura"],
@@ -321,7 +322,8 @@ def _contexto_mapa(config: dict, tem_mapa: bool) -> str:
         campos = {k: config.get(k) for k in ("nivel", "colGeo", "colValor", "agregacao", "tipoViz", "paleta",
                                          "escalaCor", "focoUf", "focoRegiao", "tipoLegenda", "kLegenda",
                                          "locLeg", "ordemLeg", "tituloLeg", "tituloAtivo", "tituloTexto",
-                                         "showUf", "showReg", "showMun")}
+                                         "showUf", "showReg", "showMun", "espUf", "espReg", "espMun",
+                                         "bordaLeg", "corFundo")}
         campos["filtros"] = config.get("filtros") or []
         return "Mapa atualmente na tela (configuração): " + json.dumps(campos, ensure_ascii=False)
     return "Ainda não há mapa na tela."
@@ -475,6 +477,11 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
         divisas_estados: Optional[bool] = None,
         divisas_regioes: Optional[bool] = None,
         divisas_municipios: Optional[bool] = None,
+        espessura_estados: Optional[float] = None,
+        espessura_regioes: Optional[float] = None,
+        espessura_municipios: Optional[float] = None,
+        borda_legenda: Optional[str] = None,
+        cor_fundo: Optional[str] = None,
         cores_categorias: Optional[dict[str, str]] = None,
         filtros: Optional[list[Filtro]] = None,
         rotulos: Optional[Literal["", "sigla", "nome", "sigla_valor"]] = None,
@@ -501,6 +508,11 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             divisas_estados: Desenhar as divisas dos estados.
             divisas_regioes: Desenhar as divisas das regiões.
             divisas_municipios: Desenhar as divisas dos municípios.
+            espessura_estados: Espessura da linha das divisas dos estados (0.1 a 5; padrão 0.8). Use quando pedirem linha mais grossa/fina; o valor atual vem no contexto (espUf). "Aumentar" sem número: uns 2x o atual.
+            espessura_regioes: Espessura da linha das divisas das regiões (0.1 a 6; padrão 1.5; atual em espReg).
+            espessura_municipios: Espessura da linha das divisas dos municípios (0.01 a 3; padrão 0.02, bem fina porque são 5.571; atual em espMun). Aumente aos poucos: acima de ~0.3 no Brasil todo a linha cobre as cores.
+            borda_legenda: Cor da moldura da legenda (hex, ex. "#000000" para preta). "" volta ao cinza claro padrão; "none" tira a moldura.
+            cor_fundo: Cor de fundo da imagem inteira (hex, ex. "#f5f5f5"). "" volta ao branco. Fundo escuro deixa o título e as divisas pretas difíceis de ler: avise o usuário.
             cores_categorias: Só para "categorico": cor (hex, ex. "#c62828") de cada categoria, pelo valor exato.
             rotulos: Escreve em cima de cada área: "sigla" (SP, BA…; use esta quando o usuário pedir os nomes dos estados), "nome" (nome completo; nos estados pequenos do Nordeste se sobrepõe), "sigla_valor" (sigla e o valor). "" tira. Em mapa por UF, se omitido, sai "sigla" por padrão. Só funciona com nivel "uf" ou "regiao" (região mostra sempre o nome); em município não existe, avise o usuário.
             filtros: Usa só as linhas da planilha que passam em TODOS estes filtros (ex.: só "Prefeito", só 2024, população > 50000). Omitido mantém os filtros atuais; [] remove todos. Mande a lista completa (os que continuam + os novos).
@@ -516,11 +528,23 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             "focoUf": foco_uf, "focoRegiao": foco_regiao, "tipoLegenda": tipo_legenda,
             "locLeg": posicao_legenda, "ordemLeg": ordem_legenda, "tituloLeg": titulo_legenda,
             "showUf": divisas_estados, "showReg": divisas_regioes, "showMun": divisas_municipios,
-            "rotulos": rotulos,
+            "rotulos": rotulos, "bordaLeg": borda_legenda,
         }
         c.update({k: v for k, v in mudancas.items() if v is not None})
         if classes_legenda is not None:
             c["kLegenda"] = max(2, min(9, classes_legenda))
+        # Espessura das divisas, nos mesmos limites dos controles do modo manual (AjustesOpcionais.jsx).
+        # Pedir espessura de uma divisa desligada liga a divisa (senão o pedido não aparece no mapa).
+        for esp, campo, mostrar, minimo, maximo in (
+                (espessura_estados, "espUf", "showUf", 0.1, 5),
+                (espessura_regioes, "espReg", "showReg", 0.1, 6),
+                (espessura_municipios, "espMun", "showMun", 0.01, 3)):
+            if esp is not None:
+                c[campo] = round(max(minimo, min(maximo, float(esp))), 2)
+                if mudancas[mostrar] is None:
+                    c[mostrar] = True
+        if cor_fundo is not None:
+            c["corFundo"] = cor_fundo.strip() or "#ffffff"
         if titulo is not None:
             c["tituloAtivo"] = bool(titulo.strip())
             if titulo.strip():

@@ -4,7 +4,7 @@ import {
   Amostras, BotaoAjuda, CorComPersonalizada, Deslizante, Pilulas, Rotulo, Secao, SelectFontes,
 } from './Basicos';
 import {
-  CORES_AMPLA, CORES_LINHA, CORES_PREV, FONTES_LEGENDA, FONTES_TITULO, POSICOES_LEGENDA, PREV_LEGENDA, TIPOS_LEGENDA,
+  BORDAS_LEGENDA, CORES_AMPLA, CORES_FUNDO, CORES_LINHA, CORES_PREV, FONTES_LEGENDA, FONTES_TITULO, POSICOES_LEGENDA, PREV_LEGENDA, TIPOS_LEGENDA,
 } from '../dados';
 
 const ESTILO_ROTULO_LINHA = { fontSize: 12, fontWeight: 600, color: '#5a6474', cursor: 'pointer', margin: 0 };
@@ -94,6 +94,12 @@ export function SecaoLinhas({ config, mudar, aberta, aoAlternar }) {
           <label>Cor da hachura</label>
           <CorComPersonalizada cores={CORES_AMPLA} valor={config.corHachura} aoMudar={v => mudar({ corHachura: v })} />
         </div>
+      </div>
+
+      <div className="fg" style={{ marginTop: 8 }}>
+        <label>Cor de fundo da imagem</label>
+        <CorComPersonalizada cores={CORES_FUNDO} valor={config.corFundo || '#ffffff'} aoMudar={v => mudar({ corFundo: v })}
+          titulo="Escolher cor de fundo personalizada" />
       </div>
     </Secao>
   );
@@ -249,6 +255,17 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
           <label htmlFor="inp-tam-leg">Tamanho</label>
           <input type="number" id="inp-tam-leg" className="form-control form-control-sm" min={6} max={24}
             disabled={!tituloLegLigado} value={config.legTam} onChange={e => mudar({ legTam: e.target.value })} />
+        </div>
+      </div>
+      <div className="fg" style={{ marginTop: 8, ...opac(sem) }}>
+        <span className="lbl-s">Borda da legenda</span>
+        <Pilulas nome="borda-leg" valor={BORDAS_LEGENDA.some(b => b.valor === (config.bordaLeg || '')) ? (config.bordaLeg || '') : null}
+          opcoes={BORDAS_LEGENDA} aoMudar={v => mudar({ bordaLeg: v })} />
+        <div className="color-pick-wrap">
+          <label htmlFor="cor-borda-leg">Personalizada</label>
+          <input type="color" id="cor-borda-leg" className="color-pick" title="Escolher cor da borda da legenda" disabled={sem}
+            value={/^#[0-9a-f]{6}$/i.test(config.bordaLeg || '') ? config.bordaLeg : '#cccccc'}
+            onChange={e => mudar({ bordaLeg: e.target.value })} />
         </div>
       </div>
     </Secao>

@@ -535,6 +535,14 @@ def feedback():
 
 # ── Helpers de parsing ─────────────────────────────────────────────────────────
 
+def _cor_valida(cor, padrao):
+    """Cor vinda do formulário ou do agente: só passa o que o matplotlib entende.
+    "none" vale (sem borda); cor inválida volta ao padrão em vez de derrubar o mapa."""
+    from matplotlib.colors import is_color_like
+    cor = (cor or "").strip()
+    return cor if cor and (cor == "none" or is_color_like(cor)) else padrao
+
+
 def _extrair_params(form):
     def f(k, default=""):  return form.get(k, default)
     def fb(k, default=False): return f(k, "true" if default else "false") == "true"
@@ -602,6 +610,9 @@ def _extrair_params(form):
         sem_dado_hachura = fb("sem_dado_hachura", False),
         cor_sem_dado  = f("cor_sem_dado", "#f0f0f0"),
         cor_hachura   = f("cor_hachura", "#999999"),
+        # cor de fundo da imagem e da borda da legenda ("" = cinza claro padrão; "none" = sem borda)
+        cor_fundo     = _cor_valida(f("cor_fundo"), "#ffffff"),
+        borda_leg     = _cor_valida(f("borda_leg"), ""),
         dpi           = 300 if fb("exportar") else 120,
     )
 
@@ -1206,6 +1217,7 @@ def _renderizar(merged, col_plot, nome_val,
                 cor_sem_dado="#f0f0f0", cor_hachura="#999999",
                 diag=None,
                 layout=None, camadas=False, rotulos="", ordem_leg="decrescente",
+                cor_fundo="#ffffff", borda_leg="",
                 dpi=120, formato_export="png", nivel="municipio", **_):
 
     # Nome das áreas usado nas legendas "Contagem" e "Faixa e Contagem"
@@ -1247,8 +1259,8 @@ def _renderizar(merged, col_plot, nome_val,
         _missing_hatch = "///" if sem_dado_hachura else None
 
     fig, ax = plt.subplots(1, 1, figsize=(12, 10))
-    fig.patch.set_facecolor("white")
-    ax.set_facecolor("white")
+    fig.patch.set_facecolor(cor_fundo)
+    ax.set_facecolor(cor_fundo)
 
     mun_visivel = show_mun and cor_mun != 'none'
     edge   = cor_mun if mun_visivel else 'none'
@@ -1804,15 +1816,25 @@ def _renderizar(merged, col_plot, nome_val,
     ax.axis("off")
     if layout:
         _aplicar_layout(fig, ax, layout, leg_fonte)
+    # Borda da legenda por último: o editor de layout recria a legenda e perderia a cor
+    if borda_leg:
+        _leg = ax.get_legend()
+        if _leg:
+            _leg.get_frame().set_edgecolor(borda_leg)
+        for _barra in [a for a in fig.axes if a is not ax]:   # legenda "Contínua" (colorbar)
+            for _sp in _barra.spines.values():
+                _sp.set_edgecolor(borda_leg)
     if camadas:
         try:
-            return _gerar_camadas(fig, ax, dpi)
+            camadas_ = _gerar_camadas(fig, ax, dpi)
+            camadas_["fundo"] = cor_fundo   # o editor pinta o quadro com a mesma cor
+            return camadas_
         finally:
             plt.close(fig)
     buf = io.BytesIO()
     # Com layout a imagem é o quadro inteiro, do jeito que a pessoa montou no editor
     fig.savefig(buf, format=formato_export, dpi=dpi, bbox_inches=None if layout else "tight",
-                facecolor="white")
+                facecolor=cor_fundo)
     buf.seek(0)
     plt.close(fig)
     return buf.read()

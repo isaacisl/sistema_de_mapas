@@ -59,6 +59,10 @@ Ordem das faixas (`ordemLeg` / `ordem_leg`: decrescente (padrão) | crescente) v
 `LEGENDAS_FAIXA` (app.py e AjustesOpcionais.jsx); o agente tem `ordem_legenda`. Legenda com mais de
 `LIMITE_LEGENDA_DENTRO` linhas vai para fora do mapa, à direita (sem layout livre).
 
+Fundo e moldura da legenda (`corFundo` / `cor_fundo`, `bordaLeg` / `borda_leg`: '' = cinza padrão,
+'none' = sem): aplicados no fim de `_renderizar`, depois do layout (que recria a legenda). Cores passam
+por `_cor_valida`. Só valem para a imagem (Matplotlib); o mapa interativo (Folium) ignora.
+
 Editor de layout (`EditorLayout.jsx`, botão "Editar layout" no modo manual e em cada mapa do chat):
 `layout` na config = `{mapa?, legenda?}` com caixas `[x, y, w, h]` em fração do quadro (y de cima).
 `_aplicar_layout` encaixa o eixo do mapa (com título) e a legenda nelas. Redimensionar a legenda

@@ -24,6 +24,7 @@ export const CONFIG_INICIAL = {
   semDadoHachura: false,   // área sem valor: só o cinza, sem as linhas da hachura
   corSemDado: '#f0f0f0',   // quase branco: área fora da planilha é fundo, não informação
   corHachura: '#999999',
+  corFundo: '#ffffff',     // fundo da imagem inteira
   // Legenda
   tipoLegenda: 'Sem legenda',
   orientLeg: 'vertical',
@@ -35,6 +36,7 @@ export const CONFIG_INICIAL = {
   tituloLeg: '',
   legFonte: 'DejaVu Sans',
   legTam: 9,
+  bordaLeg: '',            // moldura da legenda: '' = cinza claro padrão | 'none' = sem | cor
   // Título
   tituloAtivo: false,
   tituloTexto: 'Mapa temático do Brasil',
@@ -67,6 +69,9 @@ function montarFormData(arquivo, aba, c, extras = {}) {
     sem_dado_hachura: c.semDadoHachura,
     cor_sem_dado: c.corSemDado,
     cor_hachura: c.corHachura,
+    // mapas antigos de "Meus mapas" não têm estes campos: caem no padrão
+    cor_fundo: c.corFundo || '#ffffff',
+    borda_leg: c.bordaLeg || '',
     escala_cor: c.escalaCor,
     tipo_viz: c.tipoViz,
     titulo_ativo: c.tituloAtivo,

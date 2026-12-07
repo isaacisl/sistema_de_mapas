@@ -1,5 +1,5 @@
-// Modelos de planilha para baixar (gerados por preparar_exemplos.py em static/exemplos/).
-import Modal from './Modal';
+// Modelos de planilha para ver e baixar (gerados por preparar_exemplos.py em static/exemplos/).
+import { useEffect, useState } from 'react';
 
 // Também usada nos cartões da tela inicial do chat (Chat.jsx): `resumo` é o texto curto do
 // cartão, `pedido` é o pedido que o "Testar no chat" deixa pronto na caixa de mensagem e
@@ -91,27 +91,91 @@ export const SUGESTOES_GERAIS = [
     'Conte quantas linhas da planilha há em cada município e mostre no mapa do Brasil.' },
 ];
 
-export default function PlanilhasExemplo({ aberto, aoFechar }) {
+// A prévia mostra só algumas linhas, para dar ideia do formato
+const LIMITE_PREVIA = 8;
+
+// Os CSVs de exemplo são simples (separador ";", sem aspas), então basta quebrar por linha
+function lerCsv(texto) {
+  const linhas = texto.replace(/^﻿/, '').split(/\r?\n/).filter(l => l.trim());
+  const sep = linhas[0].includes(';') ? ';' : ',';
+  return { colunas: linhas[0].split(sep), linhas: linhas.slice(1).map(l => l.split(sep)) };
+}
+
+// Página "Planilhas de exemplo": escolhe o modelo, vê a tabela e baixa o CSV
+export default function PlanilhasExemplo({ ativo }) {
+  const [atual, setAtual] = useState(PLANILHAS[0].arquivo);
+  const [dados, setDados] = useState({});   // arquivo → { colunas, linhas } | { erro }
+  const p = PLANILHAS.find(x => x.arquivo === atual);
+  const d = dados[atual];
+
+  useEffect(() => {
+    if (!ativo || dados[atual]) return;
+    fetch(`/static/exemplos/${atual}`)
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
+      .then(t => setDados(x => ({ ...x, [atual]: lerCsv(t) })))
+      .catch(e => setDados(x => ({ ...x, [atual]: { erro: e.message } })));
+  }, [ativo, atual, dados]);
+
   return (
-    <Modal aberto={aberto} aoFechar={aoFechar} titulo="Planilhas de exemplo" icone="bi-file-earmark-spreadsheet" largura={520}>
-      <p className="modal-intro">
-        Baixe um modelo, troque os valores pelos seus dados e envie no chat ou no modo manual.
-        Os códigos e nomes são reais; as colunas terminadas em <i>_exemplo</i> têm valores fictícios.
-      </p>
-      <ul className="lista-exemplos">
-        {PLANILHAS.map(p => (
-          <li key={p.arquivo}>
-            <i className={`bi ${p.icone}`}></i>
-            <div>
-              <b>{p.titulo}</b>
-              <span>{p.desc}</span>
-            </div>
-            <a href={`/static/exemplos/${p.arquivo}`} download className="btn-baixar-exemplo">
-              <i className="bi bi-download"></i>Baixar CSV
+    <main id="exemplos" hidden={!ativo}>
+      <div className="mm-coluna">
+        <div className="mm-cabecalho">
+          <h1>Planilhas de exemplo</h1>
+          <p>Veja como cada modelo é organizado e, se quiser, baixe para trocar os valores pelos
+            seus dados. Os códigos e nomes são reais; as colunas terminadas
+            em <i>_exemplo</i> têm valores fictícios.</p>
+        </div>
+
+        <div className="ex-abas" role="tablist" aria-label="Modelos de planilha">
+          {PLANILHAS.map(x => (
+            <button key={x.arquivo} type="button" role="tab" aria-selected={x.arquivo === atual}
+              className={x.arquivo === atual ? 'ativo' : ''} onClick={() => setAtual(x.arquivo)}>
+              <i className={`bi ${x.icone}`} aria-hidden="true"></i>
+              <span><b>{x.titulo}</b><small>{x.resumo}</small></span>
+            </button>
+          ))}
+        </div>
+
+        <div className="ex-corpo" role="tabpanel">
+          <div className="ex-tabela">
+            {!d && <div className="ex-aviso"><span className="spinner-border spinner-border-sm"></span>Carregando a planilha…</div>}
+            {d?.erro && <div className="ex-aviso">Não foi possível abrir a planilha ({d.erro}).</div>}
+            {d?.colunas && (
+              <div className="ex-rolagem">
+                <table>
+                  <thead>
+                    <tr><th className="ex-num" aria-label="Linha"></th>{d.colunas.map(c => <th key={c}>{c}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {d.linhas.slice(0, LIMITE_PREVIA).map((l, i) => (
+                      <tr key={i}><td className="ex-num">{i + 2}</td>{l.map((v, j) => <td key={j}>{v}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {d?.linhas?.length > LIMITE_PREVIA && (
+              <p className="ex-rodape">Mostrando as primeiras {LIMITE_PREVIA} de {d.linhas.length.toLocaleString('pt-BR')} linhas.
+                Baixe o arquivo para ver todas.</p>
+            )}
+          </div>
+
+          <aside className="ex-lado">
+            <h2>{p.titulo}</h2>
+            <p>{p.desc}</p>
+            {d?.colunas && (
+              <dl>
+                <div><dt>Linhas</dt><dd>{d.linhas.length.toLocaleString('pt-BR')}</dd></div>
+                <div><dt>Colunas</dt><dd>{d.colunas.length}</dd></div>
+              </dl>
+            )}
+            <a href={`/static/exemplos/${p.arquivo}`} download className="btn-pri ex-baixar">
+              <i className="bi bi-download" aria-hidden="true"></i>Baixar CSV
             </a>
-          </li>
-        ))}
-      </ul>
-    </Modal>
+            <small className="ex-arquivo">{p.arquivo}</small>
+          </aside>
+        </div>
+      </div>
+    </main>
   );
 }

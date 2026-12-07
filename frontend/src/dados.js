@@ -26,6 +26,16 @@ export const CORES_LINHA = [
   { c: 'darkred', bg: 'darkred' },
 ];
 
+// Cor de fundo da imagem: branco, tons claros e dois escuros
+export const CORES_FUNDO = ['#ffffff', '#f5f5f5', '#fbf8f1', '#eef3fb', '#1a2744', '#111111'];
+
+// Moldura da legenda ('' = cinza claro, o padrão do matplotlib)
+export const BORDAS_LEGENDA = [
+  { valor: '', id: 'bleg-padrao', rotulo: 'Cinza claro' },
+  { valor: '#000000', id: 'bleg-preta', rotulo: 'Preta' },
+  { valor: 'none', id: 'bleg-sem', rotulo: 'Sem borda' },
+];
+
 // Paleta ampla (cor da área sem dado e da hachura)
 export const CORES_AMPLA = [
   '#d9d9d9', '#ffffff', '#111111', '#003DA5', '#1a56c4',

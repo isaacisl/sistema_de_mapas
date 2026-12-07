@@ -2369,7 +2369,8 @@ hr.divider {
 
 /* ── MEUS MAPAS ───────────────────────────────────────────────────────────── */
 #meus-mapas,
-#guia {
+#guia,
+#exemplos {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
@@ -2377,7 +2378,8 @@ hr.divider {
 }
 
 #meus-mapas[hidden],
-#guia[hidden] {
+#guia[hidden],
+#exemplos[hidden] {
   display: none
 }
 
@@ -2535,7 +2537,203 @@ hr.divider {
   outline-offset: 2px
 }
 
+/* ── PLANILHAS DE EXEMPLO (PlanilhasExemplo.jsx): abas + tabela + lado com o download ── */
+.ex-abas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px
+}
+
+.ex-abas button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #dde3ec;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left
+}
+
+.ex-abas button:hover {
+  background: #f5f8fc
+}
+
+.ex-abas button.ativo {
+  border-color: var(--blue);
+  background: #eef3fb;
+  box-shadow: inset 0 0 0 1px var(--blue)
+}
+
+.ex-abas button>i {
+  font-size: 20px;
+  color: var(--blue)
+}
+
+.ex-abas span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3
+}
+
+.ex-abas b {
+  font-size: 14px;
+  color: #1a2744
+}
+
+.ex-abas small {
+  font-size: 12px;
+  color: #5a6474
+}
+
+.ex-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start
+}
+
+.ex-tabela {
+  min-width: 0;
+  border: 1px solid #dde3ec;
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden
+}
+
+.ex-rolagem {
+  max-height: 62vh;
+  overflow: auto
+}
+
+.ex-tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px
+}
+
+.ex-tabela th,
+.ex-tabela td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #eef1f5;
+  white-space: nowrap;
+  text-align: left
+}
+
+.ex-tabela th {
+  position: sticky;
+  top: 0;
+  background: #f3f6fa;
+  color: #1a2744;
+  font-weight: 600;
+  border-bottom: 1px solid #dde3ec
+}
+
+.ex-tabela tbody tr:hover {
+  background: #f8fafd
+}
+
+.ex-tabela .ex-num {
+  width: 1%;
+  color: #98a2b3;
+  text-align: right;
+  font-variant-numeric: tabular-nums
+}
+
+.ex-aviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  font-size: 14px;
+  color: #5a6474
+}
+
+.ex-rodape {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #5a6474;
+  border-top: 1px solid #dde3ec;
+  background: #fafbfd
+}
+
+.ex-lado {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #dde3ec;
+  border-radius: 9px;
+  background: #fff
+}
+
+.ex-lado h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a2744;
+  margin: 0
+}
+
+.ex-lado p {
+  font-size: 13px;
+  color: #5a6474;
+  line-height: 1.5;
+  margin: 0
+}
+
+.ex-lado dl {
+  display: flex;
+  gap: 18px;
+  margin: 0
+}
+
+.ex-lado dt {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #98a2b3
+}
+
+.ex-lado dd {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2744;
+  margin: 0
+}
+
+.ex-baixar {
+  justify-content: center;
+  padding: 10px 12px;
+  font-size: 14px
+}
+
+.ex-arquivo {
+  font-size: 12px;
+  color: #98a2b3;
+  text-align: center
+}
+
+#exemplos button:focus-visible,
+#exemplos a:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
+}
+
 @media (max-width: 900px) {
+  .ex-corpo {
+    grid-template-columns: 1fr
+  }
+
+  .ex-lado {
+    position: static
+  }
+
   .nav-sep {
     width: 1px;
     height: auto;
