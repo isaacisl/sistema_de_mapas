@@ -79,6 +79,7 @@ export const FONTES_LEGENDA = [
 export const TIPOS_LEGENDA = [
   { valor: 'Contagem', nome: 'Contagem por cor ★' },
   { valor: 'Faixa e Contagem', nome: 'Faixa + nº de municípios ★' },
+  { valor: 'Nome e valor', nome: 'Nome e valor de cada área' },
   { valor: 'Natural Breaks', nome: 'Natural Breaks' },
   { valor: 'Quantiles', nome: 'Quantis' },
   { valor: 'Equal Interval', nome: 'Intervalos Iguais' },
@@ -113,6 +114,15 @@ export const PREV_LEGENDA = {
     titulo: 'Faixa + nº de municípios ★',
     desc: 'Cada cor mostra a FAIXA de valores que representa e QUANTOS municípios estão nela, em ordem do claro (menor) ao escuro (maior). Assim dá para saber o que a cor significa e o tamanho do grupo ao mesmo tempo.',
     quando: '✔ Use quando quiser uma legenda completa: interpretável (faixa) e informativa (quantidade).',
+  },
+  'Nome e valor': {
+    visual: {
+      tipo: 'classes', rotulos: ['Sudeste  —  1.240', 'Nordeste  —  532', 'Sul  —  418',
+        'Centro-Oeste  —  205', 'Norte  —  97'],
+    },
+    titulo: 'Nome e valor de cada área',
+    desc: 'Uma linha por área, com o nome e o valor da planilha, do maior para o menor. A cor de cada linha é a mesma da área no mapa. Mostra até 30 áreas; as demais aparecem como "+ N".',
+    quando: '✔ Use em mapas por região ou estado, ou com poucos municípios, quando o número de cada lugar importa.',
   },
   'Contínua': {
     visual: { tipo: 'gradiente' },

@@ -10,17 +10,19 @@ export const CONFIG_INICIAL = {
   colGeo: '',
   colValor: '',
   agregacao: 'sum',
+  // Linhas da planilha usadas no mapa: [{coluna, operador, valor | valores}] (vêm do chat)
+  filtros: [],
   // Aparência
   tipoViz: 'calorico',
   paleta: 'Blues',
   escalaCor: 'linear',
   catCores: {},
   // Linhas
-  showMun: false, espMun: 0.3, corMun: 'black',
+  showMun: false, espMun: 0.02, corMun: 'black',   // fina: com 5.570 municípios, linha grossa "estoura" o mapa
   showUf: false, espUf: 0.8, corUf: 'black',
   showReg: false, espReg: 1.5, corReg: 'black',
-  semDadoHachura: true,
-  corSemDado: '#d9d9d9',
+  semDadoHachura: false,   // área sem valor: só o cinza, sem as linhas da hachura
+  corSemDado: '#f0f0f0',   // quase branco: área fora da planilha é fundo, não informação
   corHachura: '#999999',
   // Legenda
   tipoLegenda: 'Sem legenda',
@@ -88,6 +90,7 @@ function montarFormData(arquivo, aba, c, extras = {}) {
     col_geo: c.colGeo,
     col_valor: c.colValor,
     agregacao: c.agregacao,
+    filtros: JSON.stringify(c.filtros || []),
     ...extras,
   };
   if (aba) campos.sheet_name = aba;
@@ -128,6 +131,58 @@ export async function exportar(arquivo, aba, config, formato) {
     throw new Error(j.erro || `erro ${r.status}`);
   }
   baixarBlob(await r.blob(), `mapa_cnm.${formato}`);
+}
+
+// ── Chat com IA ──────────────────────────────────────────────────────────────
+// A planilha sobe uma vez e o servidor devolve { id, nome }; as mensagens mandam só o id.
+export async function enviarPlanilhaChat(arquivo) {
+  const fd = new FormData();
+  fd.append('arquivo', arquivo);
+  return lerJson(await fetch('/chat/planilha', { method: 'POST', body: fd }));
+}
+
+// Modelos do seletor do chat. As chaves são as de agente.MODELOS (mudou um, muda o outro)
+export const MODELOS_IA = [
+  { id: 'meridiano-1', nome: 'Meridiano 1', descricao: 'O mais preciso, para mapas com muitos ajustes' },
+  { id: 'meridiano-1-agil', nome: 'Meridiano 1 Ágil', descricao: 'Responde mais rápido, para mapas simples' },
+];
+
+// O /chat responde em partes (uma linha JSON por evento): {tipo: 'progresso', texto} enquanto
+// o agente trabalha (vai para aoProgresso) e, no fim, {tipo: 'fim', ...} ou {tipo: 'erro', erro}.
+// Retorna { texto, mapa: { imagem, avisos, config } | null, aba } ou { erro }
+export async function conversar({ mensagens, planilha, config, temMapa, modelo }, aoProgresso = () => {}) {
+  const r = await fetch('/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mensagens, planilha, config, tem_mapa: temMapa, modelo }),
+  });
+  if (!r.ok || !r.body) return lerJson(r);
+  const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  let resto = '';
+  for (;;) {
+    const { value, done } = await leitor.read();
+    if (done) break;
+    const linhas = (resto + value).split('\n');
+    resto = linhas.pop();              // linha incompleta: espera o próximo pedaço
+    for (const linha of linhas) {
+      if (!linha.trim()) continue;
+      const ev = JSON.parse(linha);
+      if (ev.tipo === 'progresso') aoProgresso(ev.texto);
+      else if (ev.tipo === 'erro') return { erro: ev.erro };
+      else if (ev.tipo === 'fim') return ev;
+    }
+  }
+  return { erro: 'A conexão com o servidor caiu antes da resposta. Tente de novo.' };
+}
+
+// Feedback da versão beta: { tipo: 'positivo'|'negativo'|'geral', comentario, pedido, resposta, config, modo }
+export async function enviarFeedback(dados) {
+  const r = await fetch('/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dados),
+  });
+  return lerJson(r);
 }
 
 export function baixarBlob(blob, nome) {

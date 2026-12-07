@@ -1,0 +1,28 @@
+﻿uf;estado;regiao;valor_exemplo;faixa_exemplo
+AC;Acre;Norte;1585;Médio
+AL;Alagoas;Nordeste;9696;Alto
+AM;Amazonas;Norte;8266;Baixo
+AP;Amapá;Norte;7070;Alto
+BA;Bahia;Nordeste;9933;Médio
+CE;Ceará;Nordeste;6623;Alto
+DF;Distrito Federal;Centro-Oeste;4337;Médio
+ES;Espírito Santo;Sudeste;9340;Médio
+GO;Goiás;Centro-Oeste;8504;Alto
+MA;Maranhão;Nordeste;515;Alto
+MG;Minas Gerais;Sudeste;3778;Baixo
+MS;Mato Grosso do Sul;Centro-Oeste;900;Alto
+MT;Mato Grosso;Centro-Oeste;8672;Alto
+PA;Pará;Norte;1780;Alto
+PB;Paraíba;Nordeste;7135;Médio
+PE;Pernambuco;Nordeste;2433;Médio
+PI;Piauí;Nordeste;3850;Baixo
+PR;Paraná;Sul;7584;Alto
+RJ;Rio de Janeiro;Sudeste;7790;Alto
+RN;Rio Grande do Norte;Nordeste;9039;Médio
+RO;Rondônia;Norte;9271;Médio
+RR;Roraima;Norte;5140;Alto
+RS;Rio Grande do Sul;Sul;8323;Alto
+SC;Santa Catarina;Sul;7946;Médio
+SE;Sergipe;Nordeste;7195;Baixo
+SP;São Paulo;Sudeste;4923;Médio
+TO;Tocantins;Norte;251;Baixo

@@ -1,6 +1,6 @@
 // Tutorial guiado: destaca cada parte da tela e espera o usuário agir antes de avançar.
 // As condições leem o estado do App (arquivo, config, resultado), não o DOM.
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 
 const CHAVE_PULAR = 'cnm_tour_skip';
 
@@ -86,7 +86,8 @@ function rolarAteAlvo(el) {
   sb.scrollTop = Math.max(0, sb.scrollTop + (er.top - sr.top) - sb.clientHeight / 2 + er.height / 2);
 }
 
-const Tutorial = forwardRef(function Tutorial({ estado, abrirSecao, aoConcluir }, ref) {
+const Tutorial = forwardRef(function Tutorial({ estado, abrirSecao, aoConcluir, autoAbrir = true }, ref) {
+  const jaOfereceu = useRef(false);
   const [boasVindas, setBoasVindas] = useState(false);
   const [naoMostrar, setNaoMostrar] = useState(false);
   const [passo, setPasso] = useState(-1); // -1 = tutorial fechado
@@ -96,13 +97,15 @@ const Tutorial = forwardRef(function Tutorial({ estado, abrirSecao, aoConcluir }
 
   useImperativeHandle(ref, () => ({ abrir: () => setBoasVindas(true) }), []);
 
+  // Oferece o tutorial uma vez por visita, na primeira vez que o modo manual aparece
   useEffect(() => {
+    if (!autoAbrir || jaOfereceu.current) return;
     let pular = false;
     try { pular = localStorage.getItem(CHAVE_PULAR) === '1'; } catch { /* sem storage: mostra */ }
     if (pular) return;
-    const t = setTimeout(() => setBoasVindas(true), 600);
+    const t = setTimeout(() => { jaOfereceu.current = true; setBoasVindas(true); }, 600);
     return () => clearTimeout(t);
-  }, []);
+  }, [autoAbrir]);
 
   const ativo = passo >= 0;
   const p = ativo ? PASSOS[passo] : null;

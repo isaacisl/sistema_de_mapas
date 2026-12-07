@@ -1,0 +1,28 @@
+﻿codigo_ibge;municipio;uf;valor_exemplo;faixa_exemplo
+1200401;Rio Branco;AC;2051;Médio
+2704302;Maceió;AL;8333;Alto
+1302603;Manaus;AM;1781;Baixo
+1600303;Macapá;AP;9947;Alto
+2927408;Salvador;BA;9218;Médio
+2304400;Fortaleza;CE;9480;Alto
+5300108;Brasília;DF;8142;Alto
+3205309;Vitória;ES;7326;Baixo
+5208707;Goiânia;GO;141;Alto
+2111300;São Luís;MA;1422;Baixo
+3106200;Belo Horizonte;MG;4806;Baixo
+5002704;Campo Grande;MS;7467;Baixo
+5103403;Cuiabá;MT;8132;Alto
+1501402;Belém;PA;5248;Baixo
+2507507;João Pessoa;PB;6608;Médio
+2611606;Recife;PE;5796;Médio
+2211001;Teresina;PI;6266;Alto
+4106902;Curitiba;PR;8514;Alto
+3304557;Rio de Janeiro;RJ;1350;Alto
+2408102;Natal;RN;5677;Baixo
+1100205;Porto Velho;RO;9233;Alto
+1400100;Boa Vista;RR;4886;Médio
+4314902;Porto Alegre;RS;7594;Baixo
+4205407;Florianópolis;SC;9560;Médio
+2800308;Aracaju;SE;505;Alto
+3550308;São Paulo;SP;6143;Médio
+1721000;Palmas;TO;7654;Médio

@@ -10,7 +10,7 @@ import {
 const ESTILO_ROTULO_LINHA = { fontSize: 12, fontWeight: 600, color: '#5a6474', cursor: 'pointer', margin: 0 };
 
 // Uma linha de borda: checkbox + (espessura e cor quando ligada)
-function ControleLinha({ id, rotulo, ajuda, ligado, espessura, cor, max, desativado, dicaDesativado, aoMudar, ultimo }) {
+function ControleLinha({ id, rotulo, ajuda, ligado, espessura, cor, max, passo = 0.1, casas, desativado, dicaDesativado, aoMudar, ultimo }) {
   const [ajudaAberta, setAjudaAberta] = useState(false);
   return (
     <>
@@ -25,7 +25,7 @@ function ControleLinha({ id, rotulo, ajuda, ligado, espessura, cor, max, desativ
       {ligado && (
         <div id={`ctrl-${id}`}>
           <div className="mb-1">
-            <Deslizante id={`rng-${id}`} min={0} max={max} passo={0.1} valor={espessura} aoMudar={v => aoMudar({ espessura: v })} />
+            <Deslizante id={`rng-${id}`} min={0} max={max} passo={passo} casas={casas} valor={espessura} aoMudar={v => aoMudar({ espessura: v })} />
           </div>
           <div className={ultimo ? '' : 'mb-3'}>
             <Amostras cores={CORES_LINHA} valor={cor} aoMudar={v => aoMudar({ cor: v })} />
@@ -48,7 +48,7 @@ export function SecaoLinhas({ config, mudar, aberta, aoAlternar }) {
       ajuda="Controla a espessura e cor das bordas desenhadas no mapa. Desmarque o checkbox para ocultar cada borda."
     >
       <ControleLinha
-        id="mun" rotulo="Municípios" max={3}
+        id="mun" rotulo="Municípios" max={3} passo={0.01} casas={2}
         ligado={config.showMun && podeLinhaMun} espessura={config.espMun} cor={config.corMun}
         desativado={!podeLinhaMun}
         dicaDesativado="Disponível apenas ao recortar o mapa por um estado específico (evita milhares de bordas no Brasil inteiro)."

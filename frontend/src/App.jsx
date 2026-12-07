@@ -1,4 +1,5 @@
-// Tela principal do Sistema de Mapas: sidebar de configuração + área do mapa.
+// Tela principal do Sistema de Mapas: navegação à esquerda com os modos chat com a IA
+// (padrão), criar manualmente (sidebar de configuração + área do mapa) e Meus mapas.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { analisarArquivo, baixarBlob, CONFIG_INICIAL, exportar, gerar } from './api';
 import { NOMES_NIVEL, resolverCatCores } from './dados';
@@ -10,11 +11,27 @@ import RodapeGerar, { oQueFalta } from './componentes/RodapeGerar';
 import AreaMapa from './componentes/AreaMapa';
 import ModalAjuda from './componentes/ModalAjuda';
 import Tutorial from './componentes/Tutorial';
+import Chat from './componentes/Chat';
+import MeusMapas from './componentes/MeusMapas';
+import PlanilhasExemplo from './componentes/PlanilhasExemplo';
+import { ModalFeedback } from './componentes/Feedback';
+import { salvarMapa } from './historico';
 
 let _idToast = 0;
 let _idResultado = 0;
 
 export default function App() {
+  const [modo, setModo] = useState('chat'); // 'chat' | 'manual' | 'mapas'
+  const [versaoMapas, setVersaoMapas] = useState(0); // muda quando um mapa novo vai para "Meus mapas"
+  const [exemplosAbertos, setExemplosAbertos] = useState(false);
+  const [feedback, setFeedback] = useState(null);    // contexto do modal de feedback (null = fechado)
+  const mapaSalvo = useCallback(() => setVersaoMapas(v => v + 1), []);
+  const fecharExemplos = useCallback(() => setExemplosAbertos(false), []);
+  const fecharFeedback = useCallback(() => setFeedback(null), []);
+  // O convite do tutorial só aparece quando a pessoa escolhe "Criar manualmente",
+  // não quando chega pelo "Ajustar manualmente" de um mapa do chat (está no meio da tarefa)
+  const [oferecerTutorial, setOferecerTutorial] = useState(false);
+  const chatRef = useRef(null);
   const [config, setConfig] = useState(CONFIG_INICIAL);
   const [arquivo, setArquivo] = useState(null);
   const [analise, setAnalise] = useState(null);     // resposta de /analisar-csv
@@ -50,7 +67,7 @@ export default function App() {
       // Começa sempre em município, com a coluna IBGE detectada pelo servidor
       mudar({
         nivel: 'municipio', focoUf: '', focoRegiao: '', showMun: false,
-        colGeo: d.col_geo || '', colValor: '', catCores: {}, legLabels: {},
+        colGeo: d.col_geo || '', colValor: '', catCores: {}, legLabels: {}, filtros: [],
       });
       toast(`${d.total_linhas.toLocaleString('pt-BR')} linhas · ${d.colunas.length} colunas`, 'ok');
     } catch (e) {
@@ -61,7 +78,7 @@ export default function App() {
   function removerArquivo() {
     setArquivo(null); setAnalise(null); setAba(null);
     if (inputRef.current) inputRef.current.value = '';
-    mudar({ colGeo: '', colValor: '', catCores: {}, legLabels: {} });
+    mudar({ colGeo: '', colValor: '', catCores: {}, legLabels: {}, filtros: [] });
     toast('Arquivo removido.', 'info');
   }
 
@@ -71,7 +88,10 @@ export default function App() {
     const sai = e => { if (e.clientX === 0 && e.clientY === 0) setArrastando(false); };
     const solta = e => {
       e.preventDefault(); setArrastando(false);
-      if (e.dataTransfer?.files[0]) carregarArquivo(e.dataTransfer.files[0]);
+      const f = e.dataTransfer?.files[0];
+      if (!f) return;
+      if (modo === 'chat') chatRef.current?.anexar(f);
+      else if (modo === 'manual') carregarArquivo(f);
     };
     document.addEventListener('dragover', sobre);
     document.addEventListener('dragleave', sai);
@@ -115,6 +135,8 @@ export default function App() {
         toast('Mapa interativo gerado!', 'ok');
       } else {
         setResultado({ ...base, tipo: 'figura', imagem: d.imagem, avisos: d.avisos, sub: `${arquivo.name} · Clique no mapa para ampliar.` });
+        salvarMapa({ imagem: d.imagem, avisos: d.avisos, config: base.config, aba, arquivo, origem: 'manual' })
+          .then(mapaSalvo).catch(() => {});
         toast('Mapa gerado!', 'ok');
       }
     } catch (e) {
@@ -147,10 +169,35 @@ export default function App() {
     toast('HTML exportado!', 'ok');
   }
 
-  // Ctrl+Enter gera; Esc fecha o modal de ajuda
+  // Mapa do chat → modo manual, com o formulário preenchido pela config que a IA escolheu
+  async function ajustarManual(mapa) {
+    setModo('manual');
+    setArquivo(mapa.arquivo);
+    setCarregando('Abrindo o mapa no modo manual…');
+    try {
+      const d = await analisarArquivo(mapa.arquivo, mapa.aba);
+      if (d.erro) { toast(d.erro, 'err'); return; }
+      setAnalise(d);
+      setAba(d.abas?.length > 1 ? d.aba_atual : null);
+      setConfig(mapa.config);
+      const c = mapa.config;
+      const recorte = c.focoUf || c.focoRegiao;
+      setResultado({
+        id: ++_idResultado, tipo: 'figura', imagem: mapa.imagem, avisos: mapa.avisos, config: c,
+        titulo: `${c.colValor || 'Registros'} por ${NOMES_NIVEL[c.nivel]}${recorte ? ' — ' + recorte : ''}`,
+        sub: `${mapa.arquivo.name} · Mude o que quiser e clique em Gerar mapa.`,
+      });
+    } catch (e) {
+      toast('Erro: ' + e.message, 'err');
+    } finally {
+      setCarregando(null);
+    }
+  }
+
+  // Ctrl+Enter gera (modo manual); Esc fecha o modal de ajuda
   useEffect(() => {
     const tecla = e => {
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && modo === 'manual') {
         e.preventDefault();
         if (!gerando) gerarMapa();
       } else if (e.key === 'Escape') {
@@ -170,17 +217,58 @@ export default function App() {
   return (
     <>
       <header id="topbar">
-        <div className="logo"><img src="/static/Logo-CNM-branco.png" alt="CNM — Confederação Nacional de Municípios" /></div>
+        <a className="logo" href="https://www.cnm.org.br" target="_blank" rel="noopener noreferrer" title="Abrir o portal da CNM">
+          <img src="/static/logo-cnm-topo.png" alt="CNM — Confederação Nacional de Municípios" />
+        </a>
         <div className="sep"></div>
         <span className="sys-title"><i className="bi bi-map-fill me-2"></i>Sistema de Mapas</span>
-        <button type="button" className="btn-tutorial" onClick={() => tutorialRef.current?.abrir()}>
-          <i className="bi bi-question-circle"></i> Tutorial
-        </button>
+        <span className="selo-beta-topo" title="Versão de testes: confira cada mapa antes de usar">Beta</span>
+        <div className="topo-dir">
+          {modo === 'manual' && (
+            <button type="button" className="btn-tutorial" onClick={() => tutorialRef.current?.abrir()}>
+              <i className="bi bi-question-circle"></i> Tutorial
+            </button>
+          )}
+        </div>
       </header>
 
       <div id="wrap">
+        <nav id="nav" aria-label="Menu" hidden={modo === 'manual'}>
+          <button type="button" className="nav-novo" title="Começar uma conversa nova"
+            onClick={() => { setModo('chat'); chatRef.current?.novoChat(); }}>
+            <i className="bi bi-plus-lg"></i><span>Novo chat</span>
+          </button>
+          <button type="button" className={modo === 'chat' ? 'ativo' : ''} aria-current={modo === 'chat' ? 'page' : undefined}
+            onClick={() => setModo('chat')} title="Criar o mapa conversando com a IA">
+            <i className="bi bi-chat-dots"></i><span>Chat com IA</span>
+          </button>
+          <button type="button" className={modo === 'manual' ? 'ativo' : ''} aria-current={modo === 'manual' ? 'page' : undefined}
+            onClick={() => { setModo('manual'); setOferecerTutorial(true); }} title="Configurar o mapa campo a campo">
+            <i className="bi bi-sliders"></i><span>Criar manualmente</span>
+          </button>
+          <button type="button" className={modo === 'mapas' ? 'ativo' : ''} aria-current={modo === 'mapas' ? 'page' : undefined}
+            onClick={() => setModo('mapas')} title="Mapas que você já gerou neste navegador">
+            <i className="bi bi-images"></i><span>Meus mapas</span>
+          </button>
+
+          <div className="nav-sep" role="separator"></div>
+          <button type="button" onClick={() => setExemplosAbertos(true)} title="Modelos de planilha para baixar">
+            <i className="bi bi-file-earmark-spreadsheet"></i><span>Planilhas de exemplo</span>
+          </button>
+        </nav>
+
+        <Chat ref={chatRef} ativo={modo === 'chat'} arrastando={arrastando} toast={toast} aoAjustarManual={ajustarManual}
+          aoFeedbackNegativo={setFeedback} aoMapaSalvo={mapaSalvo} />
+
+        <MeusMapas ativo={modo === 'mapas'} versao={versaoMapas} toast={toast} aoAjustarManual={ajustarManual} />
+
+        <div id="manual" hidden={modo !== 'manual'}>
         <aside id="sb">
           <div className="sb-head">
+            {/* No modo manual a navegação some (fica só painel + mapa); a volta ao chat é por aqui */}
+            <button type="button" className="sb-voltar" onClick={() => setModo('chat')}>
+              <i className="bi bi-arrow-left"></i>Voltar ao chat com IA
+            </button>
             <h6><i className="bi bi-sliders me-1"></i>Configurar mapa</h6>
             <small>Preencha de cima para baixo e clique em Gerar mapa.</small>
           </div>
@@ -212,6 +300,7 @@ export default function App() {
           aoBaixar={baixar} aoBaixarHtml={baixarHtml}
           aoEscolherArquivo={() => inputRef.current?.click()}
         />
+        </div>
       </div>
 
       <div id="tc" aria-live="polite">
@@ -219,8 +308,11 @@ export default function App() {
       </div>
 
       <ModalAjuda qual={modal} aoFechar={() => setModal(null)} />
+      <PlanilhasExemplo aberto={exemplosAbertos} aoFechar={fecharExemplos} />
+      <ModalFeedback contexto={feedback} aoFechar={fecharFeedback} toast={toast} />
       <Tutorial
         ref={tutorialRef}
+        autoAbrir={modo === 'manual' && oferecerTutorial}
         estado={estadoTutorial}
         abrirSecao={abrirSecao}
         aoConcluir={() => toast('Tutorial concluído! Agora você já sabe usar o sistema. 🎉', 'ok')}

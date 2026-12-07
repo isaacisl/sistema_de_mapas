@@ -3,7 +3,8 @@
   --blue: #003DA5;
   --blue-dk: #002d7a;
   --blue-lt: #1a56c4;
-  --sw: 340px
+  --sw: 340px;
+  --topo: 60px /* altura da barra azul do topo */
 }
 
 * {
@@ -26,7 +27,7 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  height: 52px;
+  height: var(--topo);
   background: var(--blue);
   display: flex;
   align-items: center;
@@ -35,7 +36,8 @@ body {
 }
 
 #topbar .logo img {
-  height: 42px
+  height: 52px;
+  width: auto
 }
 
 #topbar .sep {
@@ -55,7 +57,7 @@ body {
 /* LAYOUT */
 #wrap {
   display: flex;
-  padding-top: 52px;
+  padding-top: var(--topo);
   height: 100vh
 }
 
@@ -1305,3 +1307,1245 @@ hr.divider {
   outline: 2px solid #fff;
   outline-offset: 2px
 }
+/* ── NAVEGAÇÃO ENTRE MODOS (chat com IA / criar manualmente) ───────────────── */
+#nav {
+  width: 216px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid #dde3ec;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+
+#nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #3d4a5c;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative
+}
+
+#nav button i {
+  font-size: 16px;
+  color: #78909c
+}
+
+#nav button:hover {
+  background: #f0f4fa
+}
+
+#nav button.ativo {
+  background: #e8effa;
+  color: var(--blue)
+}
+
+#nav button.ativo i {
+  color: var(--blue)
+}
+
+#nav button.ativo::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--blue)
+}
+
+#nav .nav-novo {
+  border: 1px solid #c9d6ea;
+  color: var(--blue);
+  margin-bottom: 10px
+}
+
+#nav .nav-novo i {
+  color: var(--blue)
+}
+
+#nav button:focus-visible,
+#chat button:focus-visible,
+#chat textarea:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
+}
+
+#manual {
+  flex: 1;
+  display: flex;
+  min-width: 0
+}
+
+#manual[hidden],
+#chat[hidden] {
+  display: none
+}
+
+/* ── CHAT ─────────────────────────────────────────────────────────────────── */
+#chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f0f2f5
+}
+
+#chat-rolagem {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 20px 12px;
+  display: flex;
+  flex-direction: column
+}
+
+.chat-coluna {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto
+}
+
+#chat-rolagem>.chat-coluna {
+  flex: 1;
+  display: flex;
+  flex-direction: column
+}
+
+/* Tela inicial do chat: tudo no meio da tela, na horizontal e na vertical */
+#chat-vazio {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center
+}
+
+#chat-vazio h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -.3px;
+  margin-bottom: 10px
+}
+
+#chat-vazio p {
+  font-size: 15px;
+  color: #5a6474;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: 22px
+}
+
+#chat-vazio>p {
+  margin-left: auto;
+  margin-right: auto
+}
+
+
+
+
+#chat-msgs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px
+}
+
+.msg {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #1a2744
+}
+
+.msg-texto {
+  white-space: pre-wrap
+}
+
+.msg.usuario {
+  align-self: flex-end;
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px
+}
+
+.msg.usuario .msg-texto {
+  background: var(--blue);
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 14px 14px 4px 14px
+}
+
+.msg-anexo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #3d4a5c;
+  background: #fff;
+  border: 1px solid #d3dce9;
+  border-radius: 8px;
+  padding: 4px 10px
+}
+
+.msg.assistente {
+  align-self: stretch
+}
+
+.msg.erro .msg-texto {
+  color: #b71c1c;
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: inline-block
+}
+
+.msg.pensando {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5a6474;
+  font-size: 14px
+}
+
+.msg.pensando .spinner-border {
+  color: var(--blue)
+}
+
+/* O mapa dentro da resposta: uma prancha com as próprias ações */
+.prancha {
+  margin: 12px 0 0;
+  background: #fff;
+  border: 1px solid #d3dce9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(26, 39, 68, .06)
+}
+
+.prancha-img {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #fff;
+  cursor: zoom-in
+}
+
+.prancha-img img {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain
+}
+
+.prancha #avisos-panel {
+  margin: 0 14px 12px !important
+}
+
+.prancha-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid #e6ebf2;
+  background: #f8fafc
+}
+
+.prancha-acoes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid #c9d6ea;
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer
+}
+
+.prancha-acoes button:hover:not(:disabled) {
+  background: #eef3fb
+}
+
+.prancha-acoes button:disabled {
+  opacity: .55;
+  cursor: default
+}
+
+.prancha-acoes .ajustar {
+  margin-left: auto;
+  border-color: transparent;
+  background: transparent;
+  color: #3d4a5c
+}
+
+#chat-rodape {
+  padding: 8px 20px 14px;
+  background: linear-gradient(rgba(240, 242, 245, 0), #f0f2f5 30%)
+}
+
+#chat-caixa {
+  background: #fff;
+  border: 1px solid #c9d6ea;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 2px 10px rgba(26, 39, 68, .07)
+}
+
+#chat-caixa:focus-within {
+  border-color: var(--blue)
+}
+
+.chip-planilha {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 8px 4px;
+  padding: 4px 6px 4px 10px;
+  background: #eef3fb;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #1a2744;
+  max-width: 100%
+}
+
+.chip-planilha i {
+  color: var(--blue)
+}
+
+.chip-planilha .nome {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.chip-planilha .aba {
+  color: #5a6474
+}
+
+.chip-planilha button {
+  border: none;
+  background: transparent;
+  padding: 0 4px;
+  cursor: pointer;
+  color: #5a6474
+}
+
+.chat-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px
+}
+
+.chat-linha textarea {
+  flex: 1;
+  border: none;
+  resize: none;
+  outline: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 7px 4px;
+  color: #1a2744;
+  background: transparent;
+  max-height: 160px
+}
+
+.chat-linha textarea:focus-visible {
+  outline: none !important
+}
+
+.btn-anexar,
+.btn-enviar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer
+}
+
+.btn-anexar {
+  background: transparent;
+  color: #5a6474
+}
+
+.btn-anexar:hover {
+  background: #f0f4fa;
+  color: var(--blue)
+}
+
+.btn-enviar {
+  background: var(--blue);
+  color: #fff
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background: var(--blue-lt)
+}
+
+.btn-enviar:disabled {
+  background: #c9d3e2;
+  cursor: default
+}
+
+.chat-nota {
+  display: block;
+  text-align: center;
+  font-size: 11.5px;
+  color: #8a96a8;
+  margin-top: 7px
+}
+
+/* Seletor do modelo de IA, dentro da caixa de mensagem */
+.seletor-modelo {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center
+}
+
+.seletor-modelo-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5a72;
+  white-space: nowrap;
+  cursor: pointer
+}
+
+.seletor-modelo-botao .bi-stars {
+  color: var(--blue)
+}
+
+.seletor-modelo-botao .seta {
+  font-size: 10px
+}
+
+.seletor-modelo-botao:hover,
+.seletor-modelo-botao[aria-expanded="true"] {
+  background: #eef2f8
+}
+
+.seletor-modelo-botao:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px
+}
+
+.seletor-modelo-lista {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  width: 310px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d5deec;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 40, 100, .14)
+}
+
+.seletor-modelo-lista button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 32px 8px 10px;
+  cursor: pointer
+}
+
+.seletor-modelo-lista button:hover,
+.seletor-modelo-lista button:focus-visible {
+  background: #eef2f8;
+  outline: none
+}
+
+.seletor-modelo-lista .nome {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1d2b40
+}
+
+.seletor-modelo-lista .descricao {
+  font-size: 12px;
+  color: #6b778a
+}
+
+.seletor-modelo-lista .bi-check-lg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--blue);
+  font-size: 16px
+}
+
+.seletor-modelo-lista .rodape {
+  border-top: 1px solid #edf0f5;
+  margin-top: 4px;
+  padding: 7px 10px 3px;
+  font-size: 11px;
+  color: #8a96a8
+}
+
+@media (max-width: 600px) {
+  .seletor-modelo-botao {
+    font-size: 0;
+    gap: 2px
+  }
+
+  .seletor-modelo-botao .bi-stars {
+    font-size: 15px
+  }
+}
+
+.dica-arrastar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #6b778a
+}
+
+/* Aviso ao arrastar uma planilha sobre o chat (os eventos vão para o document) */
+#chat {
+  position: relative
+}
+
+#chat-soltar {
+  position: absolute;
+  inset: 12px;
+  z-index: 50;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(232, 238, 248, .92);
+  border: 2px dashed var(--blue);
+  border-radius: 16px
+}
+
+#chat-soltar div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue)
+}
+
+#chat-soltar i {
+  font-size: 44px
+}
+
+#chat-soltar strong {
+  font-size: 18px
+}
+
+#chat-soltar span {
+  font-size: 13px;
+  color: #5a6b85
+}
+
+#chat-ampliado {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(16, 24, 40, .82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out
+}
+
+#chat-ampliado img {
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  border-radius: 6px
+}
+
+/* Telas médias: navegação vira coluna de ícones */
+@media (max-width: 1200px) {
+  #nav {
+    width: 60px;
+    padding: 12px 8px
+  }
+
+  #nav button {
+    justify-content: center;
+    padding: 10px 0
+  }
+
+  #nav button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0)
+  }
+
+  #nav button.ativo::before {
+    left: -8px
+  }
+}
+
+/* Telas estreitas: navegação vira uma faixa no topo */
+@media (max-width: 900px) {
+  #nav {
+    width: 100%;
+    flex-direction: row;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid #dde3ec
+  }
+
+  #nav .nav-novo {
+    margin-bottom: 0
+  }
+
+  #nav button.ativo::before {
+    display: none
+  }
+
+  #manual {
+    flex-direction: column
+  }
+
+  #chat {
+    min-height: calc(100vh - var(--topo) - 58px)
+  }
+
+  #chat-vazio .boas-vindas h1 {
+    font-size: 24px
+  }
+
+  .ia-icone {
+    font-size: 22px
+  }
+
+  .boas-vindas-sub {
+    font-size: 15px
+  }
+
+  .msg.usuario {
+    max-width: 92%
+  }
+}
+
+#chat-msgs .msg {
+  scroll-margin-top: 16px
+}
+
+/* Boas-vindas do chat: selo de IA generativa + aviso de versão beta */
+.boas-vindas {
+  text-align: center;
+  margin-bottom: 24px
+}
+
+#chat-vazio .boas-vindas h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin-bottom: 6px
+}
+
+.boas-vindas-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #3d4a5c
+}
+
+.ia-icone {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--blue);
+  font-size: 26px;
+  line-height: 1
+}
+
+.ia-icone i {
+  animation: brilho 2.4s ease-in-out 1
+}
+
+@keyframes brilho {
+  0%, 100% { transform: scale(1) rotate(0) }
+  40% { transform: scale(1.18) rotate(-8deg) }
+}
+
+.selo-beta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #e8effa;
+  border: 1px solid #c9d6ea;
+  border-radius: 999px;
+  padding: 2px 9px
+}
+
+#chat-vazio .aviso-beta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #6b4e00;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  padding: 9px 12px;
+  max-width: 60ch;
+  margin: -8px auto 22px;
+  text-align: left
+}
+
+#chat-vazio .aviso-beta i {
+  margin-top: 1px
+}
+
+/* Modo manual: a navegação some e a volta ao chat fica no topo do painel */
+#nav[hidden] {
+  display: none
+}
+
+.sb-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 10px -6px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer
+}
+
+.sb-voltar:hover {
+  background: rgba(255, 255, 255, .24)
+}
+
+.sb-voltar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px
+}
+
+/* ── TOPO: logo com link para o portal e selo Beta ─────────────────────────── */
+#topbar a.logo {
+  display: flex;
+  align-items: center;
+  border-radius: 6px
+}
+
+#topbar a.logo:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px
+}
+
+.selo-beta-topo {
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  cursor: default
+}
+
+/* ── SIDEBAR: separador entre modos e atalhos ─────────────────────────────── */
+.nav-sep {
+  height: 1px;
+  background: #e3e8f0;
+  margin: 10px 4px
+}
+
+/* ── MODAIS (exemplos, feedback) ──────────────────────────────────────────── */
+.modal-cnm {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(0, 0, 0, .48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px
+}
+
+.modal-intro {
+  font-size: 13.5px;
+  color: #5a6474;
+  line-height: 1.55;
+  margin-bottom: 14px
+}
+
+.lista-exemplos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+.lista-exemplos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #dde3ec;
+  border-radius: 9px
+}
+
+.lista-exemplos li>i {
+  font-size: 22px;
+  color: var(--blue)
+}
+
+.lista-exemplos li div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #5a6474;
+  line-height: 1.4
+}
+
+.lista-exemplos li b {
+  color: #1a2744;
+  font-size: 14px
+}
+
+.btn-baixar-exemplo,
+.btn-pri,
+.btn-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none
+}
+
+.btn-baixar-exemplo,
+.btn-sec {
+  border: 1px solid #c9d6ea;
+  background: #fff;
+  color: var(--blue)
+}
+
+.btn-baixar-exemplo:hover,
+.btn-sec:hover {
+  background: #eef3fb
+}
+
+.btn-pri {
+  border: none;
+  background: var(--blue);
+  color: #fff
+}
+
+.btn-pri:hover:not(:disabled) {
+  background: var(--blue-lt)
+}
+
+.btn-pri:disabled {
+  background: #c9d3e2;
+  cursor: default
+}
+
+.form-feedback textarea {
+  font-size: 14px;
+  resize: vertical
+}
+
+.form-feedback-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px
+}
+
+/* ── AVALIAÇÃO 👍/👎 nos mapas do chat ─────────────────────────────────────── */
+.avaliacao {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: auto
+}
+
+.prancha-acoes .avaliacao button {
+  border-color: transparent;
+  background: transparent;
+  color: #5a6474;
+  padding: 6px 8px;
+  font-size: 15px
+}
+
+.prancha-acoes .avaliacao button:hover:not(:disabled) {
+  background: #eef3fb;
+  color: var(--blue)
+}
+
+.prancha-acoes .avaliacao button.marcado {
+  color: var(--blue);
+  opacity: 1
+}
+
+.prancha-acoes .avaliacao+.ajustar {
+  margin-left: 0
+}
+
+/* ── MEUS MAPAS ───────────────────────────────────────────────────────────── */
+#meus-mapas {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 28px 20px
+}
+
+#meus-mapas[hidden] {
+  display: none
+}
+
+.mm-coluna {
+  max-width: 1100px;
+  margin: 0 auto
+}
+
+.mm-cabecalho h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 6px
+}
+
+.mm-cabecalho p,
+.mm-vazio {
+  font-size: 14px;
+  color: #5a6474;
+  line-height: 1.55;
+  max-width: 75ch;
+  margin-bottom: 20px
+}
+
+.mm-grade {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px
+}
+
+.mm-cartao {
+  background: #fff;
+  border: 1px solid #d3dce9;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column
+}
+
+.mm-cartao img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+  padding: 8px;
+  border-bottom: 1px solid #e6ebf2
+}
+
+.mm-info {
+  padding: 10px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #5a6474;
+  min-width: 0
+}
+
+.mm-info b {
+  font-size: 14px;
+  color: #1a2744;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+.mm-arquivo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+.mm-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 12px 12px;
+  margin-top: auto
+}
+
+.mm-acoes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid #c9d6ea;
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer
+}
+
+.mm-acoes button:hover:not(:disabled) {
+  background: #eef3fb
+}
+
+.mm-acoes button:disabled {
+  opacity: .55;
+  cursor: default
+}
+
+.mm-acoes .mm-excluir {
+  margin-left: auto;
+  border-color: transparent;
+  color: #8a96a8
+}
+
+.mm-acoes .mm-excluir:hover:not(:disabled) {
+  background: #fdecea;
+  color: #b71c1c
+}
+
+#meus-mapas button:focus-visible,
+.modal-cnm button:focus-visible,
+.modal-cnm a:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
+}
+
+@media (max-width: 900px) {
+  .nav-sep {
+    width: 1px;
+    height: auto;
+    margin: 4px 6px
+  }
+
+  .lista-exemplos li {
+    flex-wrap: wrap
+  }
+}
+
+/* Lado direito do topo: tutorial (só no manual) + selo do modelo de IA */
+.topo-dir {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.topo-dir .btn-tutorial {
+  margin-left: 0
+}
+
+
+/* Frase de progresso do chat: cada troca entra com um fade curto (a key muda a cada frase) */
+.pensando-texto {
+  animation: progresso-entra .25s ease-out
+}
+
+@keyframes progresso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(3px)
+  }
+}
+
+/* Resposta da IA em destaque: cartão branco sobre o fundo cinza do chat (o usuário é o balão azul) */
+.msg.assistente:not(.erro):not(.pensando) .msg-texto {
+  background: #fff;
+  border: 1px solid #dde4ef;
+  border-radius: 4px 14px 14px 14px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 2px rgba(26, 39, 68, .05)
+}
+
+/* Texto da IA com formatação (negrito, listas): o espaçamento vem dos blocos, não do pre-wrap */
+.msg.assistente .msg-texto:has(.texto-formatado) {
+  white-space: normal
+}
+
+.texto-formatado > :first-child {
+  margin-top: 0
+}
+
+.texto-formatado > :last-child {
+  margin-bottom: 0
+}
+
+.texto-formatado p {
+  margin: 0 0 10px
+}
+
+.texto-formatado ul,
+.texto-formatado ol {
+  margin: 0 0 10px;
+  padding-left: 22px
+}
+
+.texto-formatado li {
+  margin-bottom: 4px
+}
+
+.texto-formatado li::marker {
+  color: var(--blue)
+}
+
+.texto-formatado strong {
+  font-weight: 700;
+  color: #0f1d3a
+}
+
+.texto-formatado code {
+  font-size: 13px;
+  background: #eef2f8;
+  color: #1a2744;
+  border-radius: 4px;
+  padding: 1px 5px
+}
+
+.texto-formatado .tf-titulo {
+  margin-top: 14px
+}
+
+/* Estrelas de IA ao lado de cada resposta (sem fundo, como nas boas-vindas) */
+.msg.assistente {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px
+}
+
+.msg-corpo {
+  flex: 1;
+  min-width: 0
+}
+
+.msg.usuario .msg-corpo {
+  display: contents
+}
+
+.msg-avatar {
+  flex-shrink: 0;
+  width: 26px;
+  display: flex;
+  justify-content: center;
+  padding-top: 9px;
+  color: var(--blue);
+  font-size: 19px;
+  line-height: 1
+}
+
+.msg.erro .msg-avatar {
+  color: #b71c1c
+}
+
+.msg.pensando .msg-avatar {
+  padding-top: 0
+}
+
+/* Enquanto a IA trabalha, as estrelas "respiram" */
+.msg-avatar.pulsando i {
+  display: inline-block;
+  animation: estrelas-pulsam 1.4s ease-in-out infinite
+}
+
+@keyframes estrelas-pulsam {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.9)
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08)
+  }
+}
+
+/* Filtros de linhas vindos do chat (modo manual, etapa Dados) */
+.filtros-ativos {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.filtros-ativos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  background: #eef3fb;
+  border: 1px solid #cfdcf2;
+  border-radius: 6px;
+  padding: 3px 4px 3px 8px;
+  color: #1d2b45;
+}
+.btn-tirar-filtro {
+  border: 0;
+  background: transparent;
+  color: #5a6474;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-tirar-filtro:hover { color: var(--blue); background: #dde7f7; }
+.btn-tirar-filtro:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }

@@ -5,13 +5,19 @@ App web: backend **100% Python** (Flask + GeoPandas + Matplotlib/Folium, só API
 detecta a coluna geográfica e gera mapa coroplético do Brasil por UF, região ou município:
 imagem estática (Matplotlib) ou mapa interativo (Folium).
 
+Modos na tela: **chat com IA** (padrão; `agente.py`), **criar manualmente** (o formulário) e
+**Meus mapas** (histórico). Sidebar também abre Planilhas de exemplo e Enviar feedback.
+
 ## Rodar
-- Uso normal: `python app.py` → http://localhost:5000. O Flask serve o front já compilado
+- Uso normal: `py app.py` (o `python` desta máquina é o 3.11, sem as dependências) → http://localhost:5000. O Flask serve o front já compilado
   de `static/dist/` (porta vem de `PORT`; servidor é o waitress).
 - Desenvolver o front: `python app.py` + `npm run dev` em `frontend/` → http://localhost:5173
-  (o Vite repassa `/analisar-csv`, `/gerar-mapa*` e `/static` para o Flask).
+  (o Vite repassa `/analisar-csv`, `/gerar-mapa*`, `/chat` e `/static` para o Flask).
+- Chat com IA precisa de `ANTHROPIC_API_KEY` no ambiente (Render, VPS e local). Sem ela o
+  chat responde "A IA não está configurada"; o modo manual funciona normalmente.
 - **Mudou algo em `frontend/`? Rode `npm run build` em `frontend/` e commite `static/dist/`.**
   O Render e a VPS não têm Node: eles servem o build que está no Git.
+- Planilhas de exemplo (`static/exemplos/`) saem de `py preparar_exemplos.py` (27 capitais, estados, regiões).
 - Trocou os shapefiles do IBGE de ano → `python preparar_geodata.py` regenera `geodata/*.parquet`.
 
 ## Deploy
@@ -26,6 +32,26 @@ imagem estática (Matplotlib) ou mapa interativo (Folium).
 | `/analisar-csv` | lê a planilha, lista abas, detecta coluna geo (`_detectar_geo`) e colunas |
 | `/gerar-mapa` | mapa estático (`_gerar_choropleth_csv` → `_renderizar`, Matplotlib); com `exportar=true` devolve o arquivo PNG/SVG |
 | `/gerar-mapa-html` | mapa interativo Folium (import do folium é tardio, dentro da rota) |
+| `/chat/planilha` | salva a planilha do chat numa pasta temporária (6 h) e devolve um id |
+| `/chat` | roda o agente (`agente.responder`) com histórico + id da planilha + config do mapa na tela; responde em partes (NDJSON): `progresso` a cada etapa do agente, depois `fim` ou `erro` |
+| `/feedback` | 👍/👎 dos mapas do chat e feedback geral → uma linha em `feedback/feedback.jsonl` (fora do Git; no Render some a cada deploy) |
+
+## Agente de IA (agente.py)
+- Tool Runner do SDK `anthropic` (modelo `MODELO`, hoje `claude-opus-5-5`); tools: `gerar_mapa`,
+  `descrever_coluna`, `ver_aba`. O resumo da planilha vai no prompt de sistema.
+- O agente só escolhe a **config no formato do front** (`CONFIG_INICIAL`); `config_para_form` é o
+  espelho de `montarFormData` (api.js): **mudou um, muda o outro**. Por isso o mapa do chat abre
+  em "Ajustar manualmente" e baixa PNG/SVG pelas rotas de sempre.
+- app.py injeta as funções do pipeline (`agente.Pipeline`); agente.py não importa app.py.
+- Seletor de modelo na caixa do chat: nomes de fachada "Meridiano 1" (Opus) e "Meridiano 1 Ágil"
+  (Sonnet). Lista em `agente.MODELOS` e `MODELOS_IA` (api.js): **mudou um, muda o outro**.
+- O histórico vai do front a cada mensagem (só texto); o servidor não guarda conversa.
+- Cada mensagem loga no console os tokens gastos (`[agente] ...`).
+
+Filtros de linhas (`filtros` na config: `[{coluna, operador, valor|valores}]`) são aplicados por
+`_aplicar_filtros` nas duas rotas de mapa; o agente preenche, o modo manual só mostra e remove
+(etapa Dados). Legenda "Nome e valor" (uma linha por área, máx. `LIMITE_NOME_VALOR`) é montada
+em `_renderizar` depois do plot.
 
 Leitura de planilha: `_ler_csv` → `_detectar_linha_cabecalho` (cabeçalho fora da linha 1)
 → `_limpar_colunas_vazias` → `_tratar_numeros_br` (vírgula decimal, ponto de milhar).
@@ -33,7 +59,10 @@ Leitura de planilha: `_ler_csv` → `_detectar_linha_cabecalho` (cabeçalho fora
 ## Front (frontend/src)
 | Arquivo | Papel |
 |---|---|
-| `App.jsx` | estado (config, arquivo, resultado), gerar/baixar, atalhos (Ctrl+Enter, Esc) |
+| `App.jsx` | modo (chat/manual), estado do modo manual (config, arquivo, resultado), gerar/baixar, atalhos |
+| `componentes/Chat.jsx` | chat com a IA: anexo, mensagens, mapa na resposta, 👍/👎, "Ajustar manualmente". `TextoFormatado.jsx` mostra o markdown simples da IA (sem innerHTML) |
+| `historico.js` + `componentes/MeusMapas.jsx` | "Meus mapas": últimos 30 mapas (chat e manual) no IndexedDB do navegador, com a planilha, para baixar/ajustar depois |
+| `componentes/Modal.jsx`, `Feedback.jsx`, `PlanilhasExemplo.jsx` | modal base, feedback e download dos modelos de planilha |
 | `api.js` | `CONFIG_INICIAL` e chamadas ao Flask. **Nomes dos campos = os que `_extrair_params` lê** |
 | `dados.js` | paletas, cores, fontes, UFs, prévias de legenda |
 | `componentes/` | `EtapaPlanilha`, `EtapaDados`, `EtapaAparencia`, `AjustesOpcionais` (linhas/legenda/título), `RodapeGerar`, `AreaMapa`, `Tutorial`, `ModalAjuda`, `Basicos` |

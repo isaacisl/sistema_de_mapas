@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 
 // Rotas do Flask que o front chama (em dev, o Vite repassa para o Flask na porta 5000)
 const FLASK = 'http://127.0.0.1:5000';
-const ROTAS_API = ['/analisar-csv', '/gerar-mapa', '/gerar-mapa-html', '/static'];
+const ROTAS_API = ['/analisar-csv', '/gerar-mapa', '/gerar-mapa-html', '/chat', '/feedback', '/static'];
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],

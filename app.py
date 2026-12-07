@@ -2,9 +2,13 @@ import os
 import io
 import json
 import threading
+import re
+import queue
+import time
 import unicodedata
 import base64
 
+import numpy as np
 import pandas as pd
 import geopandas as gpd
 import matplotlib
@@ -13,6 +17,10 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 from matplotlib.patches import Patch
 from flask import Flask, request, jsonify, send_file, send_from_directory
+from werkzeug.datastructures import FileStorage
+import anthropic
+
+import agente
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024
@@ -109,37 +117,42 @@ def analisar_csv():
         return jsonify({"erro": f"Erro ao ler arquivo: {e}"}), 400
 
     try:
-        nivel_detectado, col_geo = _detectar_geo(df)
-        valores_unicos = {}
-        for col in df.columns:
-            try:
-                unicos = df[col].dropna().unique()
-                if len(unicos) <= 50:
-                    valores_unicos[col] = [_fmt_cat(v) for v in unicos]
-            except Exception:
-                pass
-        amostra = []
-        try:
-            amostra = [
-                {k: (v if isinstance(v, (str, int, float, bool)) or v is None else str(v))
-                 for k, v in row.items()}
-                for row in df.head(3).fillna("").to_dict(orient="records")
-            ]
-        except Exception:
-            pass
-        return jsonify({
-            "colunas":         df.columns.tolist(),
-            "numericas":       df.select_dtypes("number").columns.tolist(),
-            "nivel_detectado": nivel_detectado,
-            "col_geo":         col_geo,
-            "total_linhas":    len(df),
-            "amostra":         amostra,
-            "valores_unicos":  valores_unicos,
-            "abas":            abas,
-            "aba_atual":       aba_atual,
-        })
+        resumo = _resumo_planilha(df)
+        resumo.update(abas=abas, aba_atual=aba_atual)
+        return jsonify(resumo)
     except Exception as e:
         return jsonify({"erro": f"Erro ao processar arquivo: {e}"}), 400
+
+
+def _resumo_planilha(df):
+    """Colunas, tipos, amostra e coluna geo detectada. Usado pelo modo manual e pelo agente."""
+    nivel_detectado, col_geo = _detectar_geo(df)
+    valores_unicos = {}
+    for col in df.columns:
+        try:
+            unicos = df[col].dropna().unique()
+            if len(unicos) <= 50:
+                valores_unicos[col] = [_fmt_cat(v) for v in unicos]
+        except Exception:
+            pass
+    amostra = []
+    try:
+        amostra = [
+            {k: (v if isinstance(v, (str, int, float, bool)) or v is None else str(v))
+             for k, v in row.items()}
+            for row in df.head(3).fillna("").to_dict(orient="records")
+        ]
+    except Exception:
+        pass
+    return {
+        "colunas":         df.columns.tolist(),
+        "numericas":       df.select_dtypes("number").columns.tolist(),
+        "nivel_detectado": nivel_detectado,
+        "col_geo":         col_geo,
+        "total_linhas":    len(df),
+        "amostra":         amostra,
+        "valores_unicos":  valores_unicos,
+    }
 
 
 
@@ -172,6 +185,7 @@ def gerar_mapa_html():
     agregacao = params["agregacao"]
 
     try:
+        df = _aplicar_filtros(df, params.pop("filtros", None))
         gdf = get_gdf("uf" if nivel == "regiao" else nivel).copy()
         if nivel == "regiao":
             gdf["_dk"] = gdf["NM_REGIAO"].apply(normalizar)
@@ -188,6 +202,7 @@ def gerar_mapa_html():
             except: return str(v).strip()
 
         df["_csv_norm"] = df[col_geo].apply(_limpar_ibge).apply(normalizar)
+        chaves = _usar_nome_uf(df, col_geo, gdf, nivel) or chaves
 
         if nivel == "uf":
             sample = [s for s in df["_csv_norm"].dropna().unique() if str(s).strip() != ""][:20]
@@ -346,6 +361,156 @@ def gerar_mapa():
     return jsonify(resp)
 
 
+# ── Chat com IA (lógica do agente em agente.py) ────────────────────────────────
+# A planilha é enviada uma vez (/chat/planilha) e fica numa pasta temporária; cada
+# mensagem (/chat) manda só o id dela, o histórico do chat e a config do mapa na tela.
+
+_cache_df      = {}   # (caminho, aba) -> DataFrame já lido, para não reler a cada mensagem
+_cache_df_lock = threading.Lock()
+MAX_CACHE_DF   = 4
+
+
+def _ler_planilha_salva(caminho, nome, aba):
+    chave = (caminho, aba)
+    with _cache_df_lock:
+        if chave in _cache_df:
+            return _cache_df[chave].copy()
+    with open(caminho, "rb") as fh:
+        df = _ler_csv(FileStorage(stream=fh, filename=nome), sheet_name=aba)
+    df = _tratar_numeros_br(df)
+    with _cache_df_lock:
+        if len(_cache_df) >= MAX_CACHE_DF:
+            _cache_df.pop(next(iter(_cache_df)))   # descarta o mais antigo
+        _cache_df[chave] = df
+    return df.copy()
+
+
+def _listar_abas_salva(caminho, nome):
+    with open(caminho, "rb") as fh:
+        return _listar_abas(fh.read(), nome.lower())
+
+
+def _gerar_png_config(df, config):
+    """Gera o PNG a partir da config do front (mesmo caminho do modo manual)."""
+    params = _extrair_params(agente.config_para_form(config))
+    params["col_geo"]   = config["colGeo"]
+    params["col_valor"] = config["colValor"]
+    return _gerar_choropleth_csv(df, **params)
+
+
+_PIPELINE = agente.Pipeline(
+    ler_planilha=_ler_planilha_salva,
+    resumir=_resumo_planilha,
+    listar_abas=_listar_abas_salva,
+    gerar_png=_gerar_png_config,
+)
+
+
+@app.route("/chat/planilha", methods=["POST"])
+def chat_planilha():
+    arquivo = request.files.get("arquivo")
+    if not arquivo:
+        return jsonify({"erro": "Nenhum arquivo enviado"}), 400
+    try:
+        return jsonify(agente.salvar_planilha(arquivo))
+    except ValueError as e:
+        return jsonify({"erro": str(e)}), 400
+
+
+def _mensagem_erro_chat(e: Exception) -> str:
+    """Erro do agente → frase para o usuário (a resposta já começou, então não há status HTTP)."""
+    if isinstance(e, agente.IANaoConfigurada):
+        return "A IA não está configurada no servidor (falta a chave ANTHROPIC_API_KEY)."
+    if isinstance(e, (anthropic.AuthenticationError, anthropic.PermissionDeniedError)):
+        print(f"[chat] chave recusada: {e}")
+        return "A chave da IA foi recusada (inválida ou sem permissão). Confira a ANTHROPIC_API_KEY."
+    if isinstance(e, anthropic.RateLimitError):
+        return "Muitos pedidos à IA agora. Espere um minuto e tente de novo."
+    if isinstance(e, (anthropic.APIConnectionError, anthropic.APIStatusError)):
+        print(f"[chat] erro da API: {e}")
+        return "A IA está indisponível no momento. Tente de novo em instantes."
+    import traceback; traceback.print_exception(e)
+    return f"Erro ao processar a mensagem: {e}"
+
+
+@app.route("/chat", methods=["POST"])
+def chat():
+    """Responde em partes (NDJSON, uma linha JSON por evento) para o front mostrar o progresso:
+    {"tipo": "progresso", "texto"} ... e por fim {"tipo": "fim", "texto", "mapa", "aba"}
+    ou {"tipo": "erro", "erro"}. O agente roda numa thread e avisa por uma fila."""
+    d = request.get_json(silent=True) or {}
+    fila = queue.Queue()
+
+    def rodar():
+        try:
+            r = agente.responder(
+                mensagens=d.get("mensagens") or [],
+                planilha=d.get("planilha"),
+                config_base=d.get("config") or {},
+                tem_mapa=bool(d.get("tem_mapa")),
+                pipeline=_PIPELINE,
+                modelo=str(d.get("modelo") or agente.MODELO_PADRAO),
+                avisar=lambda texto: fila.put({"tipo": "progresso", "texto": texto}),
+            )
+            mapa = None
+            if r["mapa"]:
+                mapa = {
+                    "imagem": "data:image/png;base64," + base64.b64encode(r["mapa"]["png"]).decode(),
+                    "avisos": r["mapa"]["avisos"],
+                    "config": r["mapa"]["config"],
+                }
+            fila.put({"tipo": "fim", "texto": r["texto"], "mapa": mapa, "aba": r["aba"]})
+        except Exception as e:
+            fila.put({"tipo": "erro", "erro": _mensagem_erro_chat(e)})
+
+    threading.Thread(target=rodar, daemon=True).start()
+
+    def eventos():
+        while True:
+            ev = fila.get()
+            yield json.dumps(ev, ensure_ascii=False, default=str) + "\n"
+            if ev["tipo"] in ("fim", "erro"):
+                return
+
+    return app.response_class(eventos(), mimetype="application/x-ndjson", headers={
+        "Cache-Control": "no-cache",
+        "X-Accel-Buffering": "no",   # proxies (nginx/Render) não devem segurar as partes
+    })
+
+
+# ── Feedback (versão beta) ─────────────────────────────────────────────────────
+# Cada avaliação vira uma linha em feedback/feedback.jsonl (fora do Git). Guarda o pedido,
+# a resposta e a config do mapa, nunca a planilha. Atenção: no Render (plano free) o disco
+# é apagado a cada deploy/reinício; na VPS o arquivo fica.
+FEEDBACK_DIR = os.path.join(BASE_DIR, "feedback")
+_feedback_lock = threading.Lock()
+
+
+@app.route("/feedback", methods=["POST"])
+def feedback():
+    d = request.get_json(silent=True) or {}
+    tipo = d.get("tipo")
+    if tipo not in ("positivo", "negativo", "geral"):
+        return jsonify({"erro": "Tipo de feedback inválido"}), 400
+    corta = lambda v, n: str(v or "")[:n]
+    registro = {
+        "quando":     time.strftime("%Y-%m-%d %H:%M:%S"),
+        "tipo":       tipo,
+        "comentario": corta(d.get("comentario"), 2000),
+        "pedido":     corta(d.get("pedido"), 2000),
+        "resposta":   corta(d.get("resposta"), 2000),
+        "config":     d.get("config") if isinstance(d.get("config"), dict) else None,
+        "modo":       corta(d.get("modo"), 20),
+    }
+    if tipo == "geral" and not registro["comentario"].strip():
+        return jsonify({"erro": "Escreva o seu comentário"}), 400
+    os.makedirs(FEEDBACK_DIR, exist_ok=True)
+    with _feedback_lock, open(os.path.join(FEEDBACK_DIR, "feedback.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    print(f"[feedback] {tipo}: {registro['comentario'][:80]}")
+    return jsonify({"ok": True})
+
+
 
 # ── Helpers de parsing ─────────────────────────────────────────────────────────
 
@@ -367,7 +532,7 @@ def _extrair_params(form):
         palette       = f("palette", "Blues"),
         # linha municípios
         show_mun      = fb("show_mun"),
-        esp_mun       = ff("esp_mun", 0.3),
+        esp_mun       = ff("esp_mun", 0.02),
         cor_mun       = f("cor_mun", "black"),
         # linha UF
         show_uf       = fb("show_uf"),
@@ -406,8 +571,9 @@ def _extrair_params(form):
         leg_fonte     = f("leg_fonte", "DejaVu Sans"),
         leg_tam       = fi("leg_tam", 9),
         cat_cores     = json.loads(f("cat_cores", "{}") or "{}"),
-        sem_dado_hachura = fb("sem_dado_hachura", True),
-        cor_sem_dado  = f("cor_sem_dado", "#d9d9d9"),
+        filtros       = json.loads(f("filtros", "[]") or "[]"),
+        sem_dado_hachura = fb("sem_dado_hachura", False),
+        cor_sem_dado  = f("cor_sem_dado", "#f0f0f0"),
         cor_hachura   = f("cor_hachura", "#999999"),
         dpi           = 300 if fb("exportar") else 120,
     )
@@ -415,7 +581,138 @@ def _extrair_params(form):
 
 # ── Geração de coroplético ─────────────────────────────────────────────────────
 
+SIGLAS_UF = {"AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA",
+             "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"}
+
+# "Acrelândia/AC", "Acrelândia - AC", "Acrelândia (AC)", "Acrelândia, AC" → ("Acrelândia", "AC").
+# O nome pode ter hífen ("Embu-Guaçu/SP"): o regex pega a ÚLTIMA sigla de 2 letras no fim.
+_RE_NOME_UF = re.compile(r"^\s*(.+?)\s*(?:/|-|–|,|\()\s*([A-Za-z]{2})\s*\)?\s*$")
+
+
+def _separar_nome_uf(v):
+    """Devolve (nome, SIGLA) se o texto for "Município/UF" (ou - , ( )); senão None."""
+    m = _RE_NOME_UF.match(str(v))
+    if m and m.group(2).upper() in SIGLAS_UF:
+        return m.group(1), m.group(2).upper()
+    return None
+
+
+def _parece_nome_uf(serie, minimo=0.8) -> bool:
+    """A coluna está no formato "Município/UF"? (≥ 80% de uma amostra, ignorando vazios)."""
+    amostra = [v for v in serie.dropna().astype(str).str.strip().unique()[:200] if v]
+    if not amostra:
+        return False
+    return sum(_separar_nome_uf(v) is not None for v in amostra) / len(amostra) >= minimo
+
+
+# ── Filtros de linhas ("só prefeitos", "só 2024", "população > 50 mil") ───────
+# Genéricos: qualquer coluna, qualquer valor. Fazem parte da config do mapa (campo "filtros"),
+# então PNG/SVG, mapa interativo e "Ajustar manualmente" refazem o MESMO mapa da tela.
+# Cada filtro: {"coluna", "operador", "valor"} ou {"coluna", "operador", "valores": [...]}.
+OPERADORES_FILTRO = ("igual", "diferente", "um_de", "nenhum_de", "maior", "maior_igual",
+                     "menor", "menor_igual", "entre", "contem", "nao_contem")
+
+
+def _txt_celula(v) -> str:
+    """Texto comparável de uma célula: sem acento, minúsculo; 2024.0 vira "2024"."""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return normalizar(str(v))
+
+
+def _numero(v):
+    try:
+        return float(str(v).replace(",", ".")) if not isinstance(v, (int, float)) else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _descrever_filtro(f) -> str:
+    vals = f.get("valores") if f.get("valores") is not None else [f.get("valor")]
+    return f"{f.get('coluna')} {f.get('operador', 'igual')} {', '.join(map(str, vals))}"
+
+
+def _aplicar_filtros(df, filtros):
+    """Mantém só as linhas que passam em TODOS os filtros. Erro claro (ValueError) se a coluna
+    não existe, se o operador não serve, ou se um filtro elimina todas as linhas (mostra os
+    valores que existem, para quem pediu — usuário ou IA — corrigir)."""
+    if not filtros:
+        return df
+    mask = pd.Series(True, index=df.index)
+    for f in filtros:
+        col, op = f.get("coluna"), f.get("operador") or "igual"
+        if col not in df.columns:
+            raise ValueError(f"Filtro: a coluna '{col}' não existe. Colunas: {list(df.columns)}")
+        if op not in OPERADORES_FILTRO:
+            raise ValueError(f"Filtro: operador '{op}' inválido. Use um de: {', '.join(OPERADORES_FILTRO)}")
+        vals = f.get("valores") if f.get("valores") is not None else [f.get("valor")]
+        vals = [v for v in vals if v is not None and str(v).strip() != ""]
+        if not vals:
+            raise ValueError(f"Filtro em '{col}' sem valor.")
+        s = df[col]
+        num = pd.to_numeric(s, errors="coerce")
+        nums = [n for n in (_numero(v) for v in vals) if n is not None]
+
+        if op in ("igual", "diferente", "um_de", "nenhum_de"):
+            alvo = {_txt_celula(v) for v in vals}
+            m = s.map(lambda x: pd.notna(x) and _txt_celula(x) in alvo)
+            if nums:
+                m = m | num.isin(nums)
+            if op in ("diferente", "nenhum_de"):
+                m = ~m
+        elif op in ("contem", "nao_contem"):
+            partes = [normalizar(str(v)) for v in vals]
+            m = s.map(lambda x: pd.notna(x) and any(p in _txt_celula(x) for p in partes))
+            if op == "nao_contem":
+                m = ~m
+        else:
+            if num.notna().sum() == 0:
+                raise ValueError(f"Filtro: a coluna '{col}' não é numérica; '{op}' só vale para números.")
+            if len(nums) < (2 if op == "entre" else 1):
+                raise ValueError(f"Filtro em '{col}': '{op}' precisa de "
+                                 f"{'dois números (mínimo e máximo)' if op == 'entre' else 'um número'}.")
+            if op == "entre":
+                lo, hi = min(nums[:2]), max(nums[:2])
+                m = (num >= lo) & (num <= hi)
+            else:
+                n = nums[0]
+                m = {"maior": num > n, "maior_igual": num >= n,
+                     "menor": num < n, "menor_igual": num <= n}[op]
+        m = m.fillna(False).astype(bool)
+
+        if not (mask & m).any():
+            existentes = s.dropna().map(lambda x: str(int(x)) if isinstance(x, float) and x.is_integer() else str(x))
+            exemplos = ", ".join(existentes.value_counts().index[:15])
+            raise ValueError(f"Nenhuma linha passou no filtro '{_descrever_filtro(f)}'"
+                             f"{' (junto com os anteriores)' if not mask.all() else ''}. "
+                             f"Valores que existem em '{col}': {exemplos}")
+        mask &= m
+    return df[mask].copy()
+
+
+def _usar_nome_uf(df, col_geo, gdf, nivel):
+    """Município escrito como "Nome/UF": troca a chave de ligação por nome + UF.
+
+    Além de funcionar com esse formato, resolve os ~500 municípios com nome repetido no país
+    (só pelo nome, pintaria todos os homônimos). Altera df["_csv_norm"] e gdf["_NOME_UF"] e
+    devolve as chaves a testar, ou None se a coluna não está nesse formato.
+    """
+    if nivel != "municipio" or not _parece_nome_uf(df[col_geo]):
+        return None
+
+    def _chave(v):
+        par = _separar_nome_uf(v) if pd.notna(v) else None
+        return f"{normalizar(par[0])}|{par[1].lower()}" if par else ""
+
+    df["_csv_norm"] = df[col_geo].apply(_chave)
+    gdf["_NOME_UF"] = gdf["NM_MUN"].astype(str).apply(normalizar) + "|" + gdf["SIGLA_UF"].astype(str).str.lower()
+    return ["_NOME_UF"]
+
+
 def _gerar_choropleth_csv(df, nivel, col_geo, col_valor, agregacao, **kw):
+    filtros = kw.pop("filtros", None)
+    linhas_antes = len(df)
+    df = _aplicar_filtros(df, filtros)
     is_cat = kw.get("tipo_viz") == "categorico"
     gdf = get_gdf("uf" if nivel == "regiao" else nivel).copy()
 
@@ -437,6 +734,8 @@ def _gerar_choropleth_csv(df, nivel, col_geo, col_valor, agregacao, **kw):
             return str(v).strip()
 
     df["_csv_norm"] = df[col_geo].apply(_limpar_ibge).apply(normalizar)
+
+    chaves = _usar_nome_uf(df, col_geo, gdf, nivel) or chaves
 
     # Se nivel=UF e os valores parecem código IBGE de 6-7 dígitos de município,
     # extrai os 2 primeiros dígitos para obter o código da UF
@@ -492,7 +791,7 @@ def _gerar_choropleth_csv(df, nivel, col_geo, col_valor, agregacao, **kw):
     csv_keys = set(df["_csv_norm"].unique()) - {"", "nan"}
     unmatched_norm = csv_keys - gdf_keys
     # Mapeia chave normalizada de volta para o valor original
-    orig_map = {normalizar(str(v)): str(v) for v in df[col_geo].dropna().unique()}
+    orig_map = dict(zip(df["_csv_norm"], df[col_geo].astype(str)))
     unmatched_orig = sorted(orig_map.get(k, k) for k in unmatched_norm)
 
     merged = gdf.merge(dados, on="_key_norm", how="left")
@@ -549,7 +848,12 @@ def _gerar_choropleth_csv(df, nivel, col_geo, col_valor, agregacao, **kw):
     if sem_dado_nomes:
         avisos["sem_dado"] = sem_dado_nomes
 
-    png = _renderizar(merged, "valor", nome_val, nivel=nivel, **kw)
+    diag = {}
+    png = _renderizar(merged, "valor", nome_val, nivel=nivel, diag=diag, **kw)
+    if diag:
+        avisos["diagnostico"] = diag   # para o agente de IA conferir o mapa (a tela ignora)
+    if filtros:
+        avisos["filtro"] = {"linhas_antes": linhas_antes, "linhas_depois": len(df)}
     return png, avisos
 
 
@@ -581,6 +885,84 @@ def _filtrar(gdf, filtro_uf, filtro_regiao):
     return gdf.copy()
 
 
+# Paletas sequenciais que começam no (quase) branco: a faixa mais clara se confundiria com
+# o fundo e com as áreas sem dado (#f0f0f0). Começam a 18% da escala, já com um tom visível.
+_PALETAS_DO_BRANCO = {"Blues", "Reds", "Greens", "Oranges", "Purples", "YlOrRd", "YlGnBu", "RdPu"}
+
+
+def _paleta_sem_branco(nome):
+    if nome not in _PALETAS_DO_BRANCO:
+        return nome
+    base = matplotlib.colormaps[nome]
+    return mcolors.LinearSegmentedColormap.from_list(f"{nome}_cnm", base(np.linspace(0.18, 1.0, 256)))
+
+
+LIMITE_NOME_VALOR = 30   # máximo de linhas na legenda "Nome e valor"
+
+
+def _nome_area(linha, nivel):
+    """Nome legível de uma área do mapa: região, estado ou "Município/UF"."""
+    if nivel == "regiao":
+        return str(linha.get("NM_REGIAO", ""))
+    if nivel == "uf":
+        return str(linha.get("NM_UF", linha.get("SIGLA_UF", "")))
+    nome, uf = linha.get("NM_MUN", ""), linha.get("SIGLA_UF", "")
+    return f"{nome}/{uf}" if uf else str(nome)
+
+
+def _fmt_valor_br(v):
+    """Número no formato brasileiro: 1.234 / 1.234,5."""
+    v = float(v)
+    if v.is_integer():
+        return f"{int(v):,}".replace(",", ".")
+    return f"{v:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _diagnostico_cores(merged, col_plot, col_render, escala, norm_log, vmin, vmax,
+                       scheme, contagem_counts, tipo_legenda, k):
+    """Como as áreas se distribuíram nas cores do mapa (para o agente de IA julgar o resultado).
+
+    Devolve estatísticas do valor pintado por área e "faixas": % de áreas em cada cor, da mais
+    clara à mais escura. Com legenda por faixas, uma faixa = uma cor; na Contínua, divide a
+    paleta em 5 partes iguais. Um mapa "lavado" tem quase tudo na primeira.
+    """
+    v = pd.to_numeric(merged[col_plot], errors="coerce")
+    r = pd.to_numeric(merged[col_render], errors="coerce")
+    com = v.notna()
+    n = int(com.sum())
+    if n == 0:
+        return {}
+    vv = v[com]
+    info = {
+        "areas_com_dado": n, "areas_sem_dado": int((~com).sum()),
+        "minimo": float(vv.min()), "mediana": float(vv.median()),
+        "p90": float(vv.quantile(.9)), "maximo": float(vv.max()),
+        "zeros_pct": round(100 * float((vv == 0).mean()), 1),
+        "valores_distintos": int(vv.nunique()),
+    }
+    rr = r[com].values
+    if scheme:
+        if contagem_counts is not None:
+            counts = list(contagem_counts)
+        else:
+            import mapclassify as _mc
+            _cls = {"quantiles": _mc.Quantiles, "equal_interval": _mc.EqualInterval}.get(scheme)
+            counts = list(_cls(rr, k=k).counts) if _cls else []
+        modo = "faixas"
+    else:
+        if escala == "proporcional":
+            pos = rr
+        elif norm_log is not None:
+            pos = np.asarray(norm_log(rr), dtype=float)
+        else:
+            pos = (rr - vmin) / (vmax - vmin) if vmax > vmin else np.zeros(len(rr))
+        counts = list(np.histogram(np.clip(pos, 0, 1), bins=5, range=(0, 1))[0])
+        modo = "paleta em 5 partes"
+    total = sum(counts) or 1
+    info["cores"] = {"modo": modo, "pct_areas_por_cor": [round(100 * c / total, 1) for c in counts]}
+    return info
+
+
 def _renderizar(merged, col_plot, nome_val,
                 palette, escala_cor, tipo_viz,
                 tipo_legenda, orient_leg, loc_leg, k_legenda,
@@ -595,8 +977,9 @@ def _renderizar(merged, col_plot, nome_val,
                 leg_labels=None,
                 leg_fonte="DejaVu Sans", leg_tam=9,
                 cat_cores=None,
-                sem_dado_hachura=True,
-                cor_sem_dado="#d9d9d9", cor_hachura="#999999",
+                sem_dado_hachura=False,
+                cor_sem_dado="#f0f0f0", cor_hachura="#999999",
+                diag=None,
                 dpi=120, formato_export="png", nivel="municipio", **_):
 
     # Nome das áreas usado nas legendas "Contagem" e "Faixa e Contagem"
@@ -749,7 +1132,7 @@ def _renderizar(merged, col_plot, nome_val,
             norm_log = mcolors.LogNorm(vmin=max(vmin_data, 1e-9), vmax=vmax_data)
 
         kw_plot = {
-            "column": col_plot_render, "cmap": palette,
+            "column": col_plot_render, "cmap": _paleta_sem_branco(palette),
             "linewidth": esp_mun, "edgecolor": edge,
             "ax": ax, "missing_kwds": missing, "aspect": None,
         }
@@ -777,6 +1160,12 @@ def _renderizar(merged, col_plot, nome_val,
                 leg["orientation"] = "horizontal"
                 leg["pad"] = 0.04
             kw_plot["legend_kwds"] = leg
+        elif tipo_legenda == "Nome e valor":
+            # Cores contínuas; a legenda (uma linha por área) é montada depois do plot
+            kw_plot["legend"] = False
+            if not norm_log:
+                kw_plot["vmin"] = vmin_data
+                kw_plot["vmax"] = vmax_data
         else:
             # Classificado (ou fallback automático de dados assimétricos)
             # "Contagem" usa Natural Breaks e depois injeta contagem em cada faixa
@@ -811,8 +1200,60 @@ def _renderizar(merged, col_plot, nome_val,
                 kw_plot["scheme"] = _scheme
                 kw_plot["k"]      = k_legenda
 
+        # Com faixas (scheme), cada área é pintada pelo NÚMERO da faixa (0, 1, 2…), espalhado
+        # na paleta. A LogNorm é só para a legenda Contínua: aplicada às faixas, log(0) não
+        # existe (faixa 0 ficava sem cor, bolinha preta na legenda) e as demais ficavam
+        # espremidas no início da paleta (mapa quase branco). A assimetria já é tratada
+        # pelos cortes do Natural Breaks.
+        if "scheme" in kw_plot:
+            kw_plot.pop("norm", None)
+
+        def _faixa_real(bins, i):
+            """Rótulo "mín–máx" da faixa i com os valores ORIGINAIS das áreas que caíram nela.
+            Usado na escala proporcional, em que os cortes (bins) estão no ranking 0→1."""
+            _r = pd.to_numeric(merged[col_plot_render], errors="coerce")
+            _o = pd.to_numeric(merged[col_plot], errors="coerce")
+            _na_faixa = (_r <= bins[i]) & ((_r > bins[i - 1]) if i > 0 else _r.notna())
+            _v = _o[_na_faixa].dropna()
+            if _v.empty:
+                return "—"
+            lo, hi = float(_v.min()), float(_v.max())
+            _f = (lambda x: f"{int(x)}") if lo.is_integer() and hi.is_integer() else (lambda x: f"{x:.1f}")
+            return _f(lo) if lo == hi else f"{_f(lo)}–{_f(hi)}"
+
         try:
             merged.plot(**kw_plot)
+            if diag is not None:
+                try:
+                    diag.update(_diagnostico_cores(
+                        merged, col_plot, col_plot_render, _escala, norm_log, vmin_data, vmax_data,
+                        kw_plot.get("scheme"), _contagem_counts, tipo_legenda, k_legenda))
+                except Exception as _e:
+                    print(f"[WARN] Diagnóstico das cores falhou: {_e}")
+
+            # ── "Nome e valor": uma linha por área, do maior para o menor ────────
+            if tipo_legenda == "Nome e valor" and com_legenda:
+                try:
+                    _cmap = kw_plot["cmap"]
+                    _cmap = matplotlib.colormaps[_cmap] if isinstance(_cmap, str) else _cmap
+                    _norm = norm_log or mcolors.Normalize(vmin=vmin_data, vmax=vmax_data)
+                    _ord = merged[merged[col_plot].notna()].copy()
+                    _ord["_v_orig"] = pd.to_numeric(_ord[col_plot], errors="coerce")
+                    _ord = _ord.dropna(subset=["_v_orig"]).sort_values("_v_orig", ascending=False)
+                    _hs, _ls = [], []
+                    for _, _lin in _ord.head(LIMITE_NOME_VALOR).iterrows():
+                        _hs.append(Patch(facecolor=_cmap(_norm(float(_lin[col_plot_render]))),
+                                         edgecolor="#b5b5b5", linewidth=0.6))
+                        _ls.append(f"{_nome_area(_lin, nivel)}  —  {_fmt_valor_br(_lin['_v_orig'])}")
+                    _resto = len(_ord) - LIMITE_NOME_VALOR
+                    if _resto > 0:
+                        _hs.append(Patch(facecolor="none", edgecolor="none"))
+                        _ls.append(f"+ {_resto:,}".replace(",", ".") + f" {_nome_areas}")
+                    if _hs:
+                        ax.legend(_hs, _ls, title=nome_val, loc=loc_leg,
+                                  frameon=True, framealpha=0.9, fontsize=leg_tam)
+                except Exception as _e:
+                    print(f"[WARN] Legenda Nome e valor falhou: {_e}")
 
             # ── Colorbar: mostra valores reais do dado (log e proporcional) ──────
             if com_legenda and tipo_legenda == "Contínua" and _orig_vals_cb is not None and len(_orig_vals_cb) > 0:
@@ -915,8 +1356,12 @@ def _renderizar(merged, col_plot, nome_val,
                                 and all(float(b).is_integer() for b in _contagem_bins))
 
                     def _fmt_faixa(i):
-                        hi = _contagem_bins[i]
-                        lo = _contagem_min if i == 0 else _contagem_bins[i - 1]
+                        if _escala == "proporcional":
+                            return _faixa_real(_contagem_bins, i)
+                        # Na escala log os valores foram deslocados (+_log_shift) se havia
+                        # zero ou negativo; a legenda mostra o valor original
+                        hi = _contagem_bins[i] - _log_shift
+                        lo = (_contagem_min if i == 0 else _contagem_bins[i - 1]) - _log_shift
                         if _inteiro:
                             lo_i = int(lo) if i == 0 else int(lo) + 1
                             hi_i = int(hi)
@@ -933,6 +1378,27 @@ def _renderizar(merged, col_plot, nome_val,
                             _txt.set_text(f"{_fmt_faixa(i)}  —  {_nm} {_nome_areas}")
                 except Exception as _e:
                     print(f"[WARN] Faixa e Contagem – pós-processamento de legenda falhou: {_e}")
+
+            # ── Escala proporcional: legendas de faixa mostram o valor real ─────
+            # As faixas foram calculadas sobre o ranking (0→1); sem isto a legenda
+            # mostraria "0.1–0.4" em vez dos valores da planilha.
+            if (_escala == "proporcional" and com_legenda
+                    and tipo_legenda in ("Natural Breaks", "Quantiles", "Equal Interval")):
+                try:
+                    _bins_p = _contagem_bins
+                    if _bins_p is None:
+                        import mapclassify as _mc
+                        _vals_p = pd.to_numeric(merged[col_plot_render], errors="coerce").dropna().values
+                        _cls = _mc.Quantiles if tipo_legenda == "Quantiles" else _mc.EqualInterval
+                        _bins_p = list(float(b) for b in _cls(_vals_p, k=k_legenda).bins)
+                    _leg = ax.get_legend()
+                    if _leg:
+                        for i, _txt in enumerate(_leg.get_texts()):
+                            if i >= len(_bins_p):
+                                break
+                            _txt.set_text(_faixa_real(_bins_p, i))
+                except Exception as _e:
+                    print(f"[WARN] Legenda proporcional – valores reais falharam: {_e}")
 
             # ── Remove entradas "nan" da legenda (áreas sem dados) ──────────────
             if com_legenda:
@@ -1060,10 +1526,21 @@ def _renderizar(merged, col_plot, nome_val,
                 # "Faixa e Contagem" é uma escala graduada: mantém a ordem por valor
                 # (claro→escuro). Só os demais tipos são ordenados por quantidade.
                 _counts = [_parse_count(l) for l in _labels]
-                if tipo_legenda != "Faixa e Contagem" and any(c >= 0 for c in _counts):
+                # "Nome e valor" já vem ordenada pelo valor (e termina em "+ N outras").
+                if (tipo_legenda not in ("Faixa e Contagem", "Nome e valor")
+                        and any(c >= 0 for c in _counts)):
                     _sorted = sorted(zip(_handles, _labels, _counts),
                                      key=lambda x: x[2], reverse=True)
                     _handles, _labels = [x[0] for x in _sorted], [x[1] for x in _sorted]
+
+                # "Sem dado" sempre por último na legenda, com a mesma cor (e hachura) do mapa:
+                # sem isso o leitor não sabe o que é a área clara/cinza
+                _n_sem = int(merged[col_plot].isna().sum())
+                if _n_sem > 0:
+                    _handles.append(Patch(facecolor=_missing_color, edgecolor="#b5b5b5", linewidth=0.6,
+                                          hatch=_missing_hatch or None))
+                    _sufixo = f" {_nome_areas}" if any(l.endswith(_nome_areas) for l in _labels) else ""
+                    _labels.append(f"Sem dado  —  {_n_sem:,}".replace(",", ".") + _sufixo)
 
                 # Recria legenda com rótulos renomeados e ordenados
                 _leg.remove()
@@ -1207,15 +1684,15 @@ def _tratar_numeros_br(df):
 
 
 def _detectar_geo(df):
-    SIGLAS = {"AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG",
-              "MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR",
-              "RS","SC","SE","SP","TO"}
     REGIOES = {"norte","nordeste","centro-oeste","sudeste","sul"}
     for col in df.columns:
         sample = df[col].dropna().astype(str).str.strip().unique()[:50]
         vals   = set(sample)
-        if vals and all(v.upper() in SIGLAS for v in list(vals)[:10] if len(v) == 2):
+        primeiros = list(vals)[:10]
+        if primeiros and all(v.upper() in SIGLAS_UF for v in primeiros):
             return "uf", col
+        if df[col].dtype == object and _parece_nome_uf(df[col]):
+            return "municipio", col
         if vals and all(normalizar(v) in REGIOES for v in list(vals)[:5]):
             return "regiao", col
         nm = col.lower()

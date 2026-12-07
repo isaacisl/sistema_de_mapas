@@ -8,6 +8,19 @@ const NIVEIS = [
   { valor: 'regiao', id: 'nv-reg', rotulo: 'Região', icone: 'bi-globe-americas' },
 ];
 
+// Mesmos operadores de _aplicar_filtros (app.py), em português legível
+const OPERADORES = {
+  igual: 'é', diferente: 'não é', um_de: 'é um de', nenhum_de: 'não é nenhum de',
+  maior: '>', maior_igual: '≥', menor: '<', menor_igual: '≤', entre: 'entre',
+  contem: 'contém', nao_contem: 'não contém',
+};
+
+function descreverFiltro(f) {
+  const vals = f.valores ?? [f.valor];
+  const texto = f.operador === 'entre' ? vals.join(' e ') : vals.join(', ');
+  return `${f.coluna} ${OPERADORES[f.operador] || f.operador} ${texto}`;
+}
+
 export default function EtapaDados({ analise, config, mudar, abrirModal }) {
   const etapa = <div className="etapa"><span className="step-num">2</span>Dados do mapa</div>;
   if (!analise) {
@@ -108,6 +121,27 @@ export default function EtapaDados({ analise, config, mudar, abrirModal }) {
             <option value="count">Contar as linhas</option>
           </select>
         </div>
+
+        {config.filtros?.length > 0 && (
+          <div className="fg" id="fg-filtros">
+            <Rotulo
+              texto="Usando só as linhas em que" comoSpan
+              ajuda="Filtros pedidos no chat: o mapa usa só as linhas da planilha que passam em todos eles. Remova um filtro para voltar a usar essas linhas."
+            />
+            <ul className="filtros-ativos">
+              {config.filtros.map((f, i) => (
+                <li key={i}>
+                  <span>{descreverFiltro(f)}</span>
+                  <button type="button" className="btn-tirar-filtro" title="Remover este filtro"
+                    aria-label={`Remover o filtro ${descreverFiltro(f)}`}
+                    onClick={() => mudar({ filtros: config.filtros.filter((_, j) => j !== i) })}>
+                    <i className="bi bi-x-lg" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </>
   );

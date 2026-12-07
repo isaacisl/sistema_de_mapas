@@ -1,7 +1,7 @@
 // Lado direito: cabeçalho com o que está na tela + downloads, e o mapa (ou o estado vazio).
 import { useState } from 'react';
 
-function Avisos({ avisos }) {
+export function Avisos({ avisos }) {
   if (!avisos || (!avisos.sem_match?.length && !avisos.sem_dado?.length)) return null;
   const lista = (itens, max) => {
     const resto = itens.length - max;

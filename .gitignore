@@ -15,3 +15,5 @@ test_*.png
 .claude/worktrees/
 # Front (React): dependências ficam fora; o build (static/dist) é versionado
 frontend/node_modules/
+# Avaliações dos usuários (versão beta)
+feedback/
