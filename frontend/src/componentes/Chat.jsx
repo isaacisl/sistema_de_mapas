@@ -288,9 +288,9 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                   {exemplo && <span> com a planilha de {exemplo.titulo.toLowerCase()}</span>}
                 </h2>
                 <ul>
-                  {(exemplo?.sugestoes || SUGESTOES_GERAIS).map(t => (
-                    <li key={t}>
-                      <button type="button" onClick={() => usarSugestao(t)}>{t}</button>
+                  {(exemplo?.sugestoes || SUGESTOES_GERAIS).map(s => (
+                    <li key={s.rotulo}>
+                      <button type="button" onClick={() => usarSugestao(s.pedido)} title={s.pedido}>{s.rotulo}</button>
                     </li>
                   ))}
                 </ul>
