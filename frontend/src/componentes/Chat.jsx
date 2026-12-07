@@ -74,7 +74,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
   const textoRef = useRef(null);
   const fimRef = useRef(null);
 
-  useImperativeHandle(ref, () => ({ anexar, novoChat }));
+  useImperativeHandle(ref, () => ({ anexar, novoChat, experimentar }));
 
   const alvoEditor = useMemo(
     () => editando && { arquivo: editando.mapa.arquivo, aba: editando.mapa.aba, config: editando.mapa.config },
@@ -152,6 +152,14 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
   function usarSugestao(t) {
     setTexto(t);
     textoRef.current?.focus();
+  }
+
+  // Tutorial → "Experimentar": conversa nova com a planilha de exemplo e o pedido na caixa
+  function experimentar(arquivo, pedido) {
+    const p = PLANILHAS.find(x => x.arquivo === arquivo);
+    if (!p) return;
+    novoChat();
+    testarExemplo({ ...p, pedido });
   }
 
   function novoChat() {
@@ -284,7 +292,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
               </section>
               <section className="sugestoes-inicio" aria-labelledby="sugestoes-inicio-titulo">
                 <h2 id="sugestoes-inicio-titulo">
-                  <i className="bi bi-stars" aria-hidden="true"></i>Experimente pedir
+                  <i className="bi bi-stars" aria-hidden="true"></i>Exemplos de pedido
                   {exemplo && <span> com a planilha de {exemplo.titulo.toLowerCase()}</span>}
                 </h2>
                 <ul>

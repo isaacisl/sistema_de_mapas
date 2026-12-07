@@ -126,6 +126,7 @@ def config_para_form(c: dict) -> dict:
         "tipo_legenda": c["tipoLegenda"],
         "orient_leg": c["orientLeg"],
         "loc_leg": c["locLeg"],
+        "ordem_leg": c.get("ordemLeg") or "decrescente",
         "k_legenda": s(c["kLegenda"]),
         "leg_labels": json.dumps(c["legLabels"]),
         "titulo_leg_ativo": s(c["tituloLegAtivo"]),
@@ -317,9 +318,9 @@ def _contexto_planilha(planilha: Optional[dict], resumo: Optional[dict]) -> str:
 def _contexto_mapa(config: dict, tem_mapa: bool) -> str:
     """Config do mapa na tela: muda a cada ajuste, então vai depois do bloco com cache."""
     if tem_mapa:
-        campos = {k: config[k] for k in ("nivel", "colGeo", "colValor", "agregacao", "tipoViz", "paleta",
+        campos = {k: config.get(k) for k in ("nivel", "colGeo", "colValor", "agregacao", "tipoViz", "paleta",
                                          "escalaCor", "focoUf", "focoRegiao", "tipoLegenda", "kLegenda",
-                                         "locLeg", "tituloLeg", "tituloAtivo", "tituloTexto",
+                                         "locLeg", "ordemLeg", "tituloLeg", "tituloAtivo", "tituloTexto",
                                          "showUf", "showReg", "showMun")}
         campos["filtros"] = config.get("filtros") or []
         return "Mapa atualmente na tela (configuração): " + json.dumps(campos, ensure_ascii=False)
@@ -469,6 +470,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
         posicao_legenda: Optional[Literal["lower right", "lower left", "upper right", "upper left",
                                           "center left", "center right", "lower center", "upper center"]] = None,
         titulo_legenda: Optional[str] = None,
+        ordem_legenda: Optional[Literal["decrescente", "crescente"]] = None,
         titulo: Optional[str] = None,
         divisas_estados: Optional[bool] = None,
         divisas_regioes: Optional[bool] = None,
@@ -493,6 +495,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             tipo_legenda: Tipo de legenda. "Faixa e Contagem" mostra faixa de valores e quantas áreas há em cada cor. "Nome e valor" lista cada área com o seu valor, do maior para o menor (até 30 linhas).
             classes_legenda: Número de faixas/cores da legenda (2 a 9).
             posicao_legenda: Canto do mapa onde fica a legenda. Desfaz a posição que o usuário montou no editor de layout.
+            ordem_legenda: Ordem das faixas de valor na legenda ("Faixa e Contagem", "Natural Breaks", "Quantiles", "Equal Interval"): "decrescente" (padrão, maior valor em cima) ou "crescente". Use quando pedirem para ordenar ou inverter a legenda; não troque o tipo de legenda por isso.
             titulo_legenda: Título da legenda. "" usa o nome da coluna de valor.
             titulo: Título do mapa, curto e legível. No primeiro mapa, sempre mande um. "" só se o usuário pedir sem título.
             divisas_estados: Desenhar as divisas dos estados.
@@ -511,7 +514,7 @@ def responder(mensagens: list, planilha: Optional[dict], config_base: dict,
             "colGeo": col_geo, "colValor": col_valor, "nivel": nivel, "agregacao": agregacao,
             "tipoViz": tipo_viz, "paleta": paleta, "escalaCor": escala_cor,
             "focoUf": foco_uf, "focoRegiao": foco_regiao, "tipoLegenda": tipo_legenda,
-            "locLeg": posicao_legenda, "tituloLeg": titulo_legenda,
+            "locLeg": posicao_legenda, "ordemLeg": ordem_legenda, "tituloLeg": titulo_legenda,
             "showUf": divisas_estados, "showReg": divisas_regioes, "showMun": divisas_municipios,
             "rotulos": rotulos,
         }

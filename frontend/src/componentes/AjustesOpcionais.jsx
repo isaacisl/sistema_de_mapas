@@ -136,6 +136,9 @@ function PreviaLegenda({ tipo }) {
   );
 }
 
+// Legendas em faixas de valor (igual a LEGENDAS_FAIXA em app.py): têm a opção de ordem
+const LEGENDAS_FAIXA = ['Faixa e Contagem', 'Natural Breaks', 'Quantiles', 'Equal Interval'];
+
 export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
   const sem = config.tipoLegenda === 'Sem legenda';
   const opac = desligado => ({ opacity: desligado ? 0.4 : 1 });
@@ -154,7 +157,7 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
             texto="Tipo" para="sel-tipo-leg"
             ajuda={<>
               <b>Contagem por cor ★:</b> mostra quantos municípios têm cada cor.<br />
-              <b>Faixa + nº de municípios ★:</b> mostra a faixa de valores de cada cor E quantos municípios ela tem, em ordem (claro→escuro).<br />
+              <b>Faixa + nº de municípios ★:</b> mostra a faixa de valores de cada cor E quantos municípios ela tem, do maior para o menor valor (dá para inverter em Ordem das faixas).<br />
               <b>Natural Breaks:</b> agrupa por quebras naturais nos dados.<br />
               <b>Quantis:</b> grupos com mesmo nº de municípios.<br />
               <b>Intervalos Iguais:</b> faixas de valor iguais.<br />
@@ -185,6 +188,17 @@ export function SecaoLegenda({ analise, config, mudar, aberta, aoAlternar }) {
           {POSICOES_LEGENDA.map(p => <option key={p.valor} value={p.valor}>{p.nome}</option>)}
         </select>
       </div>
+
+      {LEGENDAS_FAIXA.includes(config.tipoLegenda) && config.tipoViz !== 'categorico' && (
+        <div className="fg" style={{ marginTop: 6 }}>
+          <label htmlFor="sel-ordem-leg">Ordem das faixas</label>
+          <select id="sel-ordem-leg" className="form-select form-select-sm" value={config.ordemLeg || 'decrescente'}
+            onChange={e => mudar({ ordemLeg: e.target.value })}>
+            <option value="decrescente">Do maior para o menor</option>
+            <option value="crescente">Do menor para o maior</option>
+          </select>
+        </div>
+      )}
 
       {categorias?.length > 0 && (
         <div style={{ marginTop: 8 }}>

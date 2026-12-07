@@ -584,6 +584,8 @@ def _extrair_params(form):
         tipo_legenda  = f("tipo_legenda", "Sem legenda"),
         orient_leg    = f("orient_leg", "vertical"),
         loc_leg       = f("loc_leg", "lower right"),
+        # faixas de valor na legenda: "decrescente" (maior em cima) ou "crescente"
+        ordem_leg     = "crescente" if f("ordem_leg") == "crescente" else "decrescente",
         k_legenda     = fi("k_legenda", 5),
         leg_labels    = json.loads(f("leg_labels", "{}") or "{}"),
         titulo_leg    = f("titulo_leg", ""),
@@ -923,6 +925,9 @@ def _paleta_sem_branco(nome):
 
 
 LIMITE_NOME_VALOR = 30   # máximo de linhas na legenda "Nome e valor"
+LIMITE_LEGENDA_DENTRO = 10   # legenda com mais linhas que isso vai para fora do mapa, à direita
+# Legendas em faixas de valor: seguem a ordem do parâmetro ordem_leg (crescente | decrescente)
+LEGENDAS_FAIXA = ("Faixa e Contagem", "Natural Breaks", "Quantiles", "Equal Interval")
 
 
 def _nome_area(linha, nivel):
@@ -1200,7 +1205,7 @@ def _renderizar(merged, col_plot, nome_val,
                 sem_dado_hachura=False,
                 cor_sem_dado="#f0f0f0", cor_hachura="#999999",
                 diag=None,
-                layout=None, camadas=False, rotulos="",
+                layout=None, camadas=False, rotulos="", ordem_leg="decrescente",
                 dpi=120, formato_export="png", nivel="municipio", **_):
 
     # Nome das áreas usado nas legendas "Contagem" e "Faixa e Contagem"
@@ -1749,11 +1754,15 @@ def _renderizar(merged, col_plot, nome_val,
                         return max(int(m) for m in ms2)
                     return -1
 
-                # "Faixa e Contagem" é uma escala graduada: mantém a ordem por valor
-                # (claro→escuro). Só os demais tipos são ordenados por quantidade.
-                _counts = [_parse_count(l) for l in _labels]
+                # Faixas de valor (escala graduada) seguem a ordem por valor: o geopandas
+                # monta do menor para o maior; "decrescente" (padrão) põe o maior em cima.
                 # "Nome e valor" já vem ordenada pelo valor (e termina em "+ N outras").
-                if (tipo_legenda not in ("Faixa e Contagem", "Nome e valor")
+                # Os demais tipos (Contagem, categorias) são ordenados por quantidade.
+                _counts = [_parse_count(l) for l in _labels]
+                if tipo_legenda in LEGENDAS_FAIXA:
+                    if ordem_leg == "decrescente":
+                        _handles, _labels = _handles[::-1], _labels[::-1]
+                elif (tipo_legenda != "Nome e valor"
                         and any(c >= 0 for c in _counts)):
                     _sorted = sorted(zip(_handles, _labels, _counts),
                                      key=lambda x: x[2], reverse=True)
@@ -1768,10 +1777,15 @@ def _renderizar(merged, col_plot, nome_val,
                     _sufixo = f" {_nome_areas}" if any(l.endswith(_nome_areas) for l in _labels) else ""
                     _labels.append(f"Sem dado  —  {_n_sem:,}".replace(",", ".") + _sufixo)
 
-                # Recria legenda com rótulos renomeados e ordenados
+                # Recria legenda com rótulos renomeados e ordenados. Lista longa ("Nome e
+                # valor" com os 27 estados, p.ex.) vai para fora do mapa, à direita, para não
+                # cobrir as áreas; o recorte "tight" da imagem inclui ela.
                 _leg.remove()
+                _pos = dict(loc=loc_leg)
+                if len(_labels) > LIMITE_LEGENDA_DENTRO:
+                    _pos = dict(loc="center left", bbox_to_anchor=(1.01, 0.5))
                 _new_leg = ax.legend(
-                    _handles, _labels, title=_tit_txt, loc=loc_leg,
+                    _handles, _labels, title=_tit_txt, **_pos,
                     frameon=True, framealpha=0.9, fontsize=leg_tam,
                     title_fontsize=leg_tam + 1,
                 )

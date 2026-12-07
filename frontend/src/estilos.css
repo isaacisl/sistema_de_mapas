@@ -2368,15 +2368,48 @@ hr.divider {
 }
 
 /* ── MEUS MAPAS ───────────────────────────────────────────────────────────── */
-#meus-mapas {
+#meus-mapas,
+#guia {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
   padding: 28px 20px
 }
 
-#meus-mapas[hidden] {
+#meus-mapas[hidden],
+#guia[hidden] {
   display: none
+}
+
+/* Tutorial (Guia.jsx): mesma grade de Meus mapas, dividida por grupo */
+.guia-grupo+.guia-grupo {
+  margin-top: 30px
+}
+
+.guia-grupo h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a2744;
+  margin-bottom: 12px
+}
+
+.guia-cartao .mm-info span {
+  line-height: 1.5
+}
+
+.mm-acoes .guia-experimentar {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff
+}
+
+.mm-acoes .guia-experimentar:hover:not(:disabled) {
+  background: #002f80
+}
+
+#guia button:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
 }
 
 .mm-coluna {
@@ -2402,6 +2435,7 @@ hr.divider {
 
 .mm-grade {
   list-style: none;
+  padding-left: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 16px

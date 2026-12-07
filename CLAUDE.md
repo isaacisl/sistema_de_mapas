@@ -6,7 +6,7 @@ detecta a coluna geográfica e gera mapa coroplético do Brasil por UF, região 
 imagem estática (Matplotlib) ou mapa interativo (Folium).
 
 Modos na tela: **chat com IA** (padrão; `agente.py`), **criar manualmente** (o formulário) e
-**Meus mapas** (histórico). Sidebar também abre Planilhas de exemplo e Enviar feedback.
+**Meus mapas** (histórico) e **Tutorial** (galeria dos tipos de mapa). Sidebar também abre Planilhas de exemplo e Enviar feedback.
 
 ## Rodar
 - Uso normal: `py app.py` (o `python` desta máquina é o 3.11, sem as dependências) → http://localhost:5000. O Flask serve o front já compilado
@@ -18,6 +18,8 @@ Modos na tela: **chat com IA** (padrão; `agente.py`), **criar manualmente** (o 
 - **Mudou algo em `frontend/`? Rode `npm run build` em `frontend/` e commite `static/dist/`.**
   O Render e a VPS não têm Node: eles servem o build que está no Git.
 - Planilhas de exemplo (`static/exemplos/`) saem de `py preparar_exemplos.py` (27 capitais, estados, regiões).
+- Imagens do Tutorial (`static/guia/*.webp`) saem de `py preparar_guia.py` (passa pela rota `/gerar-mapa`).
+  Mudou o visual dos mapas ou um item de `GUIA` (Guia.jsx)? Rode de novo; o `id` do item = nome da imagem.
 - Trocou os shapefiles do IBGE de ano → `python preparar_geodata.py` regenera `geodata/*.parquet`.
 
 ## Deploy
@@ -53,6 +55,9 @@ Filtros de linhas (`filtros` na config: `[{coluna, operador, valor|valores}]`) s
 `_aplicar_filtros` nas duas rotas de mapa; o agente preenche, o modo manual só mostra e remove
 (etapa Dados). Legenda "Nome e valor" (uma linha por área, máx. `LIMITE_NOME_VALOR`) é montada
 em `_renderizar` depois do plot.
+Ordem das faixas (`ordemLeg` / `ordem_leg`: decrescente (padrão) | crescente) vale para as legendas de
+`LEGENDAS_FAIXA` (app.py e AjustesOpcionais.jsx); o agente tem `ordem_legenda`. Legenda com mais de
+`LIMITE_LEGENDA_DENTRO` linhas vai para fora do mapa, à direita (sem layout livre).
 
 Editor de layout (`EditorLayout.jsx`, botão "Editar layout" no modo manual e em cada mapa do chat):
 `layout` na config = `{mapa?, legenda?}` com caixas `[x, y, w, h]` em fração do quadro (y de cima).
@@ -73,6 +78,7 @@ Leitura de planilha: `_ler_csv` → `_detectar_linha_cabecalho` (cabeçalho fora
 |---|---|
 | `App.jsx` | modo (chat/manual), estado do modo manual (config, arquivo, resultado), gerar/baixar, atalhos |
 | `componentes/Chat.jsx` | chat com a IA: anexo, mensagens, mapa na resposta, 👍/👎, "Ajustar manualmente". `TextoFormatado.jsx` mostra o markdown simples da IA (sem innerHTML) |
+| `componentes/Guia.jsx` | "Tutorial": galeria por grupo; "Experimentar" abre conversa nova com a planilha de exemplo e o pedido (`Chat.experimentar`) |
 | `historico.js` + `componentes/MeusMapas.jsx` | "Meus mapas": últimos 30 mapas (chat e manual) no IndexedDB do navegador, com a planilha, para baixar/ajustar depois |
 | `componentes/Modal.jsx`, `Feedback.jsx`, `PlanilhasExemplo.jsx` | modal base, feedback e download dos modelos de planilha |
 | `api.js` | `CONFIG_INICIAL` e chamadas ao Flask. **Nomes dos campos = os que `_extrair_params` lê** |

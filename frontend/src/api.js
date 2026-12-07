@@ -28,6 +28,7 @@ export const CONFIG_INICIAL = {
   tipoLegenda: 'Sem legenda',
   orientLeg: 'vertical',
   locLeg: 'lower right',
+  ordemLeg: 'decrescente', // faixas de valor: 'decrescente' (maior em cima) | 'crescente'
   kLegenda: 5,
   legLabels: {},
   tituloLegAtivo: true,
@@ -83,6 +84,7 @@ function montarFormData(arquivo, aba, c, extras = {}) {
     tipo_legenda: c.tipoLegenda,
     orient_leg: c.orientLeg,
     loc_leg: c.locLeg,
+    ordem_leg: c.ordemLeg || 'decrescente',
     k_legenda: c.kLegenda,
     leg_labels: JSON.stringify(c.legLabels),
     titulo_leg_ativo: c.tituloLegAtivo,

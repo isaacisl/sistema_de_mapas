@@ -1,5 +1,5 @@
 // Tela principal do Sistema de Mapas: navegação à esquerda com os modos chat com a IA
-// (padrão), criar manualmente (sidebar de configuração + área do mapa) e Meus mapas.
+// (padrão), criar manualmente (sidebar de configuração + área do mapa), Meus mapas e Tutorial.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { analisarArquivo, baixarBlob, CONFIG_INICIAL, exportar, gerar } from './api';
 import { NOMES_NIVEL, resolverCatCores } from './dados';
@@ -13,6 +13,7 @@ import ModalAjuda from './componentes/ModalAjuda';
 import Tutorial from './componentes/Tutorial';
 import Chat from './componentes/Chat';
 import MeusMapas from './componentes/MeusMapas';
+import Guia from './componentes/Guia';
 import PlanilhasExemplo from './componentes/PlanilhasExemplo';
 import EditorLayout from './componentes/EditorLayout';
 import { ModalFeedback } from './componentes/Feedback';
@@ -22,7 +23,7 @@ let _idToast = 0;
 let _idResultado = 0;
 
 export default function App() {
-  const [modo, setModo] = useState('chat'); // 'chat' | 'manual' | 'mapas'
+  const [modo, setModo] = useState('chat'); // 'chat' | 'manual' | 'mapas' | 'guia'
   const [versaoMapas, setVersaoMapas] = useState(0); // muda quando um mapa novo vai para "Meus mapas"
   const [exemplosAbertos, setExemplosAbertos] = useState(false);
   const [feedback, setFeedback] = useState(null);    // contexto do modal de feedback (null = fechado)
@@ -270,6 +271,10 @@ export default function App() {
             onClick={() => setModo('mapas')} title="Mapas que você já gerou neste navegador">
             <i className="bi bi-images"></i><span>Meus mapas</span>
           </button>
+          <button type="button" className={modo === 'guia' ? 'ativo' : ''} aria-current={modo === 'guia' ? 'page' : undefined}
+            onClick={() => setModo('guia')} title="Os tipos de mapa que o sistema faz, com exemplos">
+            <i className="bi bi-book"></i><span>Tutorial</span>
+          </button>
 
           <div className="nav-sep" role="separator"></div>
           <button type="button" onClick={() => setExemplosAbertos(true)} title="Modelos de planilha para baixar">
@@ -281,6 +286,9 @@ export default function App() {
           aoFeedbackNegativo={setFeedback} aoMapaSalvo={mapaSalvo} />
 
         <MeusMapas ativo={modo === 'mapas'} versao={versaoMapas} toast={toast} aoAjustarManual={ajustarManual} />
+
+        <Guia ativo={modo === 'guia'}
+          aoExperimentar={(planilha, pedido) => { setModo('chat'); chatRef.current?.experimentar(planilha, pedido); }} />
 
         <div id="manual" hidden={modo !== 'manual'}>
         <aside id="sb">
