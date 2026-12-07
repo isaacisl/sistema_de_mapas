@@ -131,6 +131,15 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
     }
   }
 
+  // Tira a planilha da caixa do chat (a conversa continua; o próximo mapa parte do zero)
+  function desanexar() {
+    setPlanilha(null);
+    setExemplo(null);
+    setAnexoNovo(false);
+    setMapaAtual(null);
+    textoRef.current?.focus();
+  }
+
   // "Testar no chat" dos cartões de exemplo: anexa a planilha modelo e deixa um pedido
   // pronto na caixa (a pessoa revisa e envia)
   async function testarExemplo(p) {
@@ -369,6 +378,8 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                     {planilha.aba && <span className="aba">aba {planilha.aba}</span>}
                     <button type="button" aria-label="Trocar planilha" title="Trocar planilha"
                       onClick={() => inputRef.current?.click()}><i className="bi bi-arrow-repeat"></i></button>
+                    <button type="button" aria-label="Remover planilha" title="Remover planilha"
+                      onClick={desanexar}><i className="bi bi-x-lg"></i></button>
                   </>}
               </div>
             )}
