@@ -78,21 +78,17 @@ export const PLANILHAS = [
 // Sugestões sem planilha ou com a planilha do próprio usuário: não citam colunas pelo nome.
 // `rotulo` é o texto do botão; `pedido` é o que vai para a caixa de mensagem.
 export const SUGESTOES_GERAIS = [
-  { rotulo: 'Ranking dos estados', pedido:
-    'Vou apresentar à diretoria como este indicador se distribui pelo país. Faça um mapa por estado ' +
-    'somando os valores de cada UF, em tons de azul, com a sigla em cima de cada estado e legenda em ' +
-    '5 faixas mostrando quantos estados há em cada uma. Título: "Distribuição por estado".' },
-  { rotulo: 'Recorte de um estado', pedido:
-    'Preciso de um mapa para um relatório sobre Minas Gerais. Mostre só os municípios de MG, pintados ' +
-    'pela coluna de valor da planilha, com as divisas dos municípios e legenda Natural Breaks em 5 classes. ' +
-    'No título, deixe claro que é Minas Gerais e qual é o indicador.' },
-  { rotulo: 'Contar registros', pedido:
-    'Minha planilha tem uma linha por registro (por exemplo, um convênio ou um candidato). Conte quantas ' +
-    'linhas há em cada município e mapeie o Brasil com essa contagem. Use escala logarítmica, porque poucos ' +
-    'municípios concentram a maioria, e mostre na legenda quantos municípios há em cada faixa.' },
-  { rotulo: 'Filtrar e comparar regiões', pedido:
-    'Considere só as linhas com valor acima de 1.000. Some os valores por região e faça um mapa com o nome ' +
-    'e o valor de cada região na legenda, em tons de verde, com um título que diga que é só acima de 1.000.' },
+  { rotulo: 'Mapa de calor do Brasil', pedido:
+    'Faça um mapa de calor do Brasil com todos os municípios, em tons de amarelo a vermelho, com as ' +
+    'divisas dos estados por cima e legenda em 5 faixas mostrando quantos municípios há em cada uma.' },
+  { rotulo: 'Estados em tons de azul', pedido:
+    'Faça um mapa por estado em tons de azul, com a sigla de cada estado e legenda em 5 faixas.' },
+  { rotulo: 'Só o Nordeste', pedido:
+    'Mostre só os estados do Nordeste, com o nome e o valor de cada um na legenda.' },
+  { rotulo: 'Municípios de São Paulo', pedido:
+    'Mostre só os municípios de São Paulo em tons de verde, com as divisas dos municípios.' },
+  { rotulo: 'Contar por município', pedido:
+    'Conte quantas linhas da planilha há em cada município e mostre no mapa do Brasil.' },
 ];
 
 export default function PlanilhasExemplo({ aberto, aoFechar }) {

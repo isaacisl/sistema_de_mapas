@@ -55,7 +55,7 @@ export default function MeusMapas({ ativo, versao, toast, aoAjustarManual }) {
               <img src={m.imagem} alt={m.titulo} loading="lazy" />
               <div className="mm-info">
                 <b title={m.titulo}>{m.titulo}</b>
-                <span>{formatarData(m.data)} · {m.origem === 'chat' ? 'Chat com IA' : 'Manual'}</span>
+                <span>{formatarData(m.data)} · {m.origem === 'chat' ? 'Criado com IA' : 'Manual'}</span>
                 <span className="mm-arquivo" title={m.arquivoNome}><i className="bi bi-file-earmark-spreadsheet"></i>{m.arquivoNome}</span>
               </div>
               <div className="mm-acoes">

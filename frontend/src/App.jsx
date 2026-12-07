@@ -260,7 +260,7 @@ export default function App() {
           </button>
           <button type="button" className={modo === 'chat' ? 'ativo' : ''} aria-current={modo === 'chat' ? 'page' : undefined}
             onClick={() => setModo('chat')} title="Criar o mapa conversando com a IA">
-            <i className="bi bi-chat-dots"></i><span>Chat com IA</span>
+            <i className="bi bi-chat-dots"></i><span>Criar com IA</span>
           </button>
           <button type="button" className={modo === 'manual' ? 'ativo' : ''} aria-current={modo === 'manual' ? 'page' : undefined}
             onClick={() => { setModo('manual'); setOferecerTutorial(true); }} title="Configurar o mapa campo a campo">
@@ -287,7 +287,7 @@ export default function App() {
           <div className="sb-head">
             {/* No modo manual a navegação some (fica só painel + mapa); a volta ao chat é por aqui */}
             <button type="button" className="sb-voltar" onClick={() => setModo('chat')}>
-              <i className="bi bi-arrow-left"></i>Voltar ao chat com IA
+              <i className="bi bi-arrow-left"></i>Voltar para Criar com IA
             </button>
             <h6><i className="bi bi-sliders me-1"></i>Configurar mapa</h6>
             <small>Preencha de cima para baixo e clique em Gerar mapa.</small>
