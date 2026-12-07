@@ -8,6 +8,51 @@ import { BotoesAvaliacao } from './Feedback';
 import TextoFormatado from './TextoFormatado';
 import { salvarMapa } from '../historico';
 
+// Modelos de IA do seletor. Hoje é um só (o servidor usa sempre agente.MODELO); a lista
+// fica pronta para quando houver outro.
+const MODELOS_IA = [
+  { id: 'meridiano-1', nome: 'Meridiano 1', descricao: 'O assistente de mapas da CNM' },
+];
+
+// Seletor do modelo de IA, dentro da caixa de mensagem (abre para cima)
+function SeletorModelo() {
+  const [aberto, setAberto] = useState(false);
+  const raiz = useRef(null);
+  const atual = MODELOS_IA[0];
+
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = e => { if (!raiz.current?.contains(e.target)) setAberto(false); };
+    const esc = e => { if (e.key === 'Escape') setAberto(false); };
+    document.addEventListener('mousedown', fora);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', fora); document.removeEventListener('keydown', esc); };
+  }, [aberto]);
+
+  return (
+    <div className="seletor-modelo" ref={raiz}>
+      <button type="button" className="seletor-modelo-botao" aria-haspopup="listbox" aria-expanded={aberto}
+        onClick={() => setAberto(a => !a)} title="Modelo de IA">
+        <i className="bi bi-stars" aria-hidden="true"></i>{atual.nome}
+        <i className={`bi bi-chevron-${aberto ? 'up' : 'down'} seta`} aria-hidden="true"></i>
+      </button>
+      {aberto && (
+        <ul className="seletor-modelo-lista" role="listbox" aria-label="Modelo de IA">
+          {MODELOS_IA.map(m => (
+            <li key={m.id} role="option" aria-selected={m.id === atual.id}>
+              <button type="button" onClick={() => setAberto(false)}>
+                <span className="nome">{m.nome}</span>
+                <span className="descricao">{m.descricao}</span>
+                {m.id === atual.id && <i className="bi bi-check-lg" aria-hidden="true"></i>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 let _idMsg = 0;
 
 const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManual, aoFeedbackNegativo, aoMapaSalvo }, ref) {
@@ -243,9 +288,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                 placeholder={planilha ? 'Descreva o mapa ou peça um ajuste…' : 'Anexe a planilha e descreva o mapa…'}
                 aria-label="Mensagem"
               />
-              <span className="selo-modelo" title="Modelo de IA">
-                <i className="bi bi-stars" aria-hidden="true"></i>Meridiano 1
-              </span>
+              <SeletorModelo />
               <button type="button" className="btn-enviar" onClick={() => enviar()} disabled={!podeEnviar}
                 aria-label="Enviar" title="Enviar (Enter)">
                 <i className="bi bi-arrow-up"></i>
