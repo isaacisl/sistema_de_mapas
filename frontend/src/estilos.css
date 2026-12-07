@@ -1832,15 +1832,6 @@ hr.divider {
   }
 }
 
-.dica-arrastar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 13px;
-  color: #6b778a
-}
-
 /* Aviso ao arrastar uma planilha sobre o chat (os eventos vão para o document) */
 #chat {
   position: relative
@@ -2020,25 +2011,6 @@ hr.divider {
   padding: 2px 9px
 }
 
-#chat-vazio .aviso-beta {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13.5px;
-  color: #6b4e00;
-  background: #fff8e1;
-  border: 1px solid #ffe082;
-  border-radius: 8px;
-  padding: 9px 12px;
-  max-width: 60ch;
-  margin: -8px auto 22px;
-  text-align: left
-}
-
-#chat-vazio .aviso-beta i {
-  margin-top: 1px
-}
-
 /* Planilhas de exemplo na tela inicial do chat: um cartão por nível do mapa */
 .exemplos-inicio {
   width: 100%;
@@ -2091,6 +2063,11 @@ hr.divider {
   margin-bottom: 10px
 }
 
+/* Cartão do modelo que está anexado agora (as sugestões abaixo são dele) */
+.exemplos-inicio li.ativo {
+  box-shadow: 0 0 0 2px var(--blue)
+}
+
 .exemplos-inicio-acoes {
   display: flex;
   gap: 6px;
@@ -2114,6 +2091,65 @@ hr.divider {
   .exemplos-inicio ul {
     grid-template-columns: 1fr
   }
+}
+
+/* Pedidos clicáveis na tela inicial do chat: o clique preenche a caixa, não envia */
+.sugestoes-inicio {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 14px 16px 10px;
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-radius: 9px;
+  text-align: left
+}
+
+.sugestoes-inicio h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a6474;
+  margin-bottom: 10px
+}
+
+.sugestoes-inicio h2 i {
+  color: var(--blue)
+}
+
+.sugestoes-inicio h2 span {
+  font-weight: 400
+}
+
+.sugestoes-inicio ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0
+}
+
+.sugestoes-inicio button {
+  padding: 6px 12px;
+  border: 1px solid #c9d3e6;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--blue);
+  text-align: left;
+  cursor: pointer
+}
+
+.sugestoes-inicio button:hover {
+  background: #e8eef9
+}
+
+.sugestoes-inicio button:focus-visible {
+  outline: 2px solid var(--blue-lt);
+  outline-offset: 2px
 }
 
 /* Modo manual: link para os modelos, abaixo da área de soltar a planilha */

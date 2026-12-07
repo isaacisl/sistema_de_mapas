@@ -6,7 +6,7 @@ import { CONFIG_INICIAL, conversar, enviarPlanilhaChat, exportar, gerar } from '
 import { Avisos } from './AreaMapa';
 import { BotoesAvaliacao } from './Feedback';
 import TextoFormatado from './TextoFormatado';
-import { PLANILHAS } from './PlanilhasExemplo';
+import { PLANILHAS, SUGESTOES_GERAIS } from './PlanilhasExemplo';
 import EditorLayout from './EditorLayout';
 import { salvarMapa } from '../historico';
 
@@ -60,6 +60,7 @@ let _idMsg = 0;
 const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManual, aoFeedbackNegativo, aoMapaSalvo }, ref) {
   const [mensagens, setMensagens] = useState([]);
   const [planilha, setPlanilha] = useState(null);   // { id, nome, aba, file }
+  const [exemplo, setExemplo] = useState(null);     // planilha modelo anexada (item de PLANILHAS) ou null
   const [subindo, setSubindo] = useState(false);
   const [anexoNovo, setAnexoNovo] = useState(false); // planilha anexada que ainda não foi mencionada numa mensagem
   const [texto, setTexto] = useState('');
@@ -116,6 +117,7 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
       const d = await enviarPlanilhaChat(file);
       if (d.erro) { toast(d.erro, 'err'); return false; }
       setPlanilha({ id: d.id, nome: d.nome, aba: null, file });
+      setExemplo(null);   // testarExemplo marca de novo quando é um modelo
       setAnexoNovo(true);
       setMapaAtual(null); // planilha nova = colunas novas; o próximo mapa parte do zero
       return true;
@@ -143,11 +145,17 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
       setSubindo(false);
       return;
     }
-    if (await anexar(file)) setTexto(p.pedido);
+    if (await anexar(file)) { setExemplo(p); setTexto(p.pedido); }
+  }
+
+  // Sugestão clicada: vai para a caixa, sem enviar (a pessoa ainda pode ajustar)
+  function usarSugestao(t) {
+    setTexto(t);
+    textoRef.current?.focus();
   }
 
   function novoChat() {
-    setMensagens([]); setPlanilha(null); setAnexoNovo(false); setTexto(''); setMapaAtual(null);
+    setMensagens([]); setPlanilha(null); setExemplo(null); setAnexoNovo(false); setTexto(''); setMapaAtual(null);
     textoRef.current?.focus();
   }
 
@@ -251,14 +259,13 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                   Agora com IA generativa <span className="selo-beta">Beta</span>
                 </div>
               </div>
-              <p>Anexe a planilha com os códigos IBGE ou os nomes dos lugares e descreva o mapa.
-                Depois é só pedir ajustes na mesma conversa.</p>
-              <p className="dica-arrastar"><i className="bi bi-cloud-arrow-up"></i>Você também pode arrastar a planilha para qualquer lugar da tela.</p>
+              <p>Anexe a planilha com os códigos IBGE ou os nomes dos lugares (ou arraste para
+                qualquer lugar da tela) e descreva o mapa. Depois é só pedir ajustes na mesma conversa.</p>
               <section className="exemplos-inicio" aria-labelledby="exemplos-inicio-titulo">
                 <h2 id="exemplos-inicio-titulo">Ainda não tem uma planilha? Teste com um modelo</h2>
                 <ul>
                   {PLANILHAS.map(p => (
-                    <li key={p.arquivo}>
+                    <li key={p.arquivo} className={exemplo?.arquivo === p.arquivo ? 'ativo' : undefined}>
                       <i className={`bi ${p.icone}`} aria-hidden="true"></i>
                       <b>{p.titulo}</b>
                       <span>{p.resumo}</span>
@@ -275,10 +282,19 @@ const Chat = forwardRef(function Chat({ ativo, arrastando, toast, aoAjustarManua
                   ))}
                 </ul>
               </section>
-              <p className="aviso-beta">
-                <i className="bi bi-info-circle"></i>
-                Esta é uma versão de testes: a IA pode errar. Confira cada mapa antes de usar.
-              </p>
+              <section className="sugestoes-inicio" aria-labelledby="sugestoes-inicio-titulo">
+                <h2 id="sugestoes-inicio-titulo">
+                  <i className="bi bi-stars" aria-hidden="true"></i>Experimente pedir
+                  {exemplo && <span> com a planilha de {exemplo.titulo.toLowerCase()}</span>}
+                </h2>
+                <ul>
+                  {(exemplo?.sugestoes || SUGESTOES_GERAIS).map(t => (
+                    <li key={t}>
+                      <button type="button" onClick={() => usarSugestao(t)}>{t}</button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </div>
           ) : (
             <ol id="chat-msgs" aria-live="polite">
